@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Il Bearč · Benvenuti e Natale</title>
+<style>
+  /* ============================================================
+     IL BEARČ — SCHERMATA TV OSPITI · versione TV-first
+     Compatibile con browser smart TV datati: nessun CSS Grid,
+     nessun clamp(), nessun backdrop-filter. Solo table-layout,
+     px e percentuali. Un solo codice per tutti i dispositivi.
+     Coordinate: 46.418573, 12.835759 · 696 m · Feltrone, Socchieve
+     Wi-Fi sempre visibile agli ospiti; musica natalizia dal 8 dicembre al 6 gennaio.
+     ============================================================ */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:100%; min-height:100%; }
+  body {
+    background:#14110d;              /* colore solido di sicurezza */
+    color:#f4ede0;
+    font-family:Arial, Helvetica, sans-serif;
+    overflow-x:hidden;
+    overflow-y:auto;
+  }
+
+  /* Sfondo foto (dietro a tutto). Se le foto non caricano, resta il colore. */
+  #stage { background-color:#14110d; }
+  .layer {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background-color:#14110d;
+    background-position:center center;
+    background-repeat:no-repeat;
+    background-size:cover;
+    z-index:0;
+    opacity:0;
+    transition:opacity 1.2s ease-in-out;
+  }
+  .layer.on { opacity:1; }
+  #shade {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background:#0a0805;
+    opacity:0.62;
+    z-index:1;
+  }
+
+  /* Wrapper per l'auto-fit: viene scalato via JS se il contenuto
+     è più alto dello schermo, così tutto entra su qualsiasi TV. */
+  #fit {
+    position:relative;
+    z-index:2;
+    width:100%;
+    transform-origin:top center;
+  }
+
+  /* Contenitore principale: TABELLA (massima compatibilità TV) */
+  #screen {
+    position:relative; width:100%;
+    z-index:2;
+    border-collapse:collapse;
+  }
+  #screen > tbody > tr > td { vertical-align:top; padding:10px 30px; }
+  .col-left  { width:56%; }
+  .col-right { width:44%; }
+
+  .eyebrow {
+    color:#c8a45c; font-size:14px; letter-spacing:3px;
+    text-transform:uppercase; margin-bottom:10px;
+  }
+
+  /* Benvenuto */
+  h1 { font-family:Georgia,"Times New Roman",serif; font-size:50px; font-weight:bold; line-height:1.0; }
+  h1 em { color:#c8a45c; font-style:italic; }
+  .place { color:#b6ab97; font-size:18px; letter-spacing:2px; text-transform:uppercase; margin-top:12px; }
+  .meaning { color:#f4ede0; font-size:17px; line-height:1.35; margin-top:10px; font-style:italic; }
+  .meaning b { color:#c8a45c; font-style:normal; }
+
+  /* Orologio / meteo */
+  .clockbox { text-align:right; }
+  .time { font-family:Georgia,serif; font-size:70px; font-weight:bold; line-height:1.0; }
+  .time small { font-size:32px; color:#c8a45c; }
+  .date { color:#b6ab97; font-size:20px; margin-top:4px; text-transform:capitalize; }
+  .wx { margin-top:14px; font-size:26px; }
+  .wx .i { font-size:30px; }
+  .wx .d { color:#b6ab97; font-size:15px; text-transform:capitalize; }
+
+  /* Card generica */
+  .card {
+    background:#1c1811;
+    border:1px solid #3a3225;
+    border-radius:16px;
+    padding:16px;
+    margin-top:12px;
+  }
+  .card .eyebrow { margin-bottom:8px; }
+
+  /* WiFi: tabella interna QR | testo */
+  .wifi-tbl { width:100%; border-collapse:collapse; }
+  .wifi-tbl td { vertical-align:middle; }
+  .qcell { width:184px; }
+  .qbox {
+    background:#ffffff; padding:12px; border-radius:12px;
+    width:180px; height:180px; line-height:0;
+    text-align:center;
+  }
+  .qbox img, .qbox canvas, .qbox table { display:inline-block; width:156px; height:156px; }
+  .backup-tbl { margin-top:10px; }
+  .qcell-mini { width:92px; }
+  .qbox-mini { width:80px; height:80px; padding:6px; }
+  .qbox-mini img, .qbox-mini canvas, .qbox-mini table { width:68px; height:68px; }
+  .wv-mini { font-size:18px; }
+  .wcreds { padding-left:24px; overflow-wrap:break-word; word-wrap:break-word; }
+  .wbig { font-family:Georgia,serif; font-size:30px; font-weight:bold; margin-bottom:14px; }
+  .wrow { margin-bottom:10px; }
+  .wk { color:#b6ab97; font-size:13px; letter-spacing:2px; text-transform:uppercase; }
+  .wv { color:#f4ede0; font-size:24px; font-weight:bold; word-break:break-all; }
+  .whint { color:#b6ab97; font-size:15px; margin-top:8px; }
+  .lockmsg { color:#b6ab97; font-size:18px; line-height:1.5; }
+
+
+  /* Recensioni Google: QR statico ad alta definizione, sempre visibile */
+  .review-tbl { width:100%; border-collapse:collapse; margin-top:14px; padding-top:12px; border-top:1px solid #3a3225; }
+  .review-tbl td { vertical-align:middle; }
+  .review-qcell { width:184px; }
+  .review-qbox { width:172px; height:172px; padding:8px; background:#fff; border-radius:10px; line-height:0; text-align:center; }
+  .review-qbox img { display:block; width:156px; height:156px; }
+  .review-copy { padding-left:14px; }
+  .review-title { color:#c8a45c; font-family:Georgia,serif; font-size:23px; font-weight:bold; line-height:1.15; margin-bottom:7px; }
+  .review-text { color:#f4ede0; font-size:15px; line-height:1.35; }
+
+  /* Info casa: tabella 2 colonne */
+  .info-tbl { width:100%; border-collapse:collapse; }
+  .info-tbl td { vertical-align:top; padding:6px 8px 6px 0; width:50%; }
+  .it-ic { font-size:22px; }
+  .it-b { color:#c8a45c; font-size:12px; letter-spacing:.5px; text-transform:uppercase; }
+  .it-t { font-size:15px; line-height:1.3; }
+
+  /* Cosa fare (una voce alla volta) */
+  .act { display:none; }
+  .act.on { display:block; }
+  .act .ic { font-size:34px; margin-bottom:6px; }
+  .act .ti { font-family:Georgia,serif; font-size:26px; font-weight:bold; margin-bottom:6px; }
+  .act .de { font-size:16px; line-height:1.3; }
+  .act .de b { color:#c8a45c; }
+
+  /* Numeri utili: il bordo inferiore viene allineato dinamicamente a Cosa fare in Carnia. */
+  .numbers-card { position:relative; top:0; }
+  .num { margin-bottom:5px; }
+  .num .b { color:#f4ede0; font-size:16px; font-weight:bold; }
+  .num .s { color:#b6ab97; font-size:12px; }
+  .num .tel { color:#c8a45c; font-size:18px; font-weight:bold; }
+  #langBadge {
+    position:fixed; top:14px; right:18px; z-index:5;
+    background:#c8a45c; color:#14110d;
+    font-family:Arial, sans-serif; font-size:15px; font-weight:bold;
+    padding:5px 12px; border-radius:20px; letter-spacing:1px;
+    opacity:0.9;
+  }
+
+
+  /* Musica natalizia: comando discreto, fisso nell'angolo inferiore destro. */
+  #musicToggle {
+    display:none;
+    position:fixed;
+    right:18px;
+    bottom:16px;
+    z-index:10;
+    padding:9px 14px;
+    min-width:106px;
+    border:1px solid #c8a45c;
+    border-radius:22px;
+    background:#c8a45c;
+    color:#14110d;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:14px;
+    font-weight:bold;
+    letter-spacing:.3px;
+    line-height:1.1;
+    text-align:center;
+    cursor:pointer;
+  }
+  #musicToggle:focus {
+    outline:3px solid #f4ede0;
+    outline-offset:3px;
+  }
+  #musicToggle.off {
+    background:#1c1811;
+    color:#c8a45c;
+  }
+
+
+  /* Slitta natalizia: GIF riallineata verticalmente e contenuta nella fascia inferiore.
+     Resta sopra lo sfondo ma sotto il comando audio. */
+  #sleighTrack {
+    display:none;
+    position:fixed;
+    left:0;
+    bottom:17px;
+    width:100%;
+    height:63px;
+    overflow:hidden;
+    z-index:4;
+    pointer-events:none;
+    background:transparent;
+  }
+  #sleighFlight {
+    position:absolute;
+    left:-155px;
+    bottom:0;
+    width:140px;
+    height:51px;
+    animation:sleighCross 26s linear infinite;
+    -webkit-animation:sleighCross 26s linear infinite;
+  }
+  #sleighFlight img {
+    display:block;
+    width:140px;
+    height:51px;
+    max-width:none;
+    border:0;
+  }
+  @keyframes sleighCross {
+    from { left:-155px; }
+    to   { left:78%; }
+  }
+  @-webkit-keyframes sleighCross {
+    from { left:-155px; }
+    to   { left:78%; }
+  }
+
+
+  /* Augurio natalizio: le lettere si compongono in sequenza mentre passa la slitta. */
+  #christmasGreeting {
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:12px;
+    line-height:12px;
+    overflow:hidden;
+    text-align:center;
+    white-space:nowrap;
+    color:#e4c47d;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:0.4px;
+    text-shadow:0 1px 3px #000000, 0 0 7px rgba(200,164,92,0.65);
+    z-index:1;
+    pointer-events:none;
+  }
+  #christmasGreeting span {
+    display:inline-block;
+    opacity:0;
+    filter:alpha(opacity=0);
+    -webkit-transition:opacity .32s ease, transform .32s ease;
+    transition:opacity .32s ease, transform .32s ease;
+    -webkit-transform:translateY(4px);
+    transform:translateY(4px);
+  }
+  #christmasGreeting span.formed {
+    opacity:1;
+    filter:alpha(opacity=100);
+    -webkit-transform:translateY(0);
+    transform:translateY(0);
+  }
+
+
+
+  /* Modalità TV con poco spazio verticale: riduce gli spazi, non i QR code. */
+  @media screen and (max-height: 800px) {
+    #screen > tbody > tr > td { padding:5px 26px; }
+    .card { padding:12px; margin-top:8px; }
+    .card .eyebrow { margin-bottom:5px; }
+    .review-tbl { margin-top:8px; padding-top:7px; }
+    .backup-tbl { margin-top:6px; }
+    .wbig { font-size:27px; margin-bottom:8px; }
+    .wrow { margin-bottom:6px; }
+    .whint { margin-top:5px; }
+    .info-tbl td { padding:3px 7px 3px 0; }
+    .act .ic { font-size:30px; margin-bottom:4px; }
+    .act .ti { font-size:23px; margin-bottom:4px; }
+    .act .de { font-size:15px; }
+    .num { margin-bottom:3px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div class="layer" id="layerA"></div>
+  <div class="layer" id="layerB"></div>
+</div>
+<div id="shade"></div>
+
+<!-- Animazione natalizia: GIF autonoma, trasparente e senza audio. -->
+<div id="sleighTrack" aria-hidden="true">
+  <div id="christmasGreeting"></div>
+  <div id="sleighFlight">
+    <img src="babbo-natale-slitta-renne-compatta.gif" width="140" height="51" alt="">
+  </div>
+</div>
+
+
+<button id="musicToggle" type="button" class="off" aria-label="Attiva la musica natalizia" aria-pressed="false" title="Attiva o disattiva la musica natalizia">♫ ATTIVA</button>
+<audio id="christmasMusic" preload="auto" loop>
+  <source src="jingle-bells-arrangiamento-ricco.mp3" type="audio/mpeg">
+</audio>
+
+<div id="fit">
+<div id="langBadge">IT</div>
+<table id="screen"><tbody>
+  <!-- RIGA 1: benvenuto + orologio -->
+  <tr>
+    <td class="col-left">
+      <div class="eyebrow i18n" data-it="Benvenuti nella vostra casa" data-en="Welcome to your home">Benvenuti nella vostra casa</div>
+      <h1>Il <em>Bearč</em></h1>
+      <div class="place">Feltrone · Socchieve · Carnia · 696 m</div>
+      <div class="meaning i18n" data-it="In dialetto, il &lt;b&gt;bearč&lt;/b&gt; è il prato chiuso accanto a casa — l'orto di montagna. Qui il tempo rallenta." data-en="In the local dialect, the &lt;b&gt;bearč&lt;/b&gt; is the enclosed meadow beside the house — the mountain garden. Here, time slows down.">In dialetto, il <b>bearč</b> è il prato chiuso accanto a casa — l'orto di montagna. Qui il tempo rallenta.</div>
+    </td>
+    <td class="col-right">
+      <div class="clockbox">
+        <div class="time" id="time">--:--</div>
+        <div class="date" id="date">—</div>
+        <div class="wx" id="wx"><span class="i" id="wxi">·</span> <span id="wxt">--°C</span> <span class="d" id="wxd">—</span></div>
+      </div>
+    </td>
+  </tr>
+
+  <!-- RIGA 2: WiFi + info casa -->
+  <tr>
+    <td class="col-left">
+      <div class="card">
+        <div class="eyebrow i18n" data-it="Wi-Fi" data-en="Wi-Fi">Wi-Fi</div>
+        <div id="wifiUnlocked" style="display:block;">
+          <table class="wifi-tbl"><tbody><tr>
+            <td class="qcell"><div class="qbox" id="wifiQr"></div></td>
+            <td class="wcreds">
+              <div class="wbig i18n" data-it="Connettiti al Wi-Fi" data-en="Connect to Wi-Fi">Connettiti al Wi-Fi</div>
+              <div class="wrow"><div class="wk i18n" data-it="Rete" data-en="Network">Rete</div><div class="wv" id="wifiSsid"></div></div>
+              <div class="wrow"><div class="wk i18n" data-it="Password" data-en="Password">Password</div><div class="wv" id="wifiPass"></div></div>
+              <div class="whint i18n" data-it="Inquadra il QR con la fotocamera per connetterti al volo" data-en="Scan the QR code with your camera to connect instantly">Inquadra il QR con la fotocamera per connetterti al volo</div>
+            </td>
+          </tr></tbody></table>
+          <table class="wifi-tbl backup-tbl"><tbody><tr>
+            <td class="qcell qcell-mini"><div class="qbox qbox-mini" id="wifiQr2"></div></td>
+            <td class="wcreds">
+              <div class="wrow"><div class="wk i18n" data-it="Rete di riserva" data-en="Backup network">Rete di riserva</div><div class="wv wv-mini" id="wifiSsid2"></div></div>
+              <div class="wrow"><div class="wk i18n" data-it="Password riserva" data-en="Backup password">Password riserva</div><div class="wv wv-mini" id="wifiPass2"></div></div>
+              <div class="whint i18n" data-it="Solo se la principale non funziona" data-en="Only if the main network is not working">Solo se la principale non funziona</div>
+            </td>
+          </tr></tbody></table>
+        </div>
+        <div id="wifiLocked" class="lockmsg" style="display:none;">
+          <span class="i18n" data-it="La rete Wi-Fi è disponibile in casa.&lt;br&gt;Trovi le credenziali sul cartello o chiedi all'host." data-en="Wi-Fi is available in the house.&lt;br&gt;You will find the credentials on the sign or ask the host.">La rete Wi-Fi è disponibile in casa.<br>Trovi le credenziali sul cartello o chiedi all'host.</span>
+        </div>
+
+        <table class="review-tbl"><tbody><tr>
+          <td class="review-qcell"><div class="review-qbox"><img id="googleReviewQrImage" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYYAAAGGCAIAAADw4rGyAAALOElEQVR42u3dwbLiug4F0MMr/v+X+05fFQxc8pajkLXGTU4wYVfSQvLr379/fwAz/M8SACIJQCQBIglAJAEiCUAkASIJQCQBIglAJAEiCUAkAYgkQCQBiCRAJAGIJEAkAYgkQCQBiCRAJAGIJEAkAVzlnT3c6/W6/C193b938cRW9v79eqjPF37+s8UTK+8/3L34OwtbW+qdZRzyNoNLca9vnLskwIMbgEgCRBKASAKe5N39B7L/G/+pu+Kz+MJy4WylVLf4wvOlop31GXL9BN9muRS7+MK7f+PcJQEe3ABEEiCSAEQS8Lve5//kzv/YB8sQ2RpQuTmu/B4v6WhrXdjuRVs8VPc/616xId84d0mABzcAkQSIJACRBIgkgEu8H/I+g3XW7kG3Zdl5qcEJvH/RCcLlz3enX7p1HnH3X3SXBCCSAJEEIJIAkQTQ7G0J/t/5lshFE+ovO0uxcv47xbXzY2G7P5GH1NfcJQEiCUAkASIJQCQBIgkg64IfAUyubrZ2b14y+3nx/Mttw+WFzW7qG1yx8mz1se518u6SAJEEIJIAkQQgkoAbaq+4DWlb/ZQtnAUH3Z4/sb8ruk+zFcnuQcPB9e9e2LHfOHdJgEgCEEmASAIQScDvej12nma542mnVepGJ9bd41bW3WNYXu3JW4e6SwIQSYBIAhBJgEgCEEnAQ0zZ7TbYZFhu+1xUrvV290N2F4kvOf/zvx7Irs/5/ZOzE5DLo5/dJQEe3ABEEiCSAEQS8CRPabsNliGGdLdmCyvdxw+2xWav2GB3cXnQ7ZAJue6SAEQSIJIARBIgkgBEEvADwm23wSa97ibG7ibD7up+d606uxttWXC1sydWPtr5oeY7V9T5nxS4SwI8uAGIJEAkAYgk4IbCFbfuLV7PN0l2D9INluGy3Zutp3o75VLshG14d154vmXXXRLgwQ1AJAEiCUAkATfUvrXkYsWqe6xn8J9dMo+1u+Ms2Co4ZAfHrGCZrHtCcfA97nzj3CUBHtwARBIgkgBEEiCSAC7x+r29Q9ePtuL3Nh3N9hvf/dcVwSbV7s/37rsBu0sCPLgBiCRAJAGIJOB3TWm7Pd8dunj882WOcqkxe6pD6oPB6bo7b7x1em95s8/FKzY7oVjbLeDBDUAkASIJQCQBfHgNacxZ1N3jVi5sdfdABStK2Y9p7H6T3Ts4Bq+x7tG9Q/aMdJcEeHADEEmASAIQSYBIAjjgff5PZueldp/GouAg127Ztt7ybsbdg3QPLFphDecYO4jZXRLgwQ1AJAEiCUAkATd0QdvtQ3ZYXDn43+CtDYeUuoI7UO60Xgenx97oheXPyF0S4MENQCQBIglAJAEiCeAq4bbblTpidlPW7lp4996wdx+xXJ4knS05dxewW3+EsbNiwaHg7pIARBIgkgBEEiCSAKpe55tgh+x/mz3/1t1Q/6KDVrs3Zb3k873RINrz3a33qnG7SwI8uAGIJEAkAYgk4IbeY8/skvrRygvLg1C7541eUlgJ/tHuUt3O8bNjc4Ofb7C5cvH43YVLd0mABzcAkQSIJACRBIgkgB3tPwLobvLsrs6eL3JfsptuWXfb7eI7Cg6i7a7uByfYlv9i9huh7Rbw4AYgkgCRBCCSgMdrH3Rb7t4c0h3avYPgoiGFxaBs4SlYkeyueN7oE3GXBHhwAxBJACIJEEkAIgm4nQtmb2drveWWwq+ncb7kH3zji+9o0fl+2mwRuruk3d09e36b3/Pb8LpLAjy4AYgkQCQBiCTgV4Tbbm9U31k8je433n1ii6c6ob62c2Ldu+kG1+debbfdY23dJQEe3ABEEiCSAEQS8BPae9yyrVjBili5vtBdscqeWOtHubP+5Tee/cQnrM/5i3/nn7lLAjy4AYgkQCQBiCQAkQRM1v4jgOxutOXjL+r+kcHKC+/Vz9ldaw/+1qF7N93uWn73+ncPm3aXBHhwAxBJgEgCEEnA7wpX3Lrnjdb+4s5plLeu7F7Y4C6bQ9Z/Z9BqsOI55MLrPo3uK9ZdEuDBDUAkASIJQCQBIgngEuEfAXTvdhssoGa7f8uHGluLbV2cvyuGmu98Iivd0dkfYQT7sbPsdgt4cAMQSYBIAhBJAB/e5//kTqmr3NZ7vrBVLhVlz3/IINru3YCzV2PwheVtfruPH5xAbdAt4MENQCQBIglAJAGPd8Gg28UX7tSnWl+YXZwh82rPNw92VySz10950PD5Hr3uFXOXBHhwAxBJgEgCEEkAIgmY7NVdSy53D3Y3yg7pDg0WobtPbOcT6Z6AXH6bwVPt9pCvqrskwIMbgEgCRBKASAJu6HV+Amz3INevuseGdr/xYJnjkgmzY89/SPd164ll37itJQEPbgAiCRBJACIJQCQBk03Z7fbTYsl87Ajh7tnP5RUrf0w7jcrd3bPdm9Z2XwblUz1fy9d2C3hwAxBJgEgCEEkAH17nKw47m76W22KHHL97GWuH+tvYzTU4L3XRvZpIL/hKNzeia7sFPLgBiCRAJAGIJIAP77u/gfOFp6zg1pKTi0crZ7vTo1fuAeze83JCD122q9RdEuDBDUAkASIJQCQBiCRgsgt+BNA9LzU7GrV7kGv5xBYXdvH4wd863H033Z3LoPXELrnwWvd/dpcEeHADEEmASAIQScCvuFnbbbl7c+VQ2RP71N3BeEmHZ3cpKlix6i41XvL5BgcNf32htlvAgxuASAIQSYBIAhBJwL1M2e125YWLLqmVBs9/5222fnCLp1Ee4Tx5xbq7Z8sLG1yNITsGu0sCPLgBiCRAJAGIJOCG5g66LRfOdgoTweOfL8ztHGpl/S+piJW7c8vrs9h9Wj7akO7rsbslu0sCPLgBiCRAJAGIJOCGwhW3csUq2PjTPc908cSyhwoO0l1c/2zhpnxhBEtd2QnIY1sdsxNszxfm3CUBHtwARBIgkgBEEiCSAHa8zvfa7dR6u+elBqeXDpkgfP5HEtnqePc81u4fMQTX5/zPMi651N0lAR7cAEQSIJIARBJwQ+GKW7k7tLvic74M0X3+QwypHwWv2LHv6JJroNzW6y4J8OAGIJIAkQQgkoAneZ1vxfpqyLZ2wXmy2XMI/tFyj+FOKbDcnBich3tJj9v5rkw9bgAiCRBJACIJEEkAIgl4stfY6vuQealDRt92D1o939IZLKJnL7zyZdA9gfeS9W/9jrhLAjy4AYgkQCQBiCTgV0ypuLW/z1xh7pKtB8dOEA6u/2M7wM8Xfw9ceO6SAA9uACIJEEkAIgkQSQCXeGcPN2FT1q8lyQkbimaL9IvvKDi7enHFhpxYtmQ+9rcywfXPXnjukgAPbgAiCRBJACIJeJJ39x8Y0ku5+MKV+k62InN+G9vsMnYPAu4eZNx9mXVf/93Xj7skwIMbgEgCEEmASAJY8D7/J3f+Y/98q1Gw+Wvn+OUJvItruHK22YpM9qMcUi2qneriJ3J+s8md83eXBHhwAxBJgEgCEEmASAK4xPsh77N7bGuwMlreTXfnxLrbVu9uZbW/rtj5QbTdJ+YuCfDgBiCSAJEEIJIAPjyl4lbubq39m7/0INfy8bsrhkMG0dbOIb7aqYMfeJsTNlt1lwR4cAMQSYBIAhBJgEgCiLvgRwBDuvu+au2eLdfLF081O9Q8u79rsJZcbkvOblN8ox8xZL9x3d9fd0mABzcAkQSIJACRBNxQe8Vt7LzU8haj3RWl7sLc+RX7u9Ug3e7dhrMfZXep1F0S4MENQCQBiCRAJAEseE3uOAPcJQGIJACRBIgkAJEEiCQAkQSIJACRBIgkAJEEiCQAkQSIJACRBCCSAJEEIJIAkQQgkgCRBCCSAJEEIJIAkQRwyH8dVv45eoUAWAAAAABJRU5ErkJggg==" width="156" height="156" alt="Codice QR per lasciare una recensione su Google"></div></td>
+          <td class="review-copy">
+            <div class="review-title i18n" data-it="La tua opinione conta!" data-en="Your opinion matters!">La tua opinione conta!</div>
+            <div class="review-text i18n" data-it="Ti sei trovato bene? Inquadra il QR code con il tuo smartphone e raccontaci la tua esperienza su Google. Grazie!" data-en="Enjoyed your stay? Scan this QR code with your phone and share your experience on Google. Thank you!">Ti sei trovato bene? Inquadra il QR code con il tuo smartphone e raccontaci la tua esperienza su Google. Grazie!</div>
+          </td>
+        </tr></tbody></table>
+      </div>
+    </td>
+    <td class="col-right">
+      <div class="card">
+        <div class="eyebrow i18n" data-it="Info utili" data-en="Useful info">Info utili</div>
+        <table class="info-tbl"><tbody>
+          <tr>
+            <td><span class="it-ic">🔑</span> <span class="it-t"><span class="it-b i18n" data-it="Check-in / out" data-en="Check-in / out">Check-in / out</span><br><span class="i18n" data-it="Dalle 17:00 · entro le 10:00" data-en="From 5:00 PM · by 10:00 AM">Dalle 17:00 · entro le 10:00</span></span></td>
+            <td><span class="it-ic">🌙</span> <span class="it-t"><span class="it-b i18n" data-it="Silenzio" data-en="Quiet hours">Silenzio</span><br><span class="i18n" data-it="22:00 – 7:00" data-en="10:00 PM – 7:00 AM">22:00 – 7:00</span></span></td>
+          </tr>
+          <tr>
+            <td><span class="it-ic">🔥</span> <span class="it-t"><span class="it-b i18n" data-it="Riscaldamento" data-en="Heating">Riscaldamento</span><br><span class="i18n" data-it="Convettori a gas GPL Robur + pellet" data-en="LPG gas convectors (Robur) + pellet stove">Convettori a gas GPL Robur + pellet</span></span></td>
+            <td><span class="it-ic">🔌</span> <span class="it-t"><span class="it-b i18n" data-it="In cucina" data-en="In the kitchen">In cucina</span><br><span class="i18n" data-it="Stufa elettrica in pietra" data-en="Electric stone stove">Stufa elettrica in pietra</span></span></td>
+          </tr>
+          <tr>
+            <td><span class="it-ic">🌡️</span> <span class="it-t"><span class="it-b i18n" data-it="Climatizzatore" data-en="Air conditioning">Climatizzatore</span><br><span class="i18n" data-it="Caldo d'inverno, fresco d'estate" data-en="Warm in winter, cool in summer">Caldo d'inverno, fresco d'estate</span></span></td>
+            <td><span class="it-ic">🅿️</span> <span class="it-t"><span class="it-b i18n" data-it="Parcheggio" data-en="Parking">Parcheggio</span><br><span class="i18n" data-it="Gratuito, qui vicino" data-en="Free, nearby">Gratuito, qui vicino</span></span></td>
+          </tr>
+          <tr>
+            <td><span class="it-ic">🚭</span> <span class="it-t"><span class="it-b i18n" data-it="Fumo" data-en="Smoking">Fumo</span><br><span class="i18n" data-it="Solo in giardino" data-en="Garden only">Solo in giardino</span></span></td>
+            <td><span class="it-ic">🐾</span> <span class="it-t"><span class="it-b i18n" data-it="Animali" data-en="Pets">Animali</span><br><span class="i18n" data-it="Non ammessi" data-en="Not allowed">Non ammessi</span></span></td>
+          </tr>
+          <tr>
+            <td><span class="it-ic">♻️</span> <span class="it-t"><span class="it-b i18n" data-it="Rifiuti" data-en="Waste">Rifiuti</span><br><span class="i18n" data-it="Differenziata, calendario in casa" data-en="Sorted recycling, schedule in the house">Differenziata, calendario in casa</span></span></td>
+            <td></td>
+          </tr>
+        </tbody></table>
+      </div>
+    </td>
+  </tr>
+
+  <!-- RIGA 3: cosa fare + numeri utili -->
+  <tr>
+    <td class="col-left">
+      <div class="card" id="whatCard">
+        <div class="eyebrow i18n" data-it="Cosa fare in Carnia" data-en="What to do in Carnia">Cosa fare in Carnia</div>
+        <div id="acts"></div>
+      </div>
+    </td>
+    <td class="col-right">
+      <div class="card numbers-card" id="usefulCard">
+        <div class="eyebrow i18n" data-it="Numeri utili" data-en="Useful numbers">Numeri utili</div>
+        <div class="num"><span class="b i18n" data-it="🏔️ Dario · Host" data-en="🏔️ Dario · Host">🏔️ Dario · Host</span> <span class="tel">329 945 1083</span><br><span class="s i18n" data-it="WhatsApp · qualsiasi necessità" data-en="WhatsApp · for anything you need">WhatsApp · qualsiasi necessità</span></div>
+        <div class="num"><span class="b i18n" data-it="🚑 Emergenze" data-en="🚑 Emergency">🚑 Emergenze</span> <span class="tel">112</span><br><span class="s i18n" data-it="Numero unico · anche Soccorso Alpino" data-en="Single emergency number · incl. Mountain Rescue">Numero unico · anche Soccorso Alpino</span></div>
+        <div class="num"><span class="b i18n" data-it="📞 Guardia Medica" data-en="📞 Medical Guard (after-hours)">📞 Guardia Medica</span> <span class="tel">116117</span><br><span class="s i18n" data-it="Notti e festivi · Ampezzo" data-en="Nights & holidays · Ampezzo">Notti e festivi · Ampezzo</span></div>
+        <div class="num"><span class="b i18n" data-it="🏥 Pronto Soccorso" data-en="🏥 Emergency Room">🏥 Pronto Soccorso</span> <span class="tel">0433 4881</span><br><span class="s i18n" data-it="Sant'Antonio Abate · Tolmezzo" data-en="Sant'Antonio Abate · Tolmezzo">Sant'Antonio Abate · Tolmezzo</span></div>
+        <div class="num"><span class="b i18n" data-it="💊 Farmacie" data-en="💊 Pharmacies">💊 Farmacie</span><br><span class="s i18n" data-it="Mediis, Ampezzo, Villa Santina, Enemonzo" data-en="Mediis, Ampezzo, Villa Santina, Enemonzo">Mediis, Ampezzo, Villa Santina, Enemonzo</span></div>
+      </div>
+    </td>
+  </tr>
+</tbody></table>
+</div>
+
+<!-- Libreria QR incorporata (funziona offline e su smart TV) -->
+<script>
+var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
+</script>
+
+<script>
+/* ============================================================
+   CONFIGURAZIONE
+   ============================================================ */
+var CFG = {
+  lat: 46.418573,
+  lon: 12.835759,
+  slideMs: 8000,
+  actMs: 8000,
+  wifi: {
+    ssid: "TP-Link",
+    pass: "Gitomo.1&yc",
+    enc:  "WPA",
+    backupSsid: "EOLO - FRITZ!Box 7530 LI",
+    backupPass: "87061595423127173462",
+    keyHash: ""
+  },
+  images: [
+    "https://www.ilbearc.com/images/Vista-dall-esterno.jpg",
+    "https://www.ilbearc.com/images/Feltrone-inverno-2010-012.jpg",
+    "https://www.ilbearc.com/images/Feltrone.jpg",
+    "https://www.ilbearc.com/images/Relax.jpg",
+    "https://www.ilbearc.com/images/Camera-matrimoniale.jpg",
+    "https://www.ilbearc.com/images/Cucina.jpg",
+    "https://www.ilbearc.com/images/Giardino.jpg",
+    "https://www.ilbearc.com/images/Bagno.jpg"
+  ],
+  activities: [
+    { ic:"🚶", ti:"Trekking dalla porta di casa", ti_en:"Hiking right from the doorstep", de:"I sentieri partono da Feltrone: dalla <b>Val Tagliamento</b> al <b>Col Gentile</b> e alle Alpi Tolmezzine. Mappe e percorsi sul nostro sito.", de_en:"Trails start right in Feltrone: from the <b>Tagliamento Valley</b> to <b>Col Gentile</b> and the Tolmezzine Alps. Maps and routes on our website." },
+    { ic:"⛷️", ti:"Sci e Zoncolan", ti_en:"Skiing & Zoncolan", de:"In inverno <b>Monte Zoncolan</b> e <b>Ravascletto</b> per la discesa, <b>Forni di Sopra</b> per fondo e Dolomiti Friulane. A pochi km.", de_en:"In winter, <b>Monte Zoncolan</b> and <b>Ravascletto</b> for downhill, <b>Forni di Sopra</b> for cross-country and the Friulian Dolomites. Just a few km away." },
+    { ic:"♨️", ti:"Terme di Arta", ti_en:"Arta Thermal Baths", de:"Vicino a Tolmezzo, le <b>Terme di Arta</b>: acque termali e relax, perfette dopo una giornata sui sentieri.", de_en:"Near Tolmezzo, the <b>Arta Thermal Baths</b>: thermal waters and relaxation, perfect after a day on the trails." },
+    { ic:"🍽️", ti:"Osteria al Cervo · Lungis", ti_en:"Osteria al Cervo · Lungis", de:"Cucina tipica carnica a due passi. <b>+39 347 715 2842</b>. Da provare frico, cjarsons e formaggi di malga.", de_en:"Traditional Carnian cuisine just steps away. <b>+39 347 715 2842</b>. Try frico, cjarsons and mountain-hut cheeses." },
+    { ic:"🌾", ti:"Agriturismo In Già · Lungis", ti_en:"In Già Farmhouse · Lungis", de:"Cucina carnica genuina in agriturismo. <b>+39 338 171 6413</b>. Sapori di montagna a km zero.", de_en:"Genuine Carnian farmhouse cooking. <b>+39 338 171 6413</b>. Zero-mile mountain flavours." },
+    { ic:"🏞️", ti:"Lago di Cavazzo e Tagliamento", ti_en:"Lake Cavazzo & Tagliamento", de:"Il <b>lago di Cavazzo</b> (il più grande naturale del FVG) e le aree fluviali del <b>Tagliamento</b>, l'ultimo grande fiume alpino selvaggio.", de_en:"<b>Lake Cavazzo</b> (the largest natural lake in the region) and the riverlands of the <b>Tagliamento</b>, the last great wild Alpine river." },
+    { ic:"🏛️", ti:"Musei della Carnia", ti_en:"Museums of Carnia", de:"<b>Museo Carnico</b> a Tolmezzo, <b>Geologico</b> ad Ampezzo, <b>Orologeria</b> a Pesariis, <b>Grande Guerra</b> a Timau.", de_en:"<b>Carnia Museum</b> in Tolmezzo, <b>Geology Museum</b> in Ampezzo, <b>Clockmaking Museum</b> in Pesariis, <b>Great War Museum</b> in Timau." },
+    { ic:"⛪", ti:"Borghi e Pieve di Castoia", ti_en:"Villages & Pieve di Castoia", de:"La <b>Pieve di Castoia</b>, le chiese e i borghi storici di Socchieve, tra i comuni più antichi della Carnia.", de_en:"The <b>Pieve di Castoia</b> church, and the historic villages of Socchieve, among the oldest in Carnia." },
+    { ic:"🍲", ti:"Sapori carnici", ti_en:"Carnian flavours", de:"<b>Cjarsons</b> (ravioli dolce-salato), <b>frico</b>, polenta, formaggi di malga e selvaggina. La cucina di montagna, genuina e generosa.", de_en:"<b>Cjarsons</b> (sweet-and-savoury ravioli), <b>frico</b>, polenta, mountain cheeses and game. Mountain cooking, genuine and generous." }
+  ]
+};
+
+/* ============================================================
+   OROLOGIO + DATA
+   ============================================================ */
+var GIORNI=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+var GIORNI_EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+var MESI_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function two(n){ return (n<10?"0":"")+n; }
+function tick(){
+  var d=new Date();
+  document.getElementById("time").innerHTML = two(d.getHours())+":"+two(d.getMinutes())+'<small>'+two(d.getSeconds())+'</small>';
+  if(window.LANG==="en"){
+    document.getElementById("date").innerHTML = GIORNI_EN[d.getDay()]+", "+MESI_EN[d.getMonth()]+" "+d.getDate();
+  } else {
+    document.getElementById("date").innerHTML = GIORNI[d.getDay()]+" "+d.getDate()+" "+MESI[d.getMonth()];
+  }
+}
+
+/* ============================================================
+   METEO (Open-Meteo) — se non raggiungibile, resta il placeholder
+   ============================================================ */
+var WMO = {0:["☀️","sereno"],1:["🌤️","poco nuvoloso"],2:["⛅","nuvoloso"],3:["☁️","coperto"],
+  45:["🌫️","nebbia"],48:["🌫️","nebbia"],51:["🌦️","pioviggine"],53:["🌦️","pioviggine"],55:["🌧️","pioggia"],
+  61:["🌧️","pioggia"],63:["🌧️","pioggia"],65:["🌧️","pioggia forte"],71:["🌨️","neve"],73:["🌨️","neve"],75:["❄️","neve forte"],
+  80:["🌦️","rovesci"],81:["🌦️","rovesci"],82:["⛈️","rovesci forti"],95:["⛈️","temporale"],96:["⛈️","temporale"],99:["⛈️","temporale"]};
+function loadWeather(){
+  try{
+    var u="https://api.open-meteo.com/v1/forecast?latitude="+CFG.lat+"&longitude="+CFG.lon+"&current=temperature_2m,weather_code&timezone=Europe%2FRome";
+    var x=new XMLHttpRequest();
+    x.open("GET",u,true);
+    x.onreadystatechange=function(){
+      if(x.readyState===4 && x.status===200){
+        try{
+          var j=JSON.parse(x.responseText);
+          var t=Math.round(j.current.temperature_2m);
+          var c=j.current.weather_code;
+          var w=WMO[c]||["·",""];
+          document.getElementById("wxi").innerHTML=w[0];
+          document.getElementById("wxt").innerHTML=t+"°C";
+          document.getElementById("wxd").innerHTML=w[1];
+        }catch(e){}
+      }
+    };
+    x.send();
+  }catch(e){}
+}
+
+/* ============================================================
+   SFONDO A ROTAZIONE
+   ============================================================ */
+function startSlides(){
+  var layers=[document.getElementById("layerA"), document.getElementById("layerB")];
+  if(!CFG.images.length || !layers[0] || !layers[1]) return;
+  var i=0;          // indice immagine corrente
+  var active=0;     // 0 = layerA visibile, 1 = layerB visibile
+
+  function preload(src, cb){
+    var im=new Image();
+    im.onload=function(){ cb(); };
+    im.onerror=function(){ cb(); }; // procede comunque
+    im.src=src;
+  }
+
+  // Prima immagine subito visibile sul primo livello.
+  layers[0].style.backgroundImage='url("'+CFG.images[0]+'")';
+  layers[0].className='layer on';
+
+  setInterval(function(){
+    i=(i+1)%CFG.images.length;
+    var src=CFG.images[i];
+    var next=active^1; // l'altro livello (0->1, 1->0)
+    preload(src, function(){
+      layers[next].style.backgroundImage='url("'+src+'")';
+      layers[next].className='layer on';   // il nuovo entra in dissolvenza
+      layers[active].className='layer';     // il vecchio esce
+      active=next;
+    });
+  }, CFG.slideMs);
+}
+
+/* ============================================================
+   COSA FARE — una voce alla volta
+   ============================================================ */
+function startActs(){
+  var wrap=document.getElementById("acts");
+  var html="";
+  for(var k=0;k<CFG.activities.length;k++){
+    var a=CFG.activities[k];
+    var tiEn=a.ti_en||a.ti;
+    var deEn=a.de_en||a.de;
+    html+='<div class="act'+(k===0?' on':'')+'">'
+        + '<div class="ic">'+a.ic+'</div>'
+        + '<div class="ti i18n" data-it="'+escAttr(a.ti)+'" data-en="'+escAttr(tiEn)+'">'+(window.LANG==="en"?tiEn:a.ti)+'</div>'
+        + '<div class="de i18n" data-it="'+escAttr(a.de)+'" data-en="'+escAttr(deEn)+'">'+(window.LANG==="en"?deEn:a.de)+'</div>'
+        + '</div>';
+  }
+  wrap.innerHTML=html;
+  var els=wrap.getElementsByTagName("div");
+  var acts=[];
+  for(var m=0;m<els.length;m++){ if(els[m].className.indexOf("act")===0) acts.push(els[m]); }
+  var i=0;
+  setInterval(function(){
+    acts[i].className="act";
+    i=(i+1)%acts.length;
+    acts[i].className="act on";
+    alignUsefulNumbers();
+  }, CFG.actMs);
+  alignUsefulNumbers();
+}
+
+// Escape per inserire testo (che può contenere <b>, virgolette) negli attributi.
+function escAttr(str){
+  return String(str).replace(/&/g,"&amp;").replace(/"/g,"&quot;");
+}
+
+/* ============================================================
+   WIFI — visualizzazione automatica + QR
+   ============================================================ */
+function escWifi(s){ return s.replace(/([\\;,:"])/g, "\\$1"); }
+
+function drawQr(){
+  var qbox=document.getElementById("wifiQr");
+  if(qbox){
+    qbox.innerHTML="";
+    var payload="WIFI:T:"+CFG.wifi.enc+";S:"+escWifi(CFG.wifi.ssid)+";P:"+escWifi(CFG.wifi.pass)+";;";
+    try{
+      new QRCode(qbox, { text:payload, width:156, height:156, colorDark:"#14110d", colorLight:"#ffffff", correctLevel:QRCode.CorrectLevel.M });
+    }catch(e){
+      qbox.innerHTML='<div style="width:156px;height:156px;color:#14110d;font-size:13px;padding:12px;">Vedi rete e password a lato</div>';
+    }
+  }
+  var qbox2=document.getElementById("wifiQr2");
+  if(qbox2 && CFG.wifi.backupSsid){
+    qbox2.innerHTML="";
+    var payload2="WIFI:T:"+CFG.wifi.enc+";S:"+escWifi(CFG.wifi.backupSsid)+";P:"+escWifi(CFG.wifi.backupPass)+";;";
+    try{
+      new QRCode(qbox2, { text:payload2, width:68, height:68, colorDark:"#14110d", colorLight:"#ffffff", correctLevel:QRCode.CorrectLevel.M });
+    }catch(e){
+      qbox2.innerHTML='<div style="width:68px;height:68px;color:#14110d;font-size:9px;padding:4px;">Vedi rete a lato</div>';
+    }
+  }
+}
+
+function showWifi(){
+  document.getElementById("wifiUnlocked").style.display="block";
+  document.getElementById("wifiLocked").style.display="none";
+  document.getElementById("wifiSsid").innerHTML=CFG.wifi.ssid;
+  document.getElementById("wifiPass").innerHTML=CFG.wifi.pass;
+  var ssid2=document.getElementById("wifiSsid2");
+  var pass2=document.getElementById("wifiPass2");
+  if(ssid2) ssid2.innerHTML=CFG.wifi.backupSsid||"";
+  if(pass2) pass2.innerHTML=CFG.wifi.backupPass||"";
+  drawQr();
+}
+
+function hexFromBuffer(buf){
+  var b=new Uint8Array(buf), s="";
+  for(var i=0;i<b.length;i++){ s+=(b[i]<16?"0":"")+b[i].toString(16); }
+  return s;
+}
+
+/* SHA-256 in puro JS: mantenuto come compatibilità con eventuali configurazioni future.
+   Con keyHash vuoto, il Wi-Fi viene mostrato automaticamente all’avvio. */
+function sha256Hex(ascii){
+  function rr(n,x){ return (x>>>n)|(x<<(32-n)); }
+  var mathPow=Math.pow, maxWord=mathPow(2,32), result="";
+  var words=[], asciiBitLength=ascii.length*8;
+  var hash=sha256Hex.h=sha256Hex.h||[];
+  var k=sha256Hex.k=sha256Hex.k||[];
+  var primeCounter=k.length;
+  var isComposite={};
+  for(var candidate=2; primeCounter<64; candidate++){
+    if(!isComposite[candidate]){
+      for(var i=0;i<313;i+=candidate){ isComposite[i]=candidate; }
+      hash[primeCounter]=(mathPow(candidate,0.5)*maxWord)|0;
+      k[primeCounter++]=(mathPow(candidate,1/3)*maxWord)|0;
+    }
+  }
+  ascii+="\x80";
+  while(ascii.length%64-56) ascii+="\x00";
+  for(var i2=0;i2<ascii.length;i2++){
+    var j=ascii.charCodeAt(i2);
+    if(j>>8) return "";
+    words[i2>>2]|=j<<((3-i2)%4)*8;
+  }
+  words[words.length]=((asciiBitLength/maxWord)|0);
+  words[words.length]=(asciiBitLength);
+  for(var jj=0;jj<words.length;){
+    var w=words.slice(jj,jj+=16);
+    var oldHash=hash;
+    hash=hash.slice(0,8);
+    for(var i3=0;i3<64;i3++){
+      var w15=w[i3-15], w2=w[i3-2];
+      var a=hash[0], e=hash[4];
+      var temp1=hash[7]+(rr(6,e)^rr(11,e)^rr(25,e))+((e&hash[5])^((~e)&hash[6]))+k[i3]+
+        (w[i3]=(i3<16)?(w[i3]|0):(
+          w[i3-16]+(rr(7,w15)^rr(18,w15)^(w15>>>3))+w[i3-7]+(rr(17,w2)^rr(19,w2)^(w2>>>10))
+        )|0);
+      var temp2=(rr(2,a)^rr(13,a)^rr(22,a))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(temp1+temp2)|0].concat(hash);
+      hash[4]=(hash[4]+temp1)|0;
+    }
+    for(var i4=0;i4<8;i4++){ hash[i4]=(hash[i4]+oldHash[i4])|0; }
+  }
+  for(var i5=0;i5<8;i5++){
+    for(var j2=3;j2+1;j2--){
+      var b=(hash[i5]>>(j2*8))&255;
+      result+=((b<16)?0:"")+b.toString(16);
+    }
+  }
+  return result;
+}
+
+function verifyKey(k, expected){
+  // 1) crypto.subtle se disponibile (contesto sicuro, motore recente)
+  try{
+    if(window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder){
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(k)).then(function(buf){
+        if(hexFromBuffer(buf)===expected){ showWifi(); }
+      }).catch(function(){ if(sha256Hex(k)===expected){ showWifi(); } });
+      return;
+    }
+  }catch(e){}
+  // 2) fallback JS puro (smart TV datate)
+  try{ if(sha256Hex(k)===expected){ showWifi(); } }catch(e){}
+}
+
+function checkUnlock(){
+  var w=CFG.wifi;
+  if(!w.keyHash){ showWifi(); return; }
+  var m=location.search.match(/[?&]k=([^&]*)/);
+  var k=m?decodeURIComponent(m[1]):"";
+  if(!k){ return; } // resta bloccato
+  verifyKey(k, w.keyHash);
+}
+
+
+/* ============================================================
+   MUSICA NATALIZIA
+   Attiva dal giorno 8 dicembre al 6 gennaio compreso, secondo
+   la data locale della TV. Volume discreto e ripetizione continua.
+   Se il browser blocca l'avvio automatico, usare il pulsante
+   nell'angolo in basso a destra con il telecomando.
+   ============================================================ */
+var christmasMusicInSeason = false;
+var christmasMusicManualOff = false;
+var christmasMusicAutoAttempted = false;
+var christmasMusicStatus = "blocked";
+
+function isChristmasMusicSeason(date){
+  var month = date.getMonth(); // 0 = gennaio, 11 = dicembre
+  var day = date.getDate();
+  return (month === 11 && day >= 8) || (month === 0 && day <= 6);
+}
+
+function setChristmasMusicStatus(status){
+  christmasMusicStatus = status;
+  var btn = document.getElementById("musicToggle");
+  if(!btn) return;
+  var english = window.LANG === "en";
+  var labels = {
+    playing: english ? "♫ MUSIC ON" : "♫ MUSICA ON",
+    paused: english ? "♫ MUSIC OFF" : "♫ MUSICA OFF",
+    blocked: english ? "♫ PLAY MUSIC" : "♫ ATTIVA MUSICA",
+    error: english ? "♫ AUDIO ERROR" : "♫ AUDIO NON DISP."
+  };
+  btn.innerHTML = labels[status] || labels.blocked;
+  btn.className = status === "playing" ? "" : "off";
+  btn.setAttribute("aria-pressed", status === "playing" ? "true" : "false");
+  btn.setAttribute("aria-label", labels[status] || labels.blocked);
+  btn.title = labels[status] || labels.blocked;
+}
+
+function playChristmasMusic(){
+  var audio = document.getElementById("christmasMusic");
+  if(!audio || !christmasMusicInSeason) return;
+  audio.volume = 0.18;
+  audio.loop = true;
+  try{
+    var result = audio.play();
+    if(result && typeof result.then === "function"){
+      result.then(function(){ setChristmasMusicStatus("playing"); })
+            .catch(function(){ setChristmasMusicStatus("blocked"); });
+    } else {
+      // Compatibilità con browser TV meno recenti che non restituiscono una Promise.
+      window.setTimeout(function(){
+        setChristmasMusicStatus(audio.paused ? "blocked" : "playing");
+      }, 900);
+    }
+  }catch(e){
+    setChristmasMusicStatus("blocked");
+  }
+}
+
+function toggleChristmasMusic(){
+  if(!isChristmasMusicSeason(new Date())) return;
+  var audio = document.getElementById("christmasMusic");
+  if(!audio) return;
+  if(audio.paused){
+    christmasMusicManualOff = false;
+    christmasMusicAutoAttempted = true;
+    playChristmasMusic();
+  } else {
+    audio.pause();
+    christmasMusicManualOff = true;
+    setChristmasMusicStatus("paused");
+  }
+}
+
+var christmasGreetingTimer = null;
+var christmasGreetingLetters = [];
+
+function prepareChristmasGreeting(){
+  var box = document.getElementById("christmasGreeting");
+  if(!box || christmasGreetingLetters.length) return;
+  var phrase = "Merry Christmas and Happy New Year";
+  var html = "";
+  for(var i=0;i<phrase.length;i++){
+    var ch = phrase.charAt(i);
+    html += "<span>" + (ch === " " ? "&nbsp;" : ch) + "</span>";
+  }
+  box.innerHTML = html;
+  var spans = box.getElementsByTagName("span");
+  for(var j=0;j<spans.length;j++){ christmasGreetingLetters.push(spans[j]); }
+}
+
+function startChristmasGreeting(){
+  prepareChristmasGreeting();
+  if(christmasGreetingTimer !== null || !christmasGreetingLetters.length) return;
+  var index = 0;
+  var stepMs = Math.round(26000 / christmasGreetingLetters.length);
+  function revealNext(){
+    if(index >= christmasGreetingLetters.length){
+      for(var k=0;k<christmasGreetingLetters.length;k++){
+        christmasGreetingLetters[k].className = "";
+      }
+      index = 0;
+    }
+    christmasGreetingLetters[index].className = "formed";
+    index++;
+  }
+  revealNext();
+  christmasGreetingTimer = window.setInterval(revealNext, stepMs);
+}
+
+function stopChristmasGreeting(){
+  if(christmasGreetingTimer !== null){
+    window.clearInterval(christmasGreetingTimer);
+    christmasGreetingTimer = null;
+  }
+  for(var i=0;i<christmasGreetingLetters.length;i++){
+    christmasGreetingLetters[i].className = "";
+  }
+}
+
+function updateSleighVisibility(inSeason){
+  var track = document.getElementById("sleighTrack");
+  var card = document.getElementById("usefulCard");
+  var btn = document.getElementById("musicToggle");
+  if(!track) return;
+
+  // La slitta compare solo nel periodo natalizio e solo se sotto ai
+  // riquadri rimane spazio sufficiente: non copre mai le informazioni.
+  var winH = window.innerHeight || document.documentElement.clientHeight || 0;
+  if(typeof alignUsefulNumbers === "function") alignUsefulNumbers();
+  var what = document.getElementById("whatCard");
+  var useful = document.getElementById("usefulCard");
+  var bottom = 0;
+  if(what) bottom = Math.max(bottom, what.getBoundingClientRect().bottom);
+  if(useful) bottom = Math.max(bottom, useful.getBoundingClientRect().bottom);
+  var gap = winH - bottom;
+  var canShow = !!inSeason && gap >= 78;
+  var wasVisible = track.style.display === "block";
+  track.style.display = canShow ? "block" : "none";
+  if(canShow && !wasVisible){ startChristmasGreeting(); }
+  else if(!canShow && wasVisible){ stopChristmasGreeting(); }
+
+  // Quando la slitta è visibile, il tasto audio sale sopra la fascia animata.
+  if(btn) btn.style.bottom = canShow ? "27px" : "16px";
+}
+
+function updateChristmasMusicSeason(){
+  var audio = document.getElementById("christmasMusic");
+  var btn = document.getElementById("musicToggle");
+  var inSeason = isChristmasMusicSeason(new Date());
+  updateSleighVisibility(inSeason);
+
+  if(!inSeason){
+    if(audio){ audio.pause(); try{ audio.currentTime = 0; }catch(e){} }
+    if(btn) btn.style.display = "none";
+    christmasMusicInSeason = false;
+    christmasMusicManualOff = false;
+    christmasMusicAutoAttempted = false;
+    return;
+  }
+
+  if(btn) btn.style.display = "block";
+  if(!christmasMusicInSeason){
+    christmasMusicInSeason = true;
+    christmasMusicManualOff = false;
+    christmasMusicAutoAttempted = false;
+    setChristmasMusicStatus("blocked");
+  }
+
+  if(!christmasMusicAutoAttempted && !christmasMusicManualOff){
+    christmasMusicAutoAttempted = true;
+    playChristmasMusic();
+  } else if(audio && !audio.paused){
+    setChristmasMusicStatus("playing");
+  } else if(christmasMusicManualOff){
+    setChristmasMusicStatus("paused");
+  }
+}
+
+function initChristmasMusic(){
+  var btn = document.getElementById("musicToggle");
+  var audio = document.getElementById("christmasMusic");
+  if(btn) btn.onclick = toggleChristmasMusic;
+  if(audio && audio.addEventListener){
+    audio.addEventListener("error", function(){ setChristmasMusicStatus("error"); }, false);
+  }
+  updateChristmasMusicSeason();
+  // Consente lo spegnimento automatico dopo il 6 gennaio anche a pagina già aperta.
+  window.setInterval(updateChristmasMusicSeason, 60000);
+}
+
+/* ============================================================
+   AVVIO + ridisegno al risveglio della TV
+   ============================================================ */
+/* ============================================================
+   ALLINEAMENTO BOX: porta il bordo inferiore di "Numeri utili"
+   alla stessa altezza di "Cosa fare in Carnia". Il calcolo viene
+   ripetuto quando cambia l'attività o la lingua. Tiene conto anche
+   dell'eventuale scala applicata da autoFit sulle TV più piccole.
+   ============================================================ */
+function alignUsefulNumbers(){
+  var what=document.getElementById("whatCard");
+  var useful=document.getElementById("usefulCard");
+  var fit=document.getElementById("fit");
+  if(!what || !useful) return;
+
+  // Riparto sempre dalla posizione naturale per evitare accumuli.
+  useful.style.top="0px";
+  var scale=1;
+  if(fit && window.getComputedStyle){
+    var tr=window.getComputedStyle(fit).transform;
+    if(tr && tr!=="none"){
+      var match=tr.match(/^matrix\(([^,]+)/);
+      if(match){ scale=parseFloat(match[1]) || 1; }
+    }
+  }
+
+  var leftBottom=what.getBoundingClientRect().bottom;
+  var rightBottom=useful.getBoundingClientRect().bottom;
+  var difference=rightBottom-leftBottom;
+  if(difference>1){ useful.style.top=(-difference/scale)+"px"; }
+}
+
+/* ============================================================
+   AUTO-FIT: adatta il contenuto all'altezza dello schermo.
+   Se il contenuto è più alto della finestra, scala il wrapper
+   #fit finché rientra. Funziona su qualsiasi risoluzione TV,
+   senza dover indovinare le dimensioni. Se transform non è
+   supportato, non fa danni: il contenuto resta invariato.
+   ============================================================ */
+function autoFit(){
+  var fit=document.getElementById("fit");
+  if(!fit) return;
+  // Azzero una scala precedente per misurare l'altezza naturale.
+  fit.style.transform="none";
+  // Altezza reale del contenuto e della finestra visibile.
+  var contentH=fit.scrollHeight || fit.offsetHeight;
+  var winH=window.innerHeight || document.documentElement.clientHeight;
+  if(!contentH || !winH) return;
+  var christmasNow = (typeof isChristmasMusicSeason === "function") && isChristmasMusicSeason(new Date());
+  var reservedBand = christmasNow ? 80 : 0;
+  var availableH = Math.max(100, winH - reservedBand);
+  if(contentH > availableH){
+    var scale=availableH/contentH;
+    // Non scendo sotto un limite ragionevole per non rendere illeggibile.
+    var minScale = (christmasNow && winH <= 760) ? 0.46 : 0.5;
+    if(scale < minScale){ scale = minScale; }
+    // Applico la scala solo se il browser conosce transform.
+    var s=fit.style;
+    if("transform" in s || "webkitTransform" in s || "msTransform" in s){
+      var v="scale("+scale+")";
+      s.transform=v; s.webkitTransform=v; s.msTransform=v;
+    }
+  }
+  alignUsefulNumbers();
+  // Dopo ogni ridimensionamento ricontrollo lo spazio libero per la slitta.
+  if(typeof updateSleighVisibility === "function"){
+    updateSleighVisibility(christmasMusicInSeason);
+  }
+}
+
+/* ============================================================
+   LINGUA: italiano di default, alternanza automatica ogni 2 min.
+   Ogni elemento con classe .i18n ha data-it e data-en.
+   applyLang() sostituisce il contenuto senza ricaricare la pagina.
+   ============================================================ */
+window.LANG = "it";
+function applyLang(lang){
+  window.LANG = lang;
+  var els = document.getElementsByClassName("i18n");
+  for(var i=0;i<els.length;i++){
+    var val = els[i].getAttribute("data-"+lang);
+    if(val!==null){ els[i].innerHTML = val; }
+  }
+  // aggiorno data e badge
+  var badge=document.getElementById("langBadge");
+  if(badge){ badge.innerHTML = (lang==="en"?"EN":"IT"); }
+  tick(); // riscrive la data nella lingua giusta
+  if(christmasMusicInSeason){ setChristmasMusicStatus(christmasMusicStatus); }
+  autoFit(); // il testo tradotto può cambiare l'altezza
+}
+function startLangRotation(){
+  setInterval(function(){
+    applyLang(window.LANG==="it" ? "en" : "it");
+  }, 60000); // 60 secondi
+}
+
+function boot(){
+  applyLang("it");            // parte in italiano
+  tick(); setInterval(tick,1000);
+  loadWeather(); setInterval(loadWeather, 600000);
+  startSlides();
+  startActs();
+  checkUnlock();
+  initChristmasMusic();
+  startLangRotation();        // avvia l'alternanza IT/EN
+  // L'auto-fit gira dopo che il contenuto è stato disegnato.
+  autoFit();
+  setTimeout(autoFit, 300);   // seconda passata: QR e meteo possono cambiare l'altezza
+  setTimeout(autoFit, 1500);
+}
+if(document.readyState==="complete" || document.readyState==="interactive"){ boot(); }
+else{ if(window.addEventListener){ window.addEventListener("DOMContentLoaded",boot,false); } else { window.onload=boot; } }
+
+// Ricalcola l'auto-fit se la finestra cambia dimensione.
+if(window.addEventListener){ window.addEventListener("resize", autoFit, false); }
+
+// Ridisegna il QR SOLO se è davvero sparito (usato dal timer periodico).
+function ensureQr(){
+  var qbox=document.getElementById("wifiQr");
+  var qbox2=document.getElementById("wifiQr2");
+  var unlocked=document.getElementById("wifiUnlocked");
+  if(!unlocked || unlocked.style.display==="none") return;
+  var mainMissing = qbox && qbox.childNodes.length===0;
+  var backupMissing = CFG.wifi.backupSsid && qbox2 && qbox2.childNodes.length===0;
+  if(mainMissing || backupMissing){ drawQr(); }
+}
+
+// Al risveglio dallo standby: ridisegna il QR se serve e riadatta il layout.
+function redrawIfMissing(){
+  ensureQr();
+  autoFit();
+}
+if(window.addEventListener){
+  document.addEventListener("visibilitychange", redrawIfMissing, false);
+  window.addEventListener("pageshow", redrawIfMissing, false);
+  window.addEventListener("focus", redrawIfMissing, false);
+}
+
+// Rete di sicurezza per le TV che non emettono gli eventi di risveglio:
+// ogni 10s controlla SOLO il QR (non ripete l'autoFit). Non fa nulla se
+// il QR è già presente, quindi è un costo trascurabile.
+setInterval(ensureQr, 10000);
+</script>
+</body>
+</html>
