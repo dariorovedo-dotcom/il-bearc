@@ -59,13 +59,13 @@
  "servizi.h35": "Klimaanlage",
  "servizi.p6": "Perfektes Klima zu jeder Jahreszeit dank Klimaanlage — schlafen und entspannen Sie stets unter idealen Bedingungen.",
  "servizi.h36": "Voll ausgestattete Küche",
- "servizi.p7": "Komplette Küche mit Geschirrspüler, Mikrowelle, Kochfeld und Toaster. Alles, was Sie brauchen, um sich wie zu Hause zu fühlen.",
+ "servizi.p7": "Komplette Küche mit Geschirrspüler, Mikrowelle, Kochfeld und Toaster. Eine Waschmaschine ist ebenfalls im Haus vorhanden. Alles, was Sie brauchen, um sich wie zu Hause zu fühlen.",
  "servizi.h37": "Sat-TV",
  "servizi.p8": "Flachbildfernseher mit Satellitenkanälen im Wohnzimmer. Geräumiger Wohn- und Essbereich für gemütliche Abende im Haus.",
  "servizi.h38": "Pelletofen",
  "servizi.p9": "Pelletofen im Wohnzimmer für kalte Abende. Die Pellets sind im Übernachtungspreis inbegriffen: keine Sorgen, nur die wohlige Wärme eines Berghauses.",
  "servizi.h39": "Schlafzimmer und Wäsche",
- "servizi.p10": "Ein Zimmer mit Doppelbett, ein Zimmer mit zwei Einzelbetten. Bettwäsche und Handtücher werden gestellt. Ein Kinderbett ist auf Anfrage verfügbar.",
+ "servizi.p10": "Ein Zimmer mit Doppelbett, ein Zimmer mit zwei Einzelbetten. Bettwäsche und Handtücher werden gestellt. Ein Kinderbett für Babys und Kleinkinder ist auf Anfrage verfügbar.",
  "attivita.p1": "Was Sie in der Umgebung unternehmen können",
  "attivita.h21": "Abenteuer und Erholung<br>zum Greifen nah",
  "attivita.span1": "⭐ Nicht verpassen",
@@ -224,5 +224,9 @@
  "cal.alertMinStay": "⚠️ Mindestaufenthalt: 3 Nächte.\nDer gewählte Zeitraum ({N}) liegt unter dem zulässigen Minimum.\nBitte wählen Sie mindestens 3 Nächte.",
  "cal.nightSing": "Nacht",
  "cal.nightPlur": "Nächte",
- "cal.avaibook": "de"
+ "cal.avaibook": "de",
+ "cal.alertDates": "⚠️ Bitte wählen Sie zuerst An- und Abreisedatum.",
+ "cal.alertMinCal": "⚠️ Mindestaufenthalt: 3 Nächte.\nBitte wählen Sie ein Abreisedatum mit mindestens 3 Nächten.",
+ "cal.alertBooked": "Der gewählte Zeitraum enthält nicht verfügbare Tage. Bitte wählen Sie andere Daten.",
+ "cal.alertGuests": "Das Haus bietet Platz für maximal 4 Personen, Kinder inbegriffen."
 }

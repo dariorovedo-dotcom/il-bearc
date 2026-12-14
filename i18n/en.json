@@ -59,13 +59,13 @@
  "servizi.h35": "Air conditioning",
  "servizi.p6": "The perfect climate in every season thanks to the air-conditioning system, so you can sleep and relax in ideal conditions all year round.",
  "servizi.h36": "Fully equipped kitchen",
- "servizi.p7": "Complete kitchen with dishwasher, microwave, hob and toaster. Everything you need to feel at home.",
+ "servizi.p7": "Complete kitchen with dishwasher, microwave, hob and toaster. A washing machine is also available in the house. Everything you need to feel at home.",
  "servizi.h37": "Satellite TV",
  "servizi.p8": "Flat-screen TV with satellite channels in the living room. Spacious lounge and dining area for pleasant evenings at home.",
  "servizi.h38": "Pellet stove",
  "servizi.p9": "Pellet stove in the living room for cold evenings. Pellets are included in the price of your stay: nothing to worry about, just the enveloping warmth of a mountain home.",
  "servizi.h39": "Bedrooms and linen",
- "servizi.p10": "One bedroom with a double bed, one bedroom with two single beds. Bed linen and towels provided. A cot for small children is available on request.",
+ "servizi.p10": "One bedroom with a double bed, one bedroom with two single beds. Bed linen and towels provided. A cot for babies and small children is available on request.",
  "attivita.p1": "Things to do nearby",
  "attivita.h21": "Adventure and relaxation<br>within easy reach",
  "attivita.span1": "⭐ Not to be missed",
@@ -224,5 +224,9 @@
  "cal.alertMinStay": "⚠️ Minimum stay: 3 nights.\nThe selected period ({N}) is shorter than the minimum allowed.\nPlease select at least 3 nights.",
  "cal.nightSing": "night",
  "cal.nightPlur": "nights",
- "cal.avaibook": "en"
+ "cal.avaibook": "en",
+ "cal.alertDates": "⚠️ Please select your arrival and departure dates first.",
+ "cal.alertMinCal": "⚠️ Minimum stay: 3 nights.\nPlease choose a departure date that gives at least 3 nights.",
+ "cal.alertBooked": "The selected period includes unavailable dates. Please choose different dates.",
+ "cal.alertGuests": "The house sleeps a maximum of 4 guests, children included."
 }
