@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-bearc-static="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,14 +10,22 @@
 <!-- Open Graph (anteprima social) -->
 <meta property="og:title" content="Il Bearč — Casa Vacanze a Socchieve, Carnia · 9.7/10 su Booking">
 <meta property="og:description" content="Montagna, natura e relax a Feltrone, Socchieve (UD). A 696m tra le Alpi Carniche. 2 camere, 1 bagno, 4 ospiti, giardino. A 30 km dallo Zoncolan.">
-<meta property="og:image" content="images/Vista-dall-esterno.jpg">
+<meta property="og:image" content="https://www.ilbearc.com/images/Vista-dall-esterno.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.ilbearc.com/">
+<meta property="og:locale" content="it_IT">
+
+<!-- Versioni linguistiche (EN e DE generate automaticamente da scripts/genera-lingue.py) -->
+<link rel="canonical" href="https://www.ilbearc.com/">
+<link rel="alternate" hreflang="it" href="https://www.ilbearc.com/">
+<link rel="alternate" hreflang="en" href="https://www.ilbearc.com/en/">
+<link rel="alternate" hreflang="de" href="https://www.ilbearc.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Il Bearč — Casa Vacanze in Carnia">
-<meta name="twitter:image" content="images/Vista-dall-esterno.jpg">
+<meta name="twitter:image" content="https://www.ilbearc.com/images/Vista-dall-esterno.jpg">
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -159,8 +167,8 @@
 <meta name="theme-color" content="#1f1f1f">
 
 <!-- Icone -->
-<link rel="icon" type="image/jpeg" href="images/Logo.jpg">
-<link rel="apple-touch-icon" href="images/Logo.jpg">
+<link rel="icon" type="image/jpeg" href="/images/Logo.jpg">
+<link rel="apple-touch-icon" href="/images/Logo.jpg">
 
 <!-- Font locali (privacy-friendly, no Google Fonts) -->
 <style>
@@ -169,42 +177,42 @@
     font-style: normal;
     font-weight: 300;
     font-display: swap;
-    src: url('fonts/jost-300.woff2') format('woff2');
+    src: url('/fonts/jost-300.woff2') format('woff2');
   }
   @font-face {
     font-family: 'Jost';
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url('fonts/jost-400.woff2') format('woff2');
+    src: url('/fonts/jost-400.woff2') format('woff2');
   }
   @font-face {
     font-family: 'Jost';
     font-style: normal;
     font-weight: 500;
     font-display: swap;
-    src: url('fonts/jost-500.woff2') format('woff2');
+    src: url('/fonts/jost-500.woff2') format('woff2');
   }
   @font-face {
     font-family: 'Playfair Display';
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url('fonts/playfair-display-400.woff2') format('woff2');
+    src: url('/fonts/playfair-display-400.woff2') format('woff2');
   }
   @font-face {
     font-family: 'Playfair Display';
     font-style: italic;
     font-weight: 400;
     font-display: swap;
-    src: url('fonts/playfair-display-400-italic.woff2') format('woff2');
+    src: url('/fonts/playfair-display-400-italic.woff2') format('woff2');
   }
   @font-face {
     font-family: 'Playfair Display';
     font-style: normal;
     font-weight: 600;
     font-display: swap;
-    src: url('fonts/playfair-display-600.woff2') format('woff2');
+    src: url('/fonts/playfair-display-600.woff2') format('woff2');
   }
 </style>
 
@@ -268,7 +276,7 @@
   @media (prefers-reduced-motion: reduce) {
     .hero-video { display: none; }
     .hero::before { display: none; }
-    .hero { background: linear-gradient(to bottom, rgba(15,30,20,0.55) 0%, rgba(30,58,47,0.3) 60%, rgba(245,240,232,0) 100%), url('images/Vista-dall-esterno.jpg') center/cover no-repeat; }
+    .hero { background: linear-gradient(to bottom, rgba(15,30,20,0.55) 0%, rgba(30,58,47,0.3) 60%, rgba(245,240,232,0) 100%), url('/images/Vista-dall-esterno.jpg') center/cover no-repeat; }
   }
 
   .hero-badge {
@@ -1619,15 +1627,15 @@
   <div class="ib-fog ib-fog1" id="ibFog1"></div>
   <div class="ib-fog ib-fog2" id="ibFog2"></div>
   <div class="ib-fog ib-fog3" id="ibFog3"></div>
-  <div class="ib-logo" id="ibLogo"><img src="images/logo-intro-trasparente.png" alt="Il Bearč — Casa Vacanze"></div>
+  <div class="ib-logo" id="ibLogo"><img src="/images/logo-intro-trasparente.png" alt="Il Bearč — Casa Vacanze"></div>
   <div class="ib-welcome" id="ibWelcome"><h2 data-i18n="global.h21">Benvenuto al Bearč</h2><p data-i18n="global.p1">Dove la Carnia racconta la sua storia.</p></div>
 </div>
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <video class="hero-video" muted loop playsinline preload="none" poster="hero-hd.jpg" aria-hidden="true" tabindex="-1">
-    <source data-src="bearc-hero-hd.webm" type="video/webm">
-    <source data-src="bearc-hero-hd.mp4" type="video/mp4">
+  <video class="hero-video" muted loop playsinline preload="none" poster="/hero-hd.jpg" aria-hidden="true" tabindex="-1">
+    <source data-src="/bearc-hero-hd.webm" type="video/webm">
+    <source data-src="/bearc-hero-hd.mp4" type="video/mp4">
   </video>
   <span data-i18n="home.span1" class="hero-badge">Carnia · Friuli Venezia Giulia · 696m</span>
   <h1>Il <em>Bearč</em></h1>
@@ -1644,7 +1652,7 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#home" class="nav-logo-wrap" data-i18n-aria="aria.home" aria-label="Il Bearč - Torna su"><img src="images/Logo.jpg" alt="Logo Il Bearč" class="nav-logo-img" decoding="async"><span class="nav-logo">Il Bearč</span></a>
+  <a href="#home" class="nav-logo-wrap" data-i18n-aria="aria.home" aria-label="Il Bearč - Torna su"><img src="/images/Logo.jpg" alt="Logo Il Bearč" class="nav-logo-img" decoding="async"><span class="nav-logo">Il Bearč</span></a>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" onclick="toggleNav()">
     <span></span><span></span><span></span>
   </button>
@@ -1653,8 +1661,8 @@
     <li data-i18n="nav.li2"><a href="#galleria">Foto</a></li>
     <li data-i18n="nav.li3"><a href="#servizi">Servizi</a></li>
     <li data-i18n="nav.li4"><a href="#attivita">Attività</a></li>
-    <li data-i18n="nav.li5"><a href="trekking.html">Trekking</a></li>
-    <li data-i18n="nav.li6"><a href="cucina.html">Cucina</a></li>
+    <li data-i18n="nav.li5"><a href="/trekking.html">Trekking</a></li>
+    <li data-i18n="nav.li6"><a href="/cucina.html">Cucina</a></li>
     <li data-i18n="nav.li7"><a href="#storia">Storia</a></li>
     <li data-i18n="nav.li8"><a href="#recensioni">Recensioni</a></li>
     <li data-i18n="nav.li9"><a href="#disponibilita">Disponibilità</a></li>
@@ -1673,7 +1681,7 @@
         <h2 data-i18n="about.h21" class="section-title">Una casa nel cuore<br>delle Alpi Carniche</h2>
         <p data-i18n="about.p2">Ci trovate a Feltrone, un ameno paesino della Carnia, immerso nel verde a <strong>696 metri di altitudine</strong>, in comune di Socchieve, nella regione Friuli Venezia Giulia, non lontano dal confine con l'Austria.</p>
         <p data-i18n="about.p3">La casa gode di una posizione soleggiata dalla mattina alla sera, dotata di ampio giardino recintato dove i bambini possono giocare — ideale per chi cerca tranquillità lontano dai rumori e dall'inquinamento.</p>
-        <p data-i18n="about.p4">Passeggiate tra antichi boschi di faggio e abete, incorniciati dalle cime suggestive delle Alpi Carniche, <a href="trekking.html" style="color: var(--forest); font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px;">trekking</a>, mountain bike, sci. Il Bearč è il punto di partenza perfetto per vivere la montagna autentica.</p>
+        <p data-i18n="about.p4">Passeggiate tra antichi boschi di faggio e abete, incorniciati dalle cime suggestive delle Alpi Carniche, <a href="/trekking.html" style="color: var(--forest); font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px;">trekking</a>, mountain bike, sci. Il Bearč è il punto di partenza perfetto per vivere la montagna autentica.</p>
         <div class="stats-row">
           <div data-i18n="about.div1" class="stat"><span class="stat-num">2</span><span class="stat-lbl">Camere da letto</span></div>
           <div data-i18n="about.div2" class="stat"><span class="stat-num">4</span><span class="stat-lbl">Persone max</span></div>
@@ -1684,7 +1692,7 @@
         </div>
       </div>
       <div class="about-img">
-        <img src="images/Soggiorno.jpg" alt="Soggiorno luminoso della casa vacanze Il Bearč a Feltrone, Socchieve, Carnia" data-i18n-alt="alt.about" loading="lazy" decoding="async">
+        <img src="/images/Soggiorno.jpg" alt="Soggiorno luminoso della casa vacanze Il Bearč a Feltrone, Socchieve, Carnia" data-i18n-alt="alt.about" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -1697,51 +1705,51 @@
     <h2 data-i18n="galleria.h21" class="section-title">Galleria fotografica</h2>
     <div class="gallery-grid">
       <div class="gallery-item" onclick="openLightbox(0)">
-        <img src="images/Vista-dall-esterno.jpg" alt="Vista esterna della casa" data-i18n-alt="alt.g1" loading="lazy" decoding="async">
+        <img src="/images/Vista-dall-esterno.jpg" alt="Vista esterna della casa" data-i18n-alt="alt.g1" loading="lazy" decoding="async">
         <div data-i18n="galleria.div1" class="gallery-overlay"><span>Vista esterna</span></div>
       </div>
       <div class="gallery-item" onclick="openLightbox(1)">
-        <img src="images/Feltrone-inverno-2010-012.jpg" alt="La casa in inverno con la neve" data-i18n-alt="alt.g2" loading="lazy" decoding="async">
+        <img src="/images/Feltrone-inverno-2010-012.jpg" alt="La casa in inverno con la neve" data-i18n-alt="alt.g2" loading="lazy" decoding="async">
         <div data-i18n="galleria.div2" class="gallery-overlay"><span>Inverno</span></div>
       </div>
       <div class="gallery-item" onclick="openLightbox(2)">
-        <img src="images/Feltrone.jpg" alt="Vista del borgo di Feltrone" data-i18n-alt="alt.g3" loading="lazy" decoding="async">
+        <img src="/images/Feltrone.jpg" alt="Vista del borgo di Feltrone" data-i18n-alt="alt.g3" loading="lazy" decoding="async">
         <div data-i18n="galleria.div3" class="gallery-overlay"><span>Feltrone</span></div>
       </div>
       <div class="gallery-item" onclick="openLightbox(3)">
-        <img src="images/Borgo.jpg" alt="Il borgo di Feltrone dall'alto, con la casa in primo piano" data-i18n-alt="alt.g4" loading="lazy" decoding="async">
+        <img src="/images/Borgo.jpg" alt="Il borgo di Feltrone dall'alto, con la casa in primo piano" data-i18n-alt="alt.g4" loading="lazy" decoding="async">
         <div data-i18n="galleria.div12" class="gallery-overlay"><span>Il borgo</span></div>
       </div>
       <div class="gallery-item" onclick="openLightbox(4)">
-        <img src="images/Soggiorno.jpg" alt="Soggiorno con stufa" data-i18n-alt="alt.g5" loading="lazy" decoding="async">
+        <img src="/images/Soggiorno.jpg" alt="Soggiorno con stufa" data-i18n-alt="alt.g5" loading="lazy" decoding="async">
         <div data-i18n="galleria.div4" class="gallery-overlay"><span>Soggiorno</span></div>
       </div>
       <div class="gallery-item" onclick="openLightbox(5)">
-        <img src="images/Cucina.jpg" alt="Cucina attrezzata" data-i18n-alt="alt.g6" loading="lazy" decoding="async">
+        <img src="/images/Cucina.jpg" alt="Cucina attrezzata" data-i18n-alt="alt.g6" loading="lazy" decoding="async">
         <div data-i18n="galleria.div5" class="gallery-overlay"><span>Cucina</span></div>
       </div>
       <div class="gallery-item" onclick="openLightbox(6)">
-        <img src="images/Camera.jpg" alt="Camera da letto" data-i18n-alt="alt.g7" loading="lazy" decoding="async">
+        <img src="/images/Camera.jpg" alt="Camera da letto" data-i18n-alt="alt.g7" loading="lazy" decoding="async">
         <div data-i18n="galleria.div6" class="gallery-overlay"><span>Camera</span></div>
       </div>
       <div class="gallery-item" onclick="openLightbox(7)">
-        <img src="images/Camera-matrimoniale.jpg" alt="Camera matrimoniale" data-i18n-alt="alt.g8" loading="lazy" decoding="async">
+        <img src="/images/Camera-matrimoniale.jpg" alt="Camera matrimoniale" data-i18n-alt="alt.g8" loading="lazy" decoding="async">
         <div data-i18n="galleria.div7" class="gallery-overlay"><span>Camera matrimoniale</span></div>
       </div>
       <div class="gallery-item" onclick="openLightbox(8)">
-        <img src="images/Bagno.jpg" alt="Bagno" data-i18n-alt="alt.g9" loading="lazy" decoding="async">
+        <img src="/images/Bagno.jpg" alt="Bagno" data-i18n-alt="alt.g9" loading="lazy" decoding="async">
         <div data-i18n="galleria.div8" class="gallery-overlay"><span>Bagno</span></div>
       </div>
       <div class="gallery-item" onclick="openLightbox(9)">
-        <img src="images/Giardino.jpg" alt="Giardino con vista sulle Prealpi" data-i18n-alt="alt.g10" loading="lazy" decoding="async">
+        <img src="/images/Giardino.jpg" alt="Giardino con vista sulle Prealpi" data-i18n-alt="alt.g10" loading="lazy" decoding="async">
         <div data-i18n="galleria.div9" class="gallery-overlay"><span>Giardino</span></div>
       </div>
       <div class="gallery-item" onclick="openLightbox(10)">
-        <img src="images/Alba.jpg" alt="Alba sulla Carnia vista da Feltrone" data-i18n-alt="alt.g11" loading="lazy" decoding="async">
+        <img src="/images/Alba.jpg" alt="Alba sulla Carnia vista da Feltrone" data-i18n-alt="alt.g11" loading="lazy" decoding="async">
         <div data-i18n="galleria.div10" class="gallery-overlay"><span>Alba</span></div>
       </div>
       <div class="gallery-item" onclick="openLightbox(11)">
-        <img src="images/Chiesa.jpg" alt="La chiesetta di Feltrone con il campanile" data-i18n-alt="alt.g12" loading="lazy" decoding="async">
+        <img src="/images/Chiesa.jpg" alt="La chiesetta di Feltrone con il campanile" data-i18n-alt="alt.g12" loading="lazy" decoding="async">
         <div data-i18n="galleria.div11" class="gallery-overlay"><span>La chiesetta</span></div>
       </div>
     </div>
@@ -1754,10 +1762,10 @@
     <p data-i18n="tour.p1" class="section-label">Un giro in casa</p>
     <h2 data-i18n="tour.h21" class="section-title">Scopri il Bearč<br>prima di arrivare</h2>
     <div class="tour-video">
-      <video controls preload="none" playsinline poster="tour.jpg" width="1280" height="720"
+      <video controls preload="none" playsinline poster="/tour.jpg" width="1280" height="720"
              data-i18n-aria="aria.video" aria-label="Video tour della casa vacanze Il Bearč a Feltrone">
         <source src="https://res.cloudinary.com/j7b75f7o/video/upload/bearc-tour.mp4" type="video/mp4">
-        Il tuo browser non supporta il video.
+        <span data-i18n="tour.fallback">Il tuo browser non supporta il video.</span>
       </video>
     </div>
   </div>
@@ -1856,7 +1864,7 @@
           <p data-i18n="attivita.p3">Le piste dello Zoncolan e di Forni di Sopra sono a soli 30 km. Mai troppo affollate, perfette per sciare in serenità. In zona anche tracciati per lo sci di fondo.</p>
         </div>
       </div>
-      <a href="trekking.html" class="activity-card" style="text-decoration: none; color: inherit; display: flex; gap: 1rem; cursor: pointer;">
+      <a href="/trekking.html" class="activity-card" style="text-decoration: none; color: inherit; display: flex; gap: 1rem; cursor: pointer;">
         <div class="activity-icon">🥾</div>
         <div>
           <h3 data-i18n="attivita.h33">Trekking e hiking <span style="font-size: 0.85rem; opacity: 0.7;">→</span></h3>
@@ -1886,7 +1894,7 @@
           <p data-i18n="attivita.p9">Fauna: caprioli, camosci, gallo forcello e aquile reali.</p>
         </div>
       </div>
-      <a href="cucina.html" class="activity-card" style="text-decoration: none; color: inherit; display: flex; gap: 1rem; cursor: pointer;">
+      <a href="/cucina.html" class="activity-card" style="text-decoration: none; color: inherit; display: flex; gap: 1rem; cursor: pointer;">
         <div class="activity-icon">🍽️</div>
         <div>
           <h3 data-i18n="attivita.h37">Cucina tipica carnica <span style="font-size: 0.85rem; opacity: 0.7;">→</span></h3>
@@ -2003,7 +2011,7 @@
 
   <div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
     <img 
-      src="booking-award-2025.png" 
+      src="/booking-award-2025.png" 
       alt="Booking.com Traveller Review Awards 2025 · 9.5 out of 10" data-i18n-alt="alt.badge" 
       loading="lazy" decoding="async"
       style="width: 140px; opacity: 0.92;"
@@ -2249,7 +2257,7 @@
   <div class="map-wrapper">
     <div id="map-box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;min-height:300px;padding:1.5rem;text-align:center">
       <button type="button" class="btn-primary" onclick="loadMap()" data-i18n="posizione.mapbtn">Carica la mappa</button>
-      <p data-i18n="posizione.mapnote" style="font-size:.8rem;color:var(--stone);line-height:1.5;margin:0">Caricando la mappa, OpenStreetMap riceve il tuo indirizzo IP. <a href="privacy.html" style="color:var(--moss)">Privacy</a></p>
+      <p data-i18n="posizione.mapnote" style="font-size:.8rem;color:var(--stone);line-height:1.5;margin:0">Caricando la mappa, OpenStreetMap riceve il tuo indirizzo IP. <a href="/privacy.html" style="color:var(--moss)">Privacy</a></p>
     </div>
     <p data-i18n="posizione.p1" class="map-link">
       <a href="https://www.openstreetmap.org/?mlat=46.418573&amp;mlon=12.835759#map=17/46.418573/12.835759"
@@ -2554,7 +2562,7 @@
 </div>
 
 <div class="guida-panel" id="guida-panel">
-<iframe data-src="chatbot-bearc.html" id="guida-iframe" title="Guida della zona — Il Bearč" scrolling="yes" style="width:100%;height:100%;border:0;display:block;"></iframe>
+<iframe data-src="/chatbot-bearc.html" id="guida-iframe" title="Guida della zona — Il Bearč" scrolling="yes" style="width:100%;height:100%;border:0;display:block;"></iframe>
 </div>
 
 <script>
@@ -2630,13 +2638,13 @@
 </section>
 
 <footer>
-  <div class="footer-logo"><img src="images/Logo.jpg" alt="Logo Il Bearč" class="footer-logo-img" decoding="async"><span>Il Bearč</span></div>
+  <div class="footer-logo"><img src="/images/Logo.jpg" alt="Logo Il Bearč" class="footer-logo-img" decoding="async"><span>Il Bearč</span></div>
   <p data-i18n="footer.p1" style="font-style:italic; margin-bottom:0.3rem;">Casa Vacanze</p>
   <p data-i18n="footer.p2" style="margin-bottom:0.3rem;">Feltrone · Socchieve (UD)</p>
   <p class="cin-code">CODICE CIN: IT030110C2TSFD92GI</p>
   <p style="margin-top:1rem;">Via Col Gentile 20a — Feltrone, Socchieve (UD) 33020<br>
   <a href="tel:+393299451083">+39 329 945 1083</a> · <a id="email-link-footer" href="javascript:void(0)">[email&#160;protected]</a> </p>
-  <p style="margin-top:.8rem;font-size:.8rem"><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></p>
+  <p style="margin-top:.8rem;font-size:.8rem"><a href="/privacy.html" data-i18n="footer.privacy">Privacy</a></p>
 </footer>
 
 <script>
@@ -2888,18 +2896,18 @@
 
   // ===== LIGHTBOX =====
   const lbPhotos = [
-    { src: 'images/Vista-dall-esterno.jpg', caption: 'Vista esterna' },
-    { src: 'images/Feltrone-inverno-2010-012.jpg', caption: 'Inverno' },
-    { src: 'images/Feltrone.jpg', caption: 'Feltrone' },
-    { src: 'images/Borgo.jpg', caption: 'Il borgo' },
-    { src: 'images/Soggiorno.jpg', caption: 'Soggiorno' },
-    { src: 'images/Cucina.jpg', caption: 'Cucina' },
-    { src: 'images/Camera.jpg', caption: 'Camera' },
-    { src: 'images/Camera-matrimoniale.jpg', caption: 'Camera matrimoniale' },
-    { src: 'images/Bagno.jpg', caption: 'Bagno' },
-    { src: 'images/Giardino.jpg', caption: 'Giardino' },
-    { src: 'images/Alba.jpg', caption: 'Alba' },
-    { src: 'images/Chiesa.jpg', caption: 'La chiesetta' },
+    { src: '/images/Vista-dall-esterno.jpg', caption: 'Vista esterna' },
+    { src: '/images/Feltrone-inverno-2010-012.jpg', caption: 'Inverno' },
+    { src: '/images/Feltrone.jpg', caption: 'Feltrone' },
+    { src: '/images/Borgo.jpg', caption: 'Il borgo' },
+    { src: '/images/Soggiorno.jpg', caption: 'Soggiorno' },
+    { src: '/images/Cucina.jpg', caption: 'Cucina' },
+    { src: '/images/Camera.jpg', caption: 'Camera' },
+    { src: '/images/Camera-matrimoniale.jpg', caption: 'Camera matrimoniale' },
+    { src: '/images/Bagno.jpg', caption: 'Bagno' },
+    { src: '/images/Giardino.jpg', caption: 'Giardino' },
+    { src: '/images/Alba.jpg', caption: 'Alba' },
+    { src: '/images/Chiesa.jpg', caption: 'La chiesetta' },
   ];
   let lbIndex = 0;
 
@@ -3157,7 +3165,7 @@ function loadMap(){
 }
 </script>
 <!-- ==================== BEARC-I18N: script ==================== -->
-<script src="i18n/i18n.js" defer></script>
+<script src="/i18n/i18n.js" defer></script>
 <script>
 /* Video hero: caricato solo su schermi larghi, dopo il load, se non c'è risparmio dati o movimento ridotto */
 window.addEventListener('load',function(){
