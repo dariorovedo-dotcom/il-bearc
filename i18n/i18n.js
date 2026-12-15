@@ -17,7 +17,8 @@
   // Le pagine /en/ e /de/ sono generate da scripts/genera-lingue.py e hanno <html data-bearc-static="en|de">;
   // la versione italiana ha data-bearc-static="it". Lì i pulsanti lingua cambiano pagina invece di tradurre sul posto.
   var STATIC = document.documentElement.getAttribute('data-bearc-static');
-  var STATIC_URL = { it: '/', en: '/en/', de: '/de/' };
+  // Indirizzo della stessa pagina in un'altra lingua: / , /en/ , /de/ (+ trekking.html ecc.)
+  function staticUrl(lang){ return (lang === 'it' ? '/' : '/' + lang + '/') + (PAGE === 'index' ? '' : PAGE + '.html'); }
   // Dizionari per pagina: index -> en.json / de.json (nomi storici),
   // altre pagine -> <pagina>.en.json / <pagina>.de.json
   var PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/,'') || 'index';
@@ -116,7 +117,7 @@
     if (LANGS.indexOf(lang) === -1) return;
     if (STATIC) {                           // home: vai alla pagina della lingua scelta
       try { localStorage.setItem(STORAGE_KEY, lang); } catch(e){}
-      if (lang !== STATIC) location.href = STATIC_URL[lang] + location.hash;
+      if (lang !== STATIC) location.href = staticUrl(lang) + location.hash;
       return;
     }
     snapshotItalian();                      // salva l'originale prima del primo cambio
@@ -164,8 +165,8 @@
     try { saved = localStorage.getItem(STORAGE_KEY); } catch(e){}
     if (STATIC) {
       // Chi aveva scelto un'altra lingua e apre la home italiana va alla sua pagina
-      if (STATIC === 'it' && saved && saved !== 'it' && STATIC_URL[saved]) {
-        location.replace(STATIC_URL[saved] + location.hash);
+      if (STATIC === 'it' && saved && saved !== 'it' && LANGS.indexOf(saved) !== -1) {
+        location.replace(staticUrl(saved) + location.hash);
         return;
       }
       try { localStorage.setItem(STORAGE_KEY, STATIC); } catch(e){}
@@ -173,7 +174,7 @@
       markActive(STATIC);
       if (STATIC === 'it') return;
       // Il testo è già tradotto nella pagina: dal dizionario servono solo i testi creati dagli script (calendario, avvisi)
-      fetch(DICT_PATH + STATIC + '.json')
+      fetch(DICT_PATH + DICT_PREFIX + STATIC + '.json')
         .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
         .then(function(d){
           applyCalendar(d);
