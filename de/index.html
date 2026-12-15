@@ -2817,6 +2817,42 @@
   })();
   // ===== FINE LIGHTBOX =====
 
+  // ===== AUGURI DELLE FESTE =====
+  // Striscia in cima alla pagina, visibile ogni anno dal 19 dicembre al 7 gennaio (si accende e spegne da sola).
+  // ✏️ Per cambiare il testo modifica le tre frasi qui sotto: {ANNO} diventa l'anno nuovo in automatico.
+  (function () {
+    const AUGURI = {
+      it: { testo: '🎄 <strong>Buone Feste da Il Bearč!</strong> Un sereno Natale e un felice {ANNO} dalle montagne della Carnia.', chiudi: 'Chiudi' },
+      en: { testo: '🎄 <strong>Season\'s Greetings from Il Bearč!</strong> A peaceful Christmas and a happy {ANNO} from the mountains of Carnia.', chiudi: 'Close' },
+      de: { testo: '🎄 <strong>Frohe Festtage vom Il Bearč!</strong> Besinnliche Weihnachten und ein glückliches Jahr {ANNO} aus den Bergen Karniens.', chiudi: 'Schließen' }
+    };
+    const oggi = new Date(), m = oggi.getMonth(), g = oggi.getDate();
+    const attivo = (m === 11 && g >= 19) || (m === 0 && g <= 7);
+    if (!attivo) return;
+    const anno = m === 11 ? oggi.getFullYear() + 1 : oggi.getFullYear();
+    const bar = document.createElement('div');
+    bar.id = 'bearc-auguri';
+    bar.setAttribute('role', 'region');
+    bar.style.cssText = 'position:relative;z-index:50;background:#1e3a2f;color:#f5f0e8;text-align:center;font-size:.9rem;line-height:1.5;padding:.6rem 2.8rem .6rem 1rem';
+    const testo = document.createElement('span');
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.textContent = '✕';
+    x.style.cssText = 'position:absolute;right:.6rem;top:50%;transform:translateY(-50%);background:none;border:0;color:#f5f0e8;font-size:1rem;cursor:pointer;padding:.3rem .5rem';
+    x.addEventListener('click', () => bar.remove());
+    bar.append(testo, x);
+    function render() {
+      const lang = (document.documentElement.lang || 'it').slice(0, 2);
+      const L = AUGURI[lang] || AUGURI.it;
+      testo.innerHTML = L.testo.replace('{ANNO}', anno);
+      x.setAttribute('aria-label', L.chiudi);
+      bar.setAttribute('aria-label', L.chiudi === 'Chiudi' ? 'Auguri' : (lang === 'de' ? 'Festtagsgrüße' : 'Season\'s greetings'));
+    }
+    render();
+    document.body.prepend(bar);
+    document.addEventListener('bearc-lang', render);
+  })();
+
   // ===== PREZZO INDICATIVO =====
   // Le tariffe si modificano dalla pagina /gestione-tariffe.html (salvate nel file tariffe.json).
   let BEARC_TARIFFE = [];
