@@ -1,53 +1,68 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-bearc-static="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trekking ed escursioni da Feltrone - Il Bearč</title>
+  <title data-i18n="head.title1">Trekking ed escursioni da Feltrone - Il Bearč</title>
   <meta name="description" content="Sentieri di trekking che partono da Feltrone (Socchieve, Carnia, 696m): dal Col Gentile al sentiero dei partigiani, percorsi per ogni livello.">
   <meta name="keywords" content="trekking Feltrone, sentieri Carnia, Col Gentile, Socchieve, escursioni Friuli, CAI 235, Forca di Pani, Troi da L'Ors">
   <meta name="author" content="Il Bearč - Dario Rovedo">
-  <link rel="icon" type="image/jpeg" href="images/Logo.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Trekking ed escursioni da Feltrone - Il Bearč">
+  <meta property="og:description" content="Sentieri di trekking che partono da Feltrone (Socchieve, Carnia, 696m): dal Col Gentile al sentiero dei partigiani, percorsi per ogni livello.">
+  <meta property="og:image" content="https://www.ilbearc.com/images/Vista-dall-esterno.jpg">
+  <meta property="og:url" content="https://www.ilbearc.com/trekking.html">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Trekking ed escursioni da Feltrone - Il Bearč">
+
+  <!-- Versioni linguistiche (EN e DE generate automaticamente da scripts/genera-lingue.py) -->
+  <link rel="canonical" href="https://www.ilbearc.com/trekking.html">
+  <link rel="alternate" hreflang="it" href="https://www.ilbearc.com/trekking.html">
+  <link rel="alternate" hreflang="en" href="https://www.ilbearc.com/en/trekking.html">
+  <link rel="alternate" hreflang="de" href="https://www.ilbearc.com/de/trekking.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/trekking.html">
+  <link rel="icon" type="image/jpeg" href="/images/Logo.jpg">
 
   <!-- LEAFLET CSS (servito dal nostro sito, vendor/leaflet) -->
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 
   <!-- FONTS LOCALI -->
   <style>
     @font-face {
       font-family: 'Jost';
-      src: url('fonts/jost-300.woff2') format('woff2');
+      src: url('/fonts/jost-300.woff2') format('woff2');
       font-weight: 300;
       font-display: swap;
     }
     @font-face {
       font-family: 'Jost';
-      src: url('fonts/jost-400.woff2') format('woff2');
+      src: url('/fonts/jost-400.woff2') format('woff2');
       font-weight: 400;
       font-display: swap;
     }
     @font-face {
       font-family: 'Jost';
-      src: url('fonts/jost-500.woff2') format('woff2');
+      src: url('/fonts/jost-500.woff2') format('woff2');
       font-weight: 500;
       font-display: swap;
     }
     @font-face {
       font-family: 'Playfair Display';
-      src: url('fonts/playfair-display-400.woff2') format('woff2');
+      src: url('/fonts/playfair-display-400.woff2') format('woff2');
       font-weight: 400;
       font-display: swap;
     }
     @font-face {
       font-family: 'Playfair Display';
-      src: url('fonts/playfair-display-400-italic.woff2') format('woff2');
+      src: url('/fonts/playfair-display-400-italic.woff2') format('woff2');
       font-weight: 400;
       font-style: italic;
       font-display: swap;
     }
     @font-face {
       font-family: 'Playfair Display';
-      src: url('fonts/playfair-display-600.woff2') format('woff2');
+      src: url('/fonts/playfair-display-600.woff2') format('woff2');
       font-weight: 600;
       font-display: swap;
     }
@@ -134,10 +149,16 @@
 
     .nav-links a:hover { color: var(--accent); }
 
+    /* Selettore lingua */
+    .lang-switch { display: flex; gap: .3rem; margin-left: .6rem; padding-left: .8rem; border-left: 1px solid rgba(245,240,232,.3); }
+    .lang-switch a { color: var(--cream); text-decoration: none; font-size: .8rem; font-weight: 500; letter-spacing: .05em; padding: .2rem .45rem; border-radius: 3px; opacity: .75; }
+    .lang-switch a:hover { opacity: 1; color: var(--accent); }
+    .lang-switch a.active { opacity: 1; background: rgba(245,240,232,.18); }
+
     /* ===== HERO ===== */
     .hero {
       background: linear-gradient(135deg, rgba(30, 58, 47, 0.78) 0%, rgba(61, 107, 79, 0.7) 100%),
-                  url('images/Vista-dall-esterno.jpg') center/cover;
+                  url('/images/Vista-dall-esterno.jpg') center/cover;
       color: var(--cream);
       padding: 5rem 2rem;
       text-align: center;
@@ -636,6 +657,7 @@
       .trail-header { padding: 1.2rem; }
       .section-title { font-size: 1.6rem; }
       .nav-links { gap: 1rem; font-size: 0.9rem; }
+      .lang-switch { margin-left: 0; padding-left: 0; border-left: none; }
       .history-section { padding: 2rem 1.2rem; }
       .emergency-box { padding: 1.5rem; }
       #trekking-map { height: 380px; }
@@ -650,26 +672,31 @@
 <!-- ===== HEADER ===== -->
 <header>
   <div class="header-content">
-    <a href="index.html" class="logo-block">
-      <img src="images/Logo.jpg" alt="Logo Il Bearč">
+    <a href="/" class="logo-block">
+      <img src="/images/Logo.jpg" alt="Logo Il Bearč" data-i18n-alt="trek.logoalt">
       <h1>Il Bearč</h1>
     </a>
     <nav>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#about">La Casa</a></li>
-        <li><a href="index.html#attivita">Attività</a></li>
-        <li><a href="trekking.html">Trekking</a></li>
-        <li><a href="index.html#posizione">Dove siamo</a></li>
-        <li><a href="index.html#prenotazione">Prenota</a></li>
+      <ul class="nav-links" data-i18n="trek.nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/#about">La Casa</a></li>
+        <li><a href="/#attivita">Attività</a></li>
+        <li><a href="/trekking.html">Trekking</a></li>
+        <li><a href="/#posizione">Dove siamo</a></li>
+        <li><a href="/#prenotazione">Prenota</a></li>
       </ul>
     </nav>
+    <div class="lang-switch" aria-label="Lingua / Language / Sprache">
+      <a href="/trekking.html" class="lang-btn" data-lang="it" hreflang="it" lang="it">IT</a>
+      <a href="/en/trekking.html" class="lang-btn" data-lang="en" hreflang="en" lang="en">EN</a>
+      <a href="/de/trekking.html" class="lang-btn" data-lang="de" hreflang="de" lang="de">DE</a>
+    </div>
   </div>
 </header>
 
 <!-- ===== HERO ===== -->
 <section class="hero">
-  <div class="hero-content">
+  <div class="hero-content" data-i18n="trek.hero">
     <span class="hero-badge">Carnia · Friuli Venezia Giulia · 696m</span>
     <h2>Trekking ed escursioni da Feltrone</h2>
     <p>Sentieri tra storia partigiana, faggete secolari e vette panoramiche delle Alpi Carniche, tutti raggiungibili a piedi dal Bearč.</p>
@@ -680,7 +707,7 @@
 <main>
 
   <!-- INTRO -->
-  <div class="intro">
+  <div class="intro" data-i18n="trek.intro">
     <h3>📍 Feltrone, il punto di partenza</h3>
     <p>Feltrone è il <strong>paese più alto del Comune di Socchieve</strong>, immerso nella natura della Carnia tra le Dolomiti Friulane e le Alpi Tolmezzine Occidentali. Disposto al margine boschivo del Monte Nolia, gode di un panorama emozionante sull'intera valle dell'Alto Tagliamento ed è ufficialmente descritto come "punto di snodo per il trekker e il ciclista coraggioso".</p>
 
@@ -714,17 +741,17 @@
 
   <!-- ===== MAPPA INTERATTIVA ===== -->
   <section class="map-section">
-    <div class="map-header">
+    <div class="map-header" data-i18n="trek.mapheader">
       <h3>🗺️ Mappa interattiva dei percorsi</h3>
       <p>I principali punti dei sentieri che partono da Feltrone. Clicca sui marker per dettagli, trascina e zooma per esplorare.</p>
     </div>
     <div id="trekking-map">
-      <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;text-align:center">
+      <div data-i18n="trek.mapload" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;text-align:center">
         <button type="button" class="cta-button" id="load-map-btn">🗺️ Carica la mappa interattiva</button>
-        <p style="font-size:.85rem;color:var(--stone)">Caricando la mappa, OpenStreetMap riceve il tuo indirizzo IP. <a href="privacy.html" style="color:var(--moss)">Privacy</a></p>
+        <p style="font-size:.85rem;color:var(--stone)">Caricando la mappa, OpenStreetMap riceve il tuo indirizzo IP. <a href="/privacy.html" style="color:var(--moss)">Privacy</a></p>
       </div>
     </div>
-    <div class="map-legend">
+    <div class="map-legend" data-i18n="trek.legend">
       <div class="legend-item"><span class="legend-icon">🏡</span><span><strong>Il Bearč</strong> — partenza</span></div>
       <div class="legend-item"><span class="legend-icon">🏔️</span><span><strong>Vette</strong> — Col Gentile, Monte Nolia</span></div>
       <div class="legend-item"><span class="legend-icon">⛰️</span><span><strong>Forcelle e passi</strong></span></div>
@@ -734,9 +761,9 @@
   </section>
 
   <!-- ===== PERCORSO 1: COL GENTILE ===== -->
-  <h2 class="section-title">⛰️ I percorsi principali</h2>
+  <h2 class="section-title" data-i18n="trek.h2trails">⛰️ I percorsi principali</h2>
 
-  <article class="trail-card featured">
+  <article class="trail-card featured" data-i18n="trek.t1">
     <div class="trail-header">
       <div class="trail-name">1. Col Gentile <span class="badge featured">Il più iconico</span><span class="badge expert">EE</span></div>
       <div class="trail-subtitle">Il "re" dei sentieri da Feltrone — sentiero CAI 235</div>
@@ -802,7 +829,7 @@
   </article>
 
   <!-- ===== PERCORSO 2: TROI DA L'ORS ===== -->
-  <article class="trail-card history">
+  <article class="trail-card history" data-i18n="trek.t2">
     <div class="trail-header">
       <div class="trail-name">2. Troi da l'Ors <span class="badge history">Sentiero storico</span><span class="badge medium">E</span></div>
       <div class="trail-subtitle">Il sentiero dei partigiani — anello panoramico</div>
@@ -861,7 +888,7 @@
   </article>
 
   <!-- ===== PERCORSO 3: MONTE NOLIA ===== -->
-  <article class="trail-card">
+  <article class="trail-card" data-i18n="trek.t3">
     <div class="trail-header">
       <div class="trail-name">3. Anello del Monte Nolia <span class="badge medium">E</span></div>
       <div class="trail-subtitle">Versione breve ideale per mezza giornata</div>
@@ -897,7 +924,7 @@
   </article>
 
   <!-- ===== PERCORSO 4: ANELLO BORGHI ===== -->
-  <article class="trail-card easy">
+  <article class="trail-card easy" data-i18n="trek.t4">
     <div class="trail-header">
       <div class="trail-name">4. Anello dei borghi di Socchieve <span class="badge easy">Facile</span></div>
       <div class="trail-subtitle">Per famiglie e relax — senza grandi dislivelli</div>
@@ -922,7 +949,7 @@
   </article>
 
   <!-- ===== PERCORSO 5: MONTE CORONA ===== -->
-  <article class="trail-card">
+  <article class="trail-card" data-i18n="trek.t5">
     <div class="trail-header">
       <div class="trail-name">5. Monte Corona — anello via Priuso <span class="badge hard">Difficile</span></div>
       <div class="trail-subtitle">Sentiero ad anello popolare anche tra biker</div>
@@ -961,7 +988,7 @@
   </article>
 
   <!-- ===== PERCORSO 6: VIASO-FELTRONE ===== -->
-  <article class="trail-card">
+  <article class="trail-card" data-i18n="trek.t6">
     <div class="trail-header">
       <div class="trail-name">6. Anello Viaso-Feltrone <span class="badge medium">Media</span></div>
       <div class="trail-subtitle">Mulattiere e percorsi mountain bike</div>
@@ -982,7 +1009,7 @@
   </article>
 
   <!-- ===== STORIA ===== -->
-  <section class="history-section">
+  <section class="history-section" data-i18n="trek.history">
     <h3>📜 La Repubblica Libera della Carnia (1944)</h3>
     <p>I sentieri che partono da Feltrone non sono solo percorsi naturalistici: sono <strong>vie di memoria</strong>. Nell'estate-autunno 1944, tutta la Carnia divenne sede della <strong>Repubblica Libera della Carnia</strong>, una delle prime zone d'Italia liberate dai partigiani: un esperimento unico di democrazia in tempo di guerra che si estendeva su circa 2.500 km² e comprendeva circa 40 comuni della Carnia, dell'Alto Friuli e del Cadore, abitati da circa 90.000 persone.</p>
 
@@ -996,9 +1023,9 @@
   </section>
 
   <!-- ===== INFO PRATICHE ===== -->
-  <h2 class="section-title">🎒 Informazioni pratiche</h2>
+  <h2 class="section-title" data-i18n="trek.h2practical">🎒 Informazioni pratiche</h2>
 
-  <div class="practical-grid">
+  <div class="practical-grid" data-i18n="trek.practical">
     <div class="practical-box">
       <h4>👟 Equipaggiamento consigliato</h4>
       <ul>
@@ -1059,7 +1086,7 @@
   </div>
 
   <!-- ===== EMERGENZE ===== -->
-  <div class="emergency-box">
+  <div class="emergency-box" data-i18n="trek.emergency">
     <h3>🚨 Numeri di emergenza</h3>
     <p>Salva questi numeri sul tuo cellulare prima di partire</p>
 
@@ -1088,37 +1115,85 @@
   </div>
 
   <!-- ===== CTA FINALE ===== -->
-  <div class="cta-final">
+  <div class="cta-final" data-i18n="trek.cta">
     <h3>Domande sui percorsi?</h3>
     <p style="margin-bottom: 1rem; max-width: 650px; margin-left: auto; margin-right: auto;">
       Sono Dario, il proprietario del Bearč. Sono felice di consigliarti il percorso più adatto a te e al tuo gruppo, secondo il periodo, le condizioni meteo e il tuo livello di esperienza. <strong>Direttamente in casa trovi mappe e libri</strong> che descrivono i sentieri della Carnia, per pianificare le tue escursioni con tutta la calma che meriti.
     </p>
-    <a href="index.html#prenotazione" class="cta-button">📞 Contattami</a>
+    <a href="/#prenotazione" class="cta-button">📞 Contattami</a>
   </div>
 
 </main>
 
 <!-- ===== FOOTER ===== -->
 <footer>
-  <div class="footer-info">
+  <div class="footer-info" data-i18n="trek.footer">
     <p><strong>Il Bearč</strong> — Casa Vacanze in Carnia</p>
     <p>Feltrone — 33020 Socchieve (UD) — Friuli-Venezia Giulia</p>
     <p>📞 <a href="tel:+393299451083">+39 329 945 1083</a> — ✉️ <a href="mailto:dario.rovedo@gmail.com">dario.rovedo@gmail.com</a></p>
     <p>CIN: IT030110C2TSFD92GI</p>
-    <p style="font-size: 0.85rem;"><a href="privacy.html">Privacy</a></p>
+    <p style="font-size: 0.85rem;"><a href="/privacy.html">Privacy</a></p>
     <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.8;">
       Le informazioni sui sentieri sono tratte da fonti ufficiali (CAI FVG, Visita Socchieve, Legambiente FVG, ANPI Udine, Wikipedia). I percorsi sono percorribili con attenzione e salvo problematiche insorte nel frattempo. Rispettate la natura e seguite sempre le segnalazioni ufficiali.
     </p>
-    <a href="index.html" class="back-link">← Torna alla home</a>
+    <a href="/" class="back-link">← Torna alla home</a>
   </div>
 </footer>
 
 <!-- LEAFLET JS (servito dal nostro sito, vendor/leaflet) -->
-<script src="vendor/leaflet/leaflet.js"></script>
+<script src="/i18n/i18n.js"></script>
+<script src="/vendor/leaflet/leaflet.js"></script>
 
 <script>
   // ===== MAPPA INTERATTIVA DEI PERCORSI DA FELTRONE =====
   window.initTrekkingMap = function() {
+    // Testi dei fumetti nelle tre lingue (la lingua è quella della pagina: /, /en/ o /de/)
+    const POPUP = {
+      "it": {
+        "bearc": "<strong>🏡 Il Bearč</strong><br>Casa Vacanze a Feltrone<br><span class=\"quota\">696 m</span><br><br><em>Punto di partenza dei sentieri</em>",
+        "colgentile": "<strong>🏔️ Col Gentile</strong><br>Vetta delle Alpi Tolmezzine<br><span class=\"quota\">2.075 m</span><br><br>Sentiero CAI 235<br>Panorama 360°",
+        "nolia": "<strong>🏔️ Monte Nolia</strong><br>Sopra Feltrone<br><span class=\"quota\">1.102 m</span><br><br>Anello panoramico, ~3 ore",
+        "pani": "<strong>⛰️ Forca di Pani</strong><br>Accesso ai sentieri CAI 235<br><span class=\"quota\">1.139 m</span><br><br>Possibile parcheggio in quota",
+        "colador": "<strong>⛰️ Forca del Colador</strong><br>Bivio CAI 235 / 236<br><span class=\"quota\">1.865 m</span><br><br>Tratto attrezzato vicino",
+        "chiarzo": "<strong>🏠 Casera Chiarzò</strong><br>Ricovero aperto, ristrutturato<br><span class=\"quota\">1.393 m</span><br><br>Possibilità accendere fuoco",
+        "forchia": "<strong>🏠 Casera Forchia</strong><br>Ricovero d'emergenza<br><span class=\"quota\">1.730 m</span>",
+        "mediis": "<strong>🏘️ Mediis</strong><br>Sede del Comune di Socchieve<br><span class=\"quota\">476 m</span><br><br>Bivio dalla SS52",
+        "socchieve": "<strong>🏘️ Socchieve</strong><br>Centro del comune<br><span class=\"quota\">486 m</span>",
+        "viaso": "<strong>🏘️ Viaso</strong><br>Borgo vicino, percorribile a piedi<br><span class=\"quota\">525 m</span>",
+        "dilignidis": "<strong>🏘️ Dilignidis</strong><br>Frazione di Feltrone<br><span class=\"quota\">601 m</span>",
+        "fit": "🗺️ Vista completa"
+      },
+      "en": {
+        "bearc": "<strong>🏡 Il Bearč</strong><br>Holiday cottage in Feltrone<br><span class=\"quota\">696 m</span><br><br><em>Starting point of the trails</em>",
+        "colgentile": "<strong>🏔️ Col Gentile</strong><br>Summit of the Western Tolmezzo Alps<br><span class=\"quota\">2,075 m</span><br><br>CAI trail 235<br>360° panorama",
+        "nolia": "<strong>🏔️ Monte Nolia</strong><br>Above Feltrone<br><span class=\"quota\">1,102 m</span><br><br>Panoramic loop, ~3 hours",
+        "pani": "<strong>⛰️ Forca di Pani</strong><br>Access to CAI trail 235<br><span class=\"quota\">1,139 m</span><br><br>Parking possible up here",
+        "colador": "<strong>⛰️ Forca del Colador</strong><br>Junction CAI 235 / 236<br><span class=\"quota\">1,865 m</span><br><br>Protected section nearby",
+        "chiarzo": "<strong>🏠 Casera Chiarzò</strong><br>Open shelter, restored<br><span class=\"quota\">1,393 m</span><br><br>Fireplace available",
+        "forchia": "<strong>🏠 Casera Forchia</strong><br>Emergency shelter<br><span class=\"quota\">1,730 m</span>",
+        "mediis": "<strong>🏘️ Mediis</strong><br>Seat of the Socchieve municipality<br><span class=\"quota\">476 m</span><br><br>Turn-off from the SS52",
+        "socchieve": "<strong>🏘️ Socchieve</strong><br>Main village of the municipality<br><span class=\"quota\">486 m</span>",
+        "viaso": "<strong>🏘️ Viaso</strong><br>Nearby village, reachable on foot<br><span class=\"quota\">525 m</span>",
+        "dilignidis": "<strong>🏘️ Dilignidis</strong><br>Hamlet of Feltrone<br><span class=\"quota\">601 m</span>",
+        "fit": "🗺️ Full view"
+      },
+      "de": {
+        "bearc": "<strong>🏡 Il Bearč</strong><br>Ferienhaus in Feltrone<br><span class=\"quota\">696 m</span><br><br><em>Ausgangspunkt der Wanderwege</em>",
+        "colgentile": "<strong>🏔️ Col Gentile</strong><br>Gipfel der westlichen Tolmezzer Alpen<br><span class=\"quota\">2.075 m</span><br><br>CAI-Weg 235<br>360°-Panorama",
+        "nolia": "<strong>🏔️ Monte Nolia</strong><br>Oberhalb von Feltrone<br><span class=\"quota\">1.102 m</span><br><br>Panorama-Rundweg, ca. 3 Stunden",
+        "pani": "<strong>⛰️ Forca di Pani</strong><br>Zugang zum CAI-Weg 235<br><span class=\"quota\">1.139 m</span><br><br>Parkmöglichkeit in der Höhe",
+        "colador": "<strong>⛰️ Forca del Colador</strong><br>Abzweigung CAI 235 / 236<br><span class=\"quota\">1.865 m</span><br><br>Versicherter Abschnitt in der Nähe",
+        "chiarzo": "<strong>🏠 Casera Chiarzò</strong><br>Offene, renovierte Schutzhütte<br><span class=\"quota\">1.393 m</span><br><br>Feuerstelle vorhanden",
+        "forchia": "<strong>🏠 Casera Forchia</strong><br>Notunterkunft<br><span class=\"quota\">1.730 m</span>",
+        "mediis": "<strong>🏘️ Mediis</strong><br>Sitz der Gemeinde Socchieve<br><span class=\"quota\">476 m</span><br><br>Abzweigung von der SS52",
+        "socchieve": "<strong>🏘️ Socchieve</strong><br>Hauptort der Gemeinde<br><span class=\"quota\">486 m</span>",
+        "viaso": "<strong>🏘️ Viaso</strong><br>Nachbardorf, zu Fuß erreichbar<br><span class=\"quota\">525 m</span>",
+        "dilignidis": "<strong>🏘️ Dilignidis</strong><br>Ortsteil von Feltrone<br><span class=\"quota\">601 m</span>",
+        "fit": "🗺️ Gesamtansicht"
+      }
+    };
+    const T = POPUP[(document.documentElement.lang || 'it').slice(0, 2)] || POPUP.it;
+
     // Coordinate Il Bearč (Feltrone) — verificate
     const bearcCoords = [46.4184520, 12.8356790];
 
@@ -1172,42 +1247,42 @@
     // ===== MARKER =====
     // Il Bearč (Feltrone) — PARTENZA
     L.marker(bearcCoords, {icon: iconBearc}).addTo(map)
-      .bindPopup('<strong>🏡 Il Bearč</strong><br>Casa Vacanze a Feltrone<br><span class="quota">696 m</span><br><br><em>Punto di partenza dei sentieri</em>')
+      .bindPopup(T.bearc)
       .openPopup();
 
     // VETTE
     L.marker([46.4683, 12.7942], {icon: iconVetta}).addTo(map)
-      .bindPopup('<strong>🏔️ Col Gentile</strong><br>Vetta delle Alpi Tolmezzine<br><span class="quota">2.075 m</span><br><br>Sentiero CAI 235<br>Panorama 360°');
+      .bindPopup(T.colgentile);
 
     L.marker([46.4280, 12.8450], {icon: iconVetta}).addTo(map)
-      .bindPopup('<strong>🏔️ Monte Nolia</strong><br>Sopra Feltrone<br><span class="quota">1.102 m</span><br><br>Anello panoramico, ~3 ore');
+      .bindPopup(T.nolia);
 
     // FORCELLE E PASSI
     L.marker([46.4310, 12.8350], {icon: iconForca}).addTo(map)
-      .bindPopup('<strong>⛰️ Forca di Pani</strong><br>Accesso ai sentieri CAI 235<br><span class="quota">1.139 m</span><br><br>Possibile parcheggio in quota');
+      .bindPopup(T.pani);
 
     L.marker([46.4520, 12.8050], {icon: iconForca}).addTo(map)
-      .bindPopup('<strong>⛰️ Forca del Colador</strong><br>Bivio CAI 235 / 236<br><span class="quota">1.865 m</span><br><br>Tratto attrezzato vicino');
+      .bindPopup(T.colador);
 
     // CASERE
     L.marker([46.4450, 12.8200], {icon: iconCasera}).addTo(map)
-      .bindPopup('<strong>🏠 Casera Chiarzò</strong><br>Ricovero aperto, ristrutturato<br><span class="quota">1.393 m</span><br><br>Possibilità accendere fuoco');
+      .bindPopup(T.chiarzo);
 
     L.marker([46.4620, 12.7780], {icon: iconCasera}).addTo(map)
-      .bindPopup('<strong>🏠 Casera Forchia</strong><br>Ricovero d\'emergenza<br><span class="quota">1.730 m</span>');
+      .bindPopup(T.forchia);
 
     // BORGHI DI SOCCHIEVE
     L.marker([46.4045, 12.8480], {icon: iconBorgo}).addTo(map)
-      .bindPopup('<strong>🏘️ Mediis</strong><br>Sede del Comune di Socchieve<br><span class="quota">476 m</span><br><br>Bivio dalla SS52');
+      .bindPopup(T.mediis);
 
     L.marker([46.4070, 12.8530], {icon: iconBorgo}).addTo(map)
-      .bindPopup('<strong>🏘️ Socchieve</strong><br>Centro del comune<br><span class="quota">486 m</span>');
+      .bindPopup(T.socchieve);
 
     L.marker([46.4160, 12.8410], {icon: iconBorgo}).addTo(map)
-      .bindPopup('<strong>🏘️ Viaso</strong><br>Borgo vicino, percorribile a piedi<br><span class="quota">525 m</span>');
+      .bindPopup(T.viaso);
 
     L.marker([46.4150, 12.8290], {icon: iconBorgo}).addTo(map)
-      .bindPopup('<strong>🏘️ Dilignidis</strong><br>Frazione di Feltrone<br><span class="quota">601 m</span>');
+      .bindPopup(T.dilignidis);
 
     // Bottone "fit all" per inquadrare tutti i marker
     const allCoords = [
@@ -1223,7 +1298,7 @@
     const fitAllControl = L.control({position: 'topright'});
     fitAllControl.onAdd = function() {
       const btn = L.DomUtil.create('button', 'fit-all-btn');
-      btn.innerHTML = '🗺️ Vista completa';
+      btn.textContent = T.fit;
       btn.style.cssText = 'background:white;border:2px solid rgba(0,0,0,0.2);border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer;font-family:inherit;box-shadow:0 1px 4px rgba(0,0,0,0.2);';
       btn.onclick = function() {
         map.fitBounds(bounds, {padding: [30, 30]});

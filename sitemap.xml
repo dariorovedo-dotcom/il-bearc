@@ -38,12 +38,40 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/"/>
   </url>
 
-  <!-- Pagina Trekking ed escursioni -->
+  <!-- Trekking — italiano -->
   <url>
     <loc>https://www.ilbearc.com/trekking.html</loc>
-    <lastmod>2026-05-20</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.ilbearc.com/trekking.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ilbearc.com/en/trekking.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ilbearc.com/de/trekking.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/trekking.html"/>
+  </url>
+
+  <!-- Trekking — English (generata automaticamente) -->
+  <url>
+    <loc>https://www.ilbearc.com/en/trekking.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.ilbearc.com/trekking.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ilbearc.com/en/trekking.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ilbearc.com/de/trekking.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/trekking.html"/>
+  </url>
+
+  <!-- Trekking — Deutsch (generata automaticamente) -->
+  <url>
+    <loc>https://www.ilbearc.com/de/trekking.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.ilbearc.com/trekking.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ilbearc.com/en/trekking.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ilbearc.com/de/trekking.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/trekking.html"/>
   </url>
 
   <!-- Pagina Cucina carnica -->
