@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<!-- ⚠️ PAGINA GENERATA AUTOMATICAMENTE da scripts/genera-lingue.py: non modificarla, modifica trekking.html o i18n/trekking.de.json -->
+<html lang="de" data-bearc-static="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="head.title1">Wandern und Ausflüge ab Feltrone - Il Bearč</title>
+  <meta name="description" content="Wanderwege ab Feltrone (Socchieve, Karnien, 696 m): vom Col Gentile bis zum Partisanenpfad, Touren für jedes Niveau.">
+  <meta name="keywords" content="trekking Feltrone, sentieri Carnia, Col Gentile, Socchieve, escursioni Friuli, CAI 235, Forca di Pani, Troi da L'Ors">
+  <meta name="author" content="Il Bearč - Dario Rovedo">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wandern und Ausflüge ab Feltrone - Il Bearč">
+  <meta property="og:description" content="Wanderwege ab Feltrone (Socchieve, Karnien, 696 m): vom Col Gentile bis zum Partisanenpfad, Touren für jedes Niveau.">
+  <meta property="og:image" content="https://www.ilbearc.com/images/Vista-dall-esterno.jpg">
+  <meta property="og:url" content="https://www.ilbearc.com/de/trekking.html">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wandern und Ausflüge ab Feltrone - Il Bearč">
+
+  <!-- Versioni linguistiche (EN e DE generate automaticamente da scripts/genera-lingue.py) -->
+  <link rel="canonical" href="https://www.ilbearc.com/de/trekking.html">
+  <link rel="alternate" hreflang="it" href="https://www.ilbearc.com/trekking.html">
+  <link rel="alternate" hreflang="en" href="https://www.ilbearc.com/en/trekking.html">
+  <link rel="alternate" hreflang="de" href="https://www.ilbearc.com/de/trekking.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/trekking.html">
+  <link rel="icon" type="image/jpeg" href="/images/Logo.jpg">
+
+  <!-- LEAFLET CSS (servito dal nostro sito, vendor/leaflet) -->
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+
+  <!-- FONTS LOCALI -->
+  <style>
+    @font-face {
+      font-family: 'Jost';
+      src: url('/fonts/jost-300.woff2') format('woff2');
+      font-weight: 300;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Jost';
+      src: url('/fonts/jost-400.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Jost';
+      src: url('/fonts/jost-500.woff2') format('woff2');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('/fonts/playfair-display-400.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('/fonts/playfair-display-400-italic.woff2') format('woff2');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('/fonts/playfair-display-600.woff2') format('woff2');
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    :root {
+      --forest: #1e3a2f;
+      --moss: #3d6b4f;
+      --sage: #7aaa8a;
+      --cream: #f5f0e8;
+      --warm: #e8dfc8;
+      --stone: #8a7e6e;
+      --bark: #5c4a35;
+      --snow: #fafaf8;
+      --accent: #c8a96e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--snow);
+      color: var(--forest);
+      line-height: 1.6;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--moss) 100%);
+      color: var(--cream);
+      padding: 1.2rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+      color: var(--cream);
+    }
+
+    .logo-block img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+
+    .logo-block h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Selettore lingua */
+    .lang-switch { display: flex; gap: .3rem; margin-left: .6rem; padding-left: .8rem; border-left: 1px solid rgba(245,240,232,.3); }
+    .lang-switch a { color: var(--cream); text-decoration: none; font-size: .8rem; font-weight: 500; letter-spacing: .05em; padding: .2rem .45rem; border-radius: 3px; opacity: .75; }
+    .lang-switch a:hover { opacity: 1; color: var(--accent); }
+    .lang-switch a.active { opacity: 1; background: rgba(245,240,232,.18); }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, rgba(30, 58, 47, 0.78) 0%, rgba(61, 107, 79, 0.7) 100%),
+                  url('/images/Vista-dall-esterno.jpg') center/cover;
+      color: var(--cream);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .hero-content { max-width: 900px; margin: 0 auto; }
+
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--forest);
+      padding: 0.4rem 1.2rem;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .intro {
+      background: var(--cream);
+      border-left: 4px solid var(--accent);
+      padding: 1.8rem;
+      border-radius: 8px;
+      margin-bottom: 3rem;
+    }
+
+    .intro h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .info-box {
+      background: var(--snow);
+      padding: 1rem;
+      border-radius: 6px;
+      border-left: 3px solid var(--moss);
+    }
+
+    .info-box strong {
+      display: block;
+      color: var(--moss);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ===== SEZIONI ===== */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--forest);
+      margin: 3rem 0 1.5rem 0;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    /* ===== CARD PERCORSI ===== */
+    .trail-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(30, 58, 47, 0.08);
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      border-top: 5px solid var(--moss);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .trail-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(30, 58, 47, 0.15);
+    }
+
+    .trail-card.featured { border-top-color: var(--accent); }
+    .trail-card.history { border-top-color: var(--bark); }
+    .trail-card.easy { border-top-color: var(--sage); }
+
+    .trail-header {
+      padding: 1.5rem 2rem;
+      background: linear-gradient(to right, var(--cream), var(--warm));
+      border-bottom: 1px solid #e0d8c5;
+    }
+
+    .trail-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .trail-subtitle {
+      color: var(--stone);
+      font-style: italic;
+      font-size: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-left: 0.5rem;
+    }
+
+    .badge.featured { background: var(--accent); color: white; }
+    .badge.history { background: var(--bark); color: white; }
+    .badge.easy { background: var(--sage); color: white; }
+    .badge.medium { background: #d4a574; color: white; }
+    .badge.hard { background: #c25450; color: white; }
+    .badge.expert { background: #8b3a3a; color: white; }
+
+    .trail-body { padding: 2rem; }
+
+    .trail-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: var(--snow);
+      border-radius: 8px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--stone);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-value {
+      font-weight: 500;
+      color: var(--forest);
+      font-size: 1.05rem;
+    }
+
+    .trail-body h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--moss);
+      margin: 1.5rem 0 0.8rem 0;
+      font-size: 1.2rem;
+    }
+
+    .trail-body p { margin-bottom: 1rem; }
+
+    .trail-body ol, .trail-body ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .trail-body li { margin-bottom: 0.4rem; }
+
+    .historical-note {
+      background: var(--warm);
+      border-left: 4px solid var(--bark);
+      padding: 1rem 1.5rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+      font-style: italic;
+    }
+
+    .historical-note strong {
+      font-style: normal;
+      color: var(--bark);
+    }
+
+    .warning-note {
+      background: #fef5e7;
+      border-left: 4px solid #d4a574;
+      padding: 1rem 1.5rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+    }
+
+    .warning-note strong { color: #b8741e; }
+
+    /* ===== TABELLA QUOTE ===== */
+    .points-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .points-table th {
+      background: var(--moss);
+      color: white;
+      padding: 0.8rem;
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .points-table td {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid var(--cream);
+    }
+
+    .points-table tr:nth-child(even) td { background: var(--snow); }
+    .points-table tr:last-child td { border-bottom: none; }
+
+    /* ===== STORIA ===== */
+    .history-section {
+      background: linear-gradient(135deg, var(--bark) 0%, #735c45 100%);
+      color: var(--cream);
+      padding: 3rem 2rem;
+      border-radius: 12px;
+      margin: 3rem 0;
+    }
+
+    .history-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .history-section p { margin-bottom: 1rem; line-height: 1.7; }
+
+    /* ===== INFO PRATICHE ===== */
+    .practical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .practical-box {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-top: 4px solid var(--sage);
+    }
+
+    .practical-box h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .practical-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .practical-box li {
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed var(--cream);
+    }
+
+    .practical-box li:last-child { border-bottom: none; }
+
+    /* ===== EMERGENZE ===== */
+    .emergency-box {
+      background: #c25450;
+      color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .emergency-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .emergency-numbers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .emergency-number {
+      background: rgba(255,255,255,0.15);
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .emergency-number .number {
+      display: block;
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 0.3rem 0;
+    }
+
+    /* ===== CTA ===== */
+    .cta-final {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      background: var(--cream);
+      border-radius: 12px;
+      margin-top: 2rem;
+    }
+
+    .cta-final h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.8rem 2rem;
+      background: var(--accent);
+      color: var(--forest);
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .cta-button:hover {
+      background: #b89456;
+      transform: translateY(-2px);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .footer-info { max-width: 800px; margin: 0 auto; }
+    .footer-info p { margin: 0.4rem 0; font-size: 0.95rem; }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.6rem 1.5rem;
+      background: var(--accent);
+      color: var(--forest);
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .back-link:hover {
+      background: #b89456;
+      text-decoration: none;
+    }
+
+    /* ===== MAPPA INTERATTIVA ===== */
+    .map-section {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(30, 58, 47, 0.08);
+      overflow: hidden;
+      margin: 2rem 0 3rem 0;
+      border-top: 5px solid var(--accent);
+    }
+
+    .map-header {
+      padding: 1.5rem 2rem;
+      background: linear-gradient(to right, var(--cream), var(--warm));
+      border-bottom: 1px solid #e0d8c5;
+    }
+
+    .map-header h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--forest);
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .map-header p {
+      color: var(--stone);
+      font-size: 0.95rem;
+    }
+
+    #trekking-map {
+      width: 100%;
+      height: 500px;
+      background: var(--cream);
+    }
+
+    .map-legend {
+      padding: 1.2rem 2rem;
+      background: var(--snow);
+      border-top: 1px solid var(--cream);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--forest);
+    }
+
+    .legend-icon {
+      font-size: 1.3rem;
+      width: 32px;
+      text-align: center;
+    }
+
+    /* Popup Leaflet custom */
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .leaflet-popup-content {
+      margin: 12px 16px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .leaflet-popup-content strong {
+      color: var(--forest);
+      font-size: 1rem;
+    }
+
+    .leaflet-popup-content .quota {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 0.15rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-top: 0.3rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero { padding: 3rem 1rem; }
+      main { padding: 2rem 1rem; }
+      .trail-body { padding: 1.2rem; }
+      .trail-header { padding: 1.2rem; }
+      .section-title { font-size: 1.6rem; }
+      .nav-links { gap: 1rem; font-size: 0.9rem; }
+      .lang-switch { margin-left: 0; padding-left: 0; border-left: none; }
+      .history-section { padding: 2rem 1.2rem; }
+      .emergency-box { padding: 1.5rem; }
+      #trekking-map { height: 380px; }
+      .map-header { padding: 1.2rem; }
+      .map-legend { padding: 1rem 1.2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-content">
+    <a href="/de/" class="logo-block">
+      <img src="/images/Logo.jpg" alt="Logo Il Bearč" data-i18n-alt="trek.logoalt">
+      <h1>Il Bearč</h1>
+    </a>
+    <nav>
+      <ul class="nav-links" data-i18n="trek.nav">
+        <li><a href="/de/">Home</a></li>
+        <li><a href="/de/#about">Das Haus</a></li>
+        <li><a href="/de/#attivita">Aktivitäten</a></li>
+        <li><a href="/de/trekking.html">Wandern</a></li>
+        <li><a href="/de/#posizione">Anreise</a></li>
+        <li><a href="/de/#prenotazione">Buchen</a></li>
+      </ul>
+    </nav>
+    <div class="lang-switch" aria-label="Lingua / Language / Sprache">
+      <a href="/trekking.html" class="lang-btn" data-lang="it" hreflang="it" lang="it">IT</a>
+      <a href="/en/trekking.html" class="lang-btn" data-lang="en" hreflang="en" lang="en">EN</a>
+      <a href="/de/trekking.html" class="lang-btn" data-lang="de" hreflang="de" lang="de">DE</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content" data-i18n="trek.hero">
+    <span class="hero-badge">Karnien · Friaul-Julisch Venetien · 696m</span>
+    <h2>Wandern und Ausflüge ab Feltrone</h2>
+    <p>Wege durch Partisanengeschichte, jahrhundertealte Buchenwälder und Aussichtsgipfel der Karnischen Alpen – alle zu Fuß vom Il Bearč erreichbar.</p>
+  </div>
+</section>
+
+<!-- ===== MAIN ===== -->
+<main>
+
+  <!-- INTRO -->
+  <div class="intro" data-i18n="trek.intro">
+    <h3>📍 Feltrone, der Ausgangspunkt</h3>
+    <p>Feltrone ist das <strong>höchstgelegene Dorf der Gemeinde Socchieve</strong>, mitten in der Natur Karniens zwischen den Friauler Dolomiten und den westlichen Tolmezzer Alpen. Am Waldrand des Monte Nolia gelegen, bietet es einen eindrucksvollen Blick über das gesamte obere Tagliamentotal und wird offiziell als „Knotenpunkt für Wanderer und mutige Radfahrer“ beschrieben.</p>
+
+    <div class="intro-grid">
+      <div class="info-box">
+        <strong>Höhe</strong>
+        696 m ü.d.M.
+      </div>
+      <div class="info-box">
+        <strong>Gemeinde</strong>
+        Socchieve (UD)
+      </div>
+      <div class="info-box">
+        <strong>Region</strong>
+        Friaul-Julisch Venetien
+      </div>
+      <div class="info-box">
+        <strong>Gebiet</strong>
+        Karnien, oberes Tagliamentotal
+      </div>
+      <div class="info-box">
+        <strong>Karten</strong>
+        Tabacco-Karte Nr. 013
+      </div>
+      <div class="info-box">
+        <strong>Anfahrt</strong>
+        SS 52 → Abzweigung Mediis → 3 km
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAPPA INTERATTIVA ===== -->
+  <section class="map-section">
+    <div class="map-header" data-i18n="trek.mapheader">
+      <h3>🗺️ Interaktive Wanderkarte</h3>
+      <p>Die wichtigsten Punkte der Wege ab Feltrone. Klicken Sie auf die Markierungen für Details, verschieben und zoomen Sie zum Erkunden.</p>
+    </div>
+    <div id="trekking-map">
+      <div data-i18n="trek.mapload" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;text-align:center">
+        <button type="button" class="cta-button" id="load-map-btn">🗺️ Interaktive Karte laden</button>
+        <p style="font-size:.85rem;color:var(--stone)">Beim Laden der Karte erhält OpenStreetMap Ihre IP-Adresse. <a href="/privacy.html" style="color:var(--moss)">Datenschutz</a></p>
+      </div>
+    </div>
+    <div class="map-legend" data-i18n="trek.legend">
+      <div class="legend-item"><span class="legend-icon">🏡</span><span><strong>Il Bearč</strong> — Start</span></div>
+      <div class="legend-item"><span class="legend-icon">🏔️</span><span><strong>Gipfel</strong> — Col Gentile, Monte Nolia</span></div>
+      <div class="legend-item"><span class="legend-icon">⛰️</span><span><strong>Scharten und Pässe</strong></span></div>
+      <div class="legend-item"><span class="legend-icon">🏠</span><span><strong>Almhütten und Schutzhütten</strong></span></div>
+      <div class="legend-item"><span class="legend-icon">🏘️</span><span><strong>Nachbardörfer</strong></span></div>
+    </div>
+  </section>
+
+  <!-- ===== PERCORSO 1: COL GENTILE ===== -->
+  <h2 class="section-title" data-i18n="trek.h2trails">⛰️ Die wichtigsten Wege</h2>
+
+  <article class="trail-card featured" data-i18n="trek.t1">
+    <div class="trail-header">
+      <div class="trail-name">1. Col Gentile <span class="badge featured">Der bekannteste</span><span class="badge expert">EE</span></div>
+      <div class="trail-subtitle">Der „König“ der Wege ab Feltrone — CAI-Weg 235</div>
+    </div>
+    <div class="trail-body">
+      <p>Die wichtigste und bekannteste Tour der Gegend führt auf den Gipfel des <strong>Col Gentile (2.075 m)</strong> in den westlichen Tolmezzer Alpen. Oben erwartet Sie ein 360°-Panorama von den Karnischen Alpen bis zu den Dolomiten, mit Blick auf Monte Veltri, den Sauris-See, Tinisa, Bivera und das Val Pesarina.</p>
+
+      <div class="trail-stats">
+        <div class="stat">
+          <div class="stat-icon">🛤️</div>
+          <span class="stat-label">Weg</span>
+          <span class="stat-value">CAI 235</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">📈</div>
+          <span class="stat-label">Höhenmeter</span>
+          <span class="stat-value">+1.350 m</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">📏</div>
+          <span class="stat-label">Länge</span>
+          <span class="stat-value">23 km</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">⏱️</div>
+          <span class="stat-label">Gehzeit</span>
+          <span class="stat-value">7 Std. gesamt</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🥾</div>
+          <span class="stat-label">Schwierigkeit</span>
+          <span class="stat-value">Erfahrene</span>
+        </div>
+      </div>
+
+      <h4>🗺️ Etappen der Tour</h4>
+      <table class="points-table">
+        <thead>
+          <tr>
+            <th>Punkt</th>
+            <th>Höhe</th>
+            <th>Hinweise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Feltrone</td><td>696 m</td><td>Start</td></tr>
+          <tr><td>Forca di Pani</td><td>1.139 m</td><td>Üblicher Zugang mit dem Auto</td></tr>
+          <tr><td>Casera Chiarzò</td><td>1.393 m</td><td>Offene, renovierte Schutzhütte</td></tr>
+          <tr><td>Forca del Colador</td><td>1.865 m</td><td>Abzweigung zum CAI-Weg 236</td></tr>
+          <tr><td>Col Gentile</td><td>2.075 m</td><td>🏔️ Gipfel — 360°-Panorama</td></tr>
+          <tr><td>Casera Forchia</td><td>1.730 m</td><td>Notunterkunft</td></tr>
+          <tr><td>Rifugio Pilang</td><td>1.551 m</td><td>Abstieg Richtung Pesarina</td></tr>
+          <tr><td>Pieria (Prato Carnico)</td><td>680 m</td><td>Ankunft im Val Pesarina</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warning-note">
+        <strong>⚠️ Variante CAI 235a:</strong> anspruchsvoller, sie quert ein mit Seilen gesichertes Felsband. Nur für erfahrene Bergwanderer, bei Nässe oder Eis meiden.
+      </div>
+
+      <p><em>💡 Tipp: Der CAI-Weg 235 lässt sich auch in nur einer Richtung gehen (Feltrone → Prato Carnico). Für die Rückfahrt von Pieria/Prato Carnico im Val Pesarina können Sie einen der örtlichen Taxidienste kontaktieren: 📞 <a href="tel:+393200430436" style="color: var(--moss); font-weight: 500;">320 043 0436</a> · <a href="tel:+393398635621" style="color: var(--moss); font-weight: 500;">339 863 5621</a> · <a href="tel:+393807537420" style="color: var(--moss); font-weight: 500;">380 753 7420</a>. Wir empfehlen, rechtzeitig zu reservieren.</em></p>
+    </div>
+  </article>
+
+  <!-- ===== PERCORSO 2: TROI DA L'ORS ===== -->
+  <article class="trail-card history" data-i18n="trek.t2">
+    <div class="trail-header">
+      <div class="trail-name">2. Troi da l'Ors <span class="badge history">Historischer Weg</span><span class="badge medium">E</span></div>
+      <div class="trail-subtitle">Der Partisanenpfad — Panorama-Rundweg</div>
+    </div>
+    <div class="trail-body">
+      <p>Panorama-Rundweg mit Start und Ziel in Feltrone, gewidmet dem Andenken an <strong>Antonio Zanella, genannt „L'Ors di Pani“</strong> (der Bär von Pani), den legendären Partisanen, der im harten Herbst und Winter 1944 Kämpfern der Brigaden Osoppo und Garibaldi Zuflucht bot.</p>
+
+      <div class="trail-stats">
+        <div class="stat">
+          <div class="stat-icon">🔄</div>
+          <span class="stat-label">Art</span>
+          <span class="stat-value">Rundweg</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">📈</div>
+          <span class="stat-label">Höhenmeter</span>
+          <span class="stat-value">+/- 450 m</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">⏱️</div>
+          <span class="stat-label">Gehzeit</span>
+          <span class="stat-value">3 Std. 30 Min.</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🏷️</div>
+          <span class="stat-label">Markierung</span>
+          <span class="stat-value">Weiß-blau</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🥾</div>
+          <span class="stat-label">Schwierigkeit</span>
+          <span class="stat-value">Wanderweg</span>
+        </div>
+      </div>
+
+      <h4>🗺️ Etappen der Tour</h4>
+      <ol>
+        <li><strong>Feltrone (696 m)</strong> — der Weg beginnt oberhalb des Dorfes</li>
+        <li>Überquerung des <strong>Filuvigna-Bachs</strong></li>
+        <li>Wiesen von <strong>Duredia</strong></li>
+        <li>Ortslage <strong>Nastona</strong> (Astona auf den Tabacco-Karten) — Viehzuchtbetrieb</li>
+        <li>Aussichtspunkt über <strong>Pani</strong> mit der markanten einzelnen Buche</li>
+        <li><strong>Stavoli della Congregazione (1.094 m)</strong> — ländliche Architektur</li>
+        <li>Heustadel (Stavoli) von <strong>Nolia</strong></li>
+        <li>Rückkehr nach Feltrone</li>
+      </ol>
+
+      <div class="historical-note">
+        <strong>📜 Geschichte:</strong> Der von Legambiente in Freiwilligencamps wieder geöffnete Weg wurde am <strong>2. Juni 2019</strong> (italienischer Nationalfeiertag) eingeweiht. Genau hier in Nastona wurde am 19. November 1944 in der „Schlacht von Pani“ ein Angriff deutscher und kosakischer Truppen erfolgreich abgewehrt – erzählt von Tranquillo De Caneva (dem Partisanen „Ape“).
+      </div>
+
+      <div class="warning-note">
+        <strong>⚠️ Achtung:</strong> Einige Passagen über Rutschungen und die Überquerung des Filuvigna-Bachs erfordern bei Hochwasser Vorsicht.
+      </div>
+    </div>
+  </article>
+
+  <!-- ===== PERCORSO 3: MONTE NOLIA ===== -->
+  <article class="trail-card" data-i18n="trek.t3">
+    <div class="trail-header">
+      <div class="trail-name">3. Rundweg Monte Nolia <span class="badge medium">E</span></div>
+      <div class="trail-subtitle">Kurze Variante, ideal für einen halben Tag</div>
+    </div>
+    <div class="trail-body">
+      <p>Kürzere Variante des Troi da l'Ors, die über den Gipfel des <strong>Monte Nolia (1.102 m)</strong> und die gleichnamigen Heustadel führt. Ein Weg, den die Partisanen im Winter 1944 nutzten und den Legambiente heute auch als Winterversion „Nevediversa“ anbietet.</p>
+
+      <div class="trail-stats">
+        <div class="stat">
+          <div class="stat-icon">🔄</div>
+          <span class="stat-label">Art</span>
+          <span class="stat-value">Rundweg</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🏔️</div>
+          <span class="stat-label">Gipfel</span>
+          <span class="stat-value">1.102 m</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">⏱️</div>
+          <span class="stat-label">Gehzeit</span>
+          <span class="stat-value">ca. 3 Std.</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🥾</div>
+          <span class="stat-label">Schwierigkeit</span>
+          <span class="stat-value">Mittel</span>
+        </div>
+      </div>
+
+      <p>Ideal für alle, die die Gegend kennenlernen möchten, ohne sich auf eine Tagestour einzulassen. In den Wintermonaten auch bei Neuschnee mit Schneeschuhen geeignet.</p>
+    </div>
+  </article>
+
+  <!-- ===== PERCORSO 4: ANELLO BORGHI ===== -->
+  <article class="trail-card easy" data-i18n="trek.t4">
+    <div class="trail-header">
+      <div class="trail-name">4. Rundweg durch die Dörfer von Socchieve <span class="badge easy">Leicht</span></div>
+      <div class="trail-subtitle">Für Familien und Erholung — ohne große Steigungen</div>
+    </div>
+    <div class="trail-body">
+      <p>Ein wohltuender Spaziergang, der die kleinen Dörfer der Gemeinde Socchieve über Feltrone verbindet – ideal für Familien mit Kindern oder alle, die Ruhe inmitten karnischer Tradition suchen.</p>
+
+      <h4>🗺️ Gesamte Route</h4>
+      <ol>
+        <li><strong>Lungis</strong> — Start</li>
+        <li>Pfad von <strong>Nagri</strong> → Wiesen von Chialaria → Frizzon</li>
+        <li>Aquäduktweg → <strong>Feltrone</strong></li>
+        <li><strong>Dilignidis</strong> (Ortsteil von Feltrone, hinter der Kirche)</li>
+        <li>Pflasterweg Pecol → <strong>Viaso</strong></li>
+        <li>Wegkreuz → Pfad „Dàs Vàls“ → <strong>Mediis</strong></li>
+        <li>Brücke über den Lumiei → Borgo Siega</li>
+        <li>Pfad der Lungjania → zurück nach <strong>Lungis</strong></li>
+      </ol>
+
+      <p><em>💡 Perfekt, um die ländliche Architektur Karniens und die alten Wege durch Wiesen, Wälder und gepflasterte Saumpfade zu entdecken.</em></p>
+    </div>
+  </article>
+
+  <!-- ===== PERCORSO 5: MONTE CORONA ===== -->
+  <article class="trail-card" data-i18n="trek.t5">
+    <div class="trail-header">
+      <div class="trail-name">5. Monte Corona — Rundweg über Priuso <span class="badge hard">Schwer</span></div>
+      <div class="trail-subtitle">Rundweg, auch bei Mountainbikern beliebt</div>
+    </div>
+    <div class="trail-body">
+      <p>Ein auch international sehr beliebter Rundweg (auf AllTrails mit 4,5/5 Sternen bewertet), der Socchieve, Feltrone und Priuso verbindet. Auch für Mountainbikes geeignet.</p>
+
+      <div class="trail-stats">
+        <div class="stat">
+          <div class="stat-icon">📏</div>
+          <span class="stat-label">Länge</span>
+          <span class="stat-value">15 km</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">📈</div>
+          <span class="stat-label">Höhenmeter</span>
+          <span class="stat-value">672 m</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">⏱️</div>
+          <span class="stat-label">Gehzeit</span>
+          <span class="stat-value">ca. 5 Std.</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">📅</div>
+          <span class="stat-label">Saison</span>
+          <span class="stat-value">Mai–Nov.</span>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🐕</div>
+          <span class="stat-label">Hunde</span>
+          <span class="stat-value">An der Leine</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ===== PERCORSO 6: VIASO-FELTRONE ===== -->
+  <article class="trail-card" data-i18n="trek.t6">
+    <div class="trail-header">
+      <div class="trail-name">6. Rundweg Viaso–Feltrone <span class="badge medium">Mittel</span></div>
+      <div class="trail-subtitle">Saumpfade und Mountainbike-Strecken</div>
+    </div>
+    <div class="trail-body">
+      <p>Eine Route für Wanderer und Mountainbiker gleichermaßen, über historische Saumpfade, vorbei an den Ruinen der Baldo-Mühle und den für Karnien typischen landwirtschaftlichen Terrassen.</p>
+
+      <h4>🗺️ Etappen</h4>
+      <ol>
+        <li><strong>Viaso</strong> — Start auf einem Saumpfad Richtung Dusili-Bach</li>
+        <li>Ruinen der <strong>Baldo-Mühle</strong></li>
+        <li>Asphaltstraße Feltrone–Enemonzo</li>
+        <li>Terrassen von <strong>Feltrone</strong></li>
+        <li>Pfad zum Filuvigna-Bach (gleichnamiges Bauernhaus)</li>
+        <li>MTB-Strecken Nr. 1 und Nr. 2 → zurück nach Viaso</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- ===== STORIA ===== -->
+  <section class="history-section" data-i18n="trek.history">
+    <h3>📜 Die Freie Republik Karnien (1944)</h3>
+    <p>Die Wege ab Feltrone sind nicht nur Naturpfade, sondern <strong>Wege der Erinnerung</strong>. Im Sommer und Herbst 1944 wurde ganz Karnien zum Sitz der <strong>Freien Republik Karnien</strong>, eines der ersten von Partisanen befreiten Gebiete Italiens: ein einzigartiges Demokratieexperiment in Kriegszeiten auf rund 2.500 km², mit etwa 40 Gemeinden in Karnien, im oberen Friaul und im Cadore und rund 90.000 Einwohnern.</p>
+
+    <p>Nach dem Fall der Republik Ende 1944 wurden die Wege von Pani und Feltrone zu <strong>Flucht- und Zufluchtswegen</strong> für die Partisanen der Brigaden Osoppo und Garibaldi während der Razzien deutscher und kosakischer Truppen.</p>
+
+    <p><strong>🐻 Antonio Zanella „L'Ors di Pani“</strong> — legendärer Partisan, der seinen Kameraden in seinen eigenen Almhütten Zuflucht bot. Der „Troi da l'Ors“ trägt seinen Namen.</p>
+
+    <p><strong>🎖️ Romano Marchetti „Da Monte“</strong> — Kommissar der Brigaden Garibaldi und Osoppo in Karnien. Die Veranstaltungen von 2019 waren seinem Andenken gewidmet.</p>
+
+    <p><strong>⚔️ 19. November 1944</strong> — in Nastona fand die „Schlacht von Pani“ statt, in der die Partisanen einen Angriff deutscher und kosakischer Truppen erfolgreich abwehrten.</p>
+  </section>
+
+  <!-- ===== INFO PRATICHE ===== -->
+  <h2 class="section-title" data-i18n="trek.h2practical">🎒 Praktische Hinweise</h2>
+
+  <div class="practical-grid" data-i18n="trek.practical">
+    <div class="practical-box">
+      <h4>👟 Empfohlene Ausrüstung</h4>
+      <ul>
+        <li>🥾 Wanderschuhe für mittleres Gebirge (Pflicht)</li>
+        <li>🌧️ Regenjacke</li>
+        <li>💧 Wasser und Proviant</li>
+        <li>🗺️ Tabacco-Karte Nr. 013</li>
+        <li>📱 Aufgeladenes Handy</li>
+        <li>🥢 Wanderstöcke</li>
+        <li>🧥 Kleidung im Zwiebelprinzip</li>
+      </ul>
+    </div>
+
+    <div class="practical-box">
+      <h4>📅 Beste Reisezeit</h4>
+      <ul>
+        <li>🌸 <strong>Mai–Juni:</strong> blühende Wiesen, grüne Buchenwälder</li>
+        <li>☀️ <strong>Juli–Aug.:</strong> alle Höhenlagen begehbar</li>
+        <li>🍂 <strong>Sept.–Okt.:</strong> herrliche Herbstfarben</li>
+        <li>❄️ <strong>Winter:</strong> nur tiefe Lagen</li>
+      </ul>
+      <p style="margin-top: 0.8rem; font-size: 0.9rem; color: var(--stone);"><em>⚠️ Im Sommer auf Nachmittagsgewitter achten.</em></p>
+    </div>
+
+    <div class="practical-box">
+      <h4>🏠 Hütten entlang der Wege</h4>
+      <ul>
+        <li>🏠 <strong>Casera Chiarzò</strong> (1.393 m) — geöffnet</li>
+        <li>🏠 <strong>Casera Forchia</strong> (1.730 m) — Notunterkunft</li>
+        <li>🏠 <strong>Rifugio Pilang</strong> (1.551 m)</li>
+        <li>🏠 <strong>Casera Losa</strong> (1.765 m) — bewirtschaftet 15.6.–30.9. — 347.1628566</li>
+      </ul>
+    </div>
+
+    <div class="practical-box">
+      <h4>🚌 Service und Logistik</h4>
+      <ul>
+        <li>🅿️ Begrenzte Parkplätze in Feltrone</li>
+        <li>🅿️ Mehr Plätze an der Forca di Pani (1.139 m)</li>
+        <li>🗺️ <strong>Karten von Karnien</strong> im Il Bearč verfügbar</li>
+        <li>📚 <strong>Bücher und Führer</strong> zu den Wegen der Gegend im Haus</li>
+        <li>🚕 Örtliche Taxidienste für die Rückfahrt</li>
+      </ul>
+    </div>
+    <div class="practical-box">
+      <h4>🕷️ Zeckenschutz</h4>
+      <ul>
+        <li>👖 Lange Hosen in die Socken stecken</li>
+        <li>👕 Helle Kleidung, um sie leichter zu erkennen</li>
+        <li>🚶 In der Wegmitte gehen, hohes Gras meiden</li>
+        <li>🧴 Hautschutzmittel: <strong>Icaridin</strong> oder <strong>DEET</strong></li>
+        <li>🥾 Für lange Touren: <strong>Permethrin</strong> auf Schuhe und Hosen</li>
+        <li>🔍 Nach der Rückkehr Beine, Leiste, Achseln und Kniekehlen absuchen</li>
+        <li>🩹 Eine Zecke mit der Pinzette hautnah entfernen, ohne sie zu quetschen</li>
+      </ul>
+      <p style="margin-top: 0.8rem; font-size: 0.9rem; color: var(--stone);"><em>🐝 Kein Grund zur Sorge: Mit etwas Aufmerksamkeit lassen sich die Wege ganz entspannt genießen.</em></p>
+    </div>
+  </div>
+
+  <!-- ===== EMERGENZE ===== -->
+  <div class="emergency-box" data-i18n="trek.emergency">
+    <h3>🚨 Notrufnummern</h3>
+    <p>Speichern Sie diese Nummern vor dem Aufbruch in Ihrem Handy</p>
+
+    <div class="emergency-numbers">
+      <div class="emergency-number">
+        <span>Europäische Notrufnummer</span>
+        <span class="number">112</span>
+        <span>Bergrettung</span>
+      </div>
+      <div class="emergency-number">
+        <span>Rettungsdienst</span>
+        <span class="number">118</span>
+        <span>Medizinische Notfälle</span>
+      </div>
+      <div class="emergency-number">
+        <span>Feuerwehr</span>
+        <span class="number">115</span>
+        <span>Brände, technische Hilfe</span>
+      </div>
+    </div>
+
+    <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.9;">
+      💡 Teilen Sie uns im Il Bearč vor dem Aufbruch immer Ihre Route mit.<br>
+      Nützliche App zum Herunterladen: <strong>GeoResq</strong> der italienischen Bergrettung.
+    </p>
+  </div>
+
+  <!-- ===== CTA FINALE ===== -->
+  <div class="cta-final" data-i18n="trek.cta">
+    <h3>Fragen zu den Wegen?</h3>
+    <p style="margin-bottom: 1rem; max-width: 650px; margin-left: auto; margin-right: auto;">
+      Ich bin Dario, der Gastgeber des Il Bearč. Gern empfehle ich Ihnen die passende Tour für Sie und Ihre Gruppe – je nach Jahreszeit, Wetter und Erfahrung. <strong>Im Haus finden Sie Karten und Bücher</strong> zu den Wegen Karniens, um Ihre Touren in aller Ruhe zu planen.
+    </p>
+    <a href="/de/#prenotazione" class="cta-button">📞 Kontakt</a>
+  </div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-info" data-i18n="trek.footer">
+    <p><strong>Il Bearč</strong> — Ferienhaus in Karnien</p>
+    <p>Feltrone — 33020 Socchieve (UD) — Friaul-Julisch Venetien</p>
+    <p>📞 <a href="tel:+393299451083">+39 329 945 1083</a> — ✉️ <a href="mailto:dario.rovedo@gmail.com">dario.rovedo@gmail.com</a></p>
+    <p>CIN: IT030110C2TSFD92GI</p>
+    <p style="font-size: 0.85rem;"><a href="/privacy.html">Datenschutz</a></p>
+    <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.8;">
+      Die Informationen zu den Wegen stammen aus offiziellen Quellen (CAI FVG, Visita Socchieve, Legambiente FVG, ANPI Udine, Wikipedia). Die Wege sind mit Umsicht zu begehen, zwischenzeitlich aufgetretene Probleme vorbehalten. Respektieren Sie die Natur und folgen Sie stets der offiziellen Beschilderung.
+    </p>
+    <a href="/de/" class="back-link">← Zurück zur Startseite</a>
+  </div>
+</footer>
+
+<!-- LEAFLET JS (servito dal nostro sito, vendor/leaflet) -->
+<script src="/i18n/i18n.js"></script>
+<script src="/vendor/leaflet/leaflet.js"></script>
+
+<script>
+  // ===== MAPPA INTERATTIVA DEI PERCORSI DA FELTRONE =====
+  window.initTrekkingMap = function() {
+    // Testi dei fumetti nelle tre lingue (la lingua è quella della pagina: /, /en/ o /de/)
+    const POPUP = {
+      "it": {
+        "bearc": "<strong>🏡 Il Bearč</strong><br>Casa Vacanze a Feltrone<br><span class=\"quota\">696 m</span><br><br><em>Punto di partenza dei sentieri</em>",
+        "colgentile": "<strong>🏔️ Col Gentile</strong><br>Vetta delle Alpi Tolmezzine<br><span class=\"quota\">2.075 m</span><br><br>Sentiero CAI 235<br>Panorama 360°",
+        "nolia": "<strong>🏔️ Monte Nolia</strong><br>Sopra Feltrone<br><span class=\"quota\">1.102 m</span><br><br>Anello panoramico, ~3 ore",
+        "pani": "<strong>⛰️ Forca di Pani</strong><br>Accesso ai sentieri CAI 235<br><span class=\"quota\">1.139 m</span><br><br>Possibile parcheggio in quota",
+        "colador": "<strong>⛰️ Forca del Colador</strong><br>Bivio CAI 235 / 236<br><span class=\"quota\">1.865 m</span><br><br>Tratto attrezzato vicino",
+        "chiarzo": "<strong>🏠 Casera Chiarzò</strong><br>Ricovero aperto, ristrutturato<br><span class=\"quota\">1.393 m</span><br><br>Possibilità accendere fuoco",
+        "forchia": "<strong>🏠 Casera Forchia</strong><br>Ricovero d'emergenza<br><span class=\"quota\">1.730 m</span>",
+        "mediis": "<strong>🏘️ Mediis</strong><br>Sede del Comune di Socchieve<br><span class=\"quota\">476 m</span><br><br>Bivio dalla SS52",
+        "socchieve": "<strong>🏘️ Socchieve</strong><br>Centro del comune<br><span class=\"quota\">486 m</span>",
+        "viaso": "<strong>🏘️ Viaso</strong><br>Borgo vicino, percorribile a piedi<br><span class=\"quota\">525 m</span>",
+        "dilignidis": "<strong>🏘️ Dilignidis</strong><br>Frazione di Feltrone<br><span class=\"quota\">601 m</span>",
+        "fit": "🗺️ Vista completa"
+      },
+      "en": {
+        "bearc": "<strong>🏡 Il Bearč</strong><br>Holiday cottage in Feltrone<br><span class=\"quota\">696 m</span><br><br><em>Starting point of the trails</em>",
+        "colgentile": "<strong>🏔️ Col Gentile</strong><br>Summit of the Western Tolmezzo Alps<br><span class=\"quota\">2,075 m</span><br><br>CAI trail 235<br>360° panorama",
+        "nolia": "<strong>🏔️ Monte Nolia</strong><br>Above Feltrone<br><span class=\"quota\">1,102 m</span><br><br>Panoramic loop, ~3 hours",
+        "pani": "<strong>⛰️ Forca di Pani</strong><br>Access to CAI trail 235<br><span class=\"quota\">1,139 m</span><br><br>Parking possible up here",
+        "colador": "<strong>⛰️ Forca del Colador</strong><br>Junction CAI 235 / 236<br><span class=\"quota\">1,865 m</span><br><br>Protected section nearby",
+        "chiarzo": "<strong>🏠 Casera Chiarzò</strong><br>Open shelter, restored<br><span class=\"quota\">1,393 m</span><br><br>Fireplace available",
+        "forchia": "<strong>🏠 Casera Forchia</strong><br>Emergency shelter<br><span class=\"quota\">1,730 m</span>",
+        "mediis": "<strong>🏘️ Mediis</strong><br>Seat of the Socchieve municipality<br><span class=\"quota\">476 m</span><br><br>Turn-off from the SS52",
+        "socchieve": "<strong>🏘️ Socchieve</strong><br>Main village of the municipality<br><span class=\"quota\">486 m</span>",
+        "viaso": "<strong>🏘️ Viaso</strong><br>Nearby village, reachable on foot<br><span class=\"quota\">525 m</span>",
+        "dilignidis": "<strong>🏘️ Dilignidis</strong><br>Hamlet of Feltrone<br><span class=\"quota\">601 m</span>",
+        "fit": "🗺️ Full view"
+      },
+      "de": {
+        "bearc": "<strong>🏡 Il Bearč</strong><br>Ferienhaus in Feltrone<br><span class=\"quota\">696 m</span><br><br><em>Ausgangspunkt der Wanderwege</em>",
+        "colgentile": "<strong>🏔️ Col Gentile</strong><br>Gipfel der westlichen Tolmezzer Alpen<br><span class=\"quota\">2.075 m</span><br><br>CAI-Weg 235<br>360°-Panorama",
+        "nolia": "<strong>🏔️ Monte Nolia</strong><br>Oberhalb von Feltrone<br><span class=\"quota\">1.102 m</span><br><br>Panorama-Rundweg, ca. 3 Stunden",
+        "pani": "<strong>⛰️ Forca di Pani</strong><br>Zugang zum CAI-Weg 235<br><span class=\"quota\">1.139 m</span><br><br>Parkmöglichkeit in der Höhe",
+        "colador": "<strong>⛰️ Forca del Colador</strong><br>Abzweigung CAI 235 / 236<br><span class=\"quota\">1.865 m</span><br><br>Versicherter Abschnitt in der Nähe",
+        "chiarzo": "<strong>🏠 Casera Chiarzò</strong><br>Offene, renovierte Schutzhütte<br><span class=\"quota\">1.393 m</span><br><br>Feuerstelle vorhanden",
+        "forchia": "<strong>🏠 Casera Forchia</strong><br>Notunterkunft<br><span class=\"quota\">1.730 m</span>",
+        "mediis": "<strong>🏘️ Mediis</strong><br>Sitz der Gemeinde Socchieve<br><span class=\"quota\">476 m</span><br><br>Abzweigung von der SS52",
+        "socchieve": "<strong>🏘️ Socchieve</strong><br>Hauptort der Gemeinde<br><span class=\"quota\">486 m</span>",
+        "viaso": "<strong>🏘️ Viaso</strong><br>Nachbardorf, zu Fuß erreichbar<br><span class=\"quota\">525 m</span>",
+        "dilignidis": "<strong>🏘️ Dilignidis</strong><br>Ortsteil von Feltrone<br><span class=\"quota\">601 m</span>",
+        "fit": "🗺️ Gesamtansicht"
+      }
+    };
+    const T = POPUP[(document.documentElement.lang || 'it').slice(0, 2)] || POPUP.it;
+
+    // Coordinate Il Bearč (Feltrone) — verificate
+    const bearcCoords = [46.4184520, 12.8356790];
+
+    // Inizializza mappa centrata sul Bearč
+    const map = L.map('trekking-map', {
+      scrollWheelZoom: false  // evita zoom involontario allo scroll della pagina
+    }).setView(bearcCoords, 12);
+
+    // Tile OpenStreetMap (caricate solo dopo il click dell'utente)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+      maxZoom: 18
+    }).addTo(map);
+
+    // Icone personalizzate per categoria
+    const iconBearc = L.divIcon({
+      html: '<div style="background:#c8a96e;color:white;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3);font-size:18px;">🏡</div>',
+      className: 'custom-marker',
+      iconSize: [36, 36],
+      iconAnchor: [18, 18]
+    });
+
+    const iconVetta = L.divIcon({
+      html: '<div style="background:#1e3a2f;color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);font-size:16px;">🏔️</div>',
+      className: 'custom-marker',
+      iconSize: [32, 32],
+      iconAnchor: [16, 16]
+    });
+
+    const iconForca = L.divIcon({
+      html: '<div style="background:#3d6b4f;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);font-size:14px;">⛰️</div>',
+      className: 'custom-marker',
+      iconSize: [28, 28],
+      iconAnchor: [14, 14]
+    });
+
+    const iconCasera = L.divIcon({
+      html: '<div style="background:#5c4a35;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);font-size:14px;">🏠</div>',
+      className: 'custom-marker',
+      iconSize: [28, 28],
+      iconAnchor: [14, 14]
+    });
+
+    const iconBorgo = L.divIcon({
+      html: '<div style="background:#7aaa8a;color:white;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);font-size:12px;">🏘️</div>',
+      className: 'custom-marker',
+      iconSize: [26, 26],
+      iconAnchor: [13, 13]
+    });
+
+    // ===== MARKER =====
+    // Il Bearč (Feltrone) — PARTENZA
+    L.marker(bearcCoords, {icon: iconBearc}).addTo(map)
+      .bindPopup(T.bearc)
+      .openPopup();
+
+    // VETTE
+    L.marker([46.4683, 12.7942], {icon: iconVetta}).addTo(map)
+      .bindPopup(T.colgentile);
+
+    L.marker([46.4280, 12.8450], {icon: iconVetta}).addTo(map)
+      .bindPopup(T.nolia);
+
+    // FORCELLE E PASSI
+    L.marker([46.4310, 12.8350], {icon: iconForca}).addTo(map)
+      .bindPopup(T.pani);
+
+    L.marker([46.4520, 12.8050], {icon: iconForca}).addTo(map)
+      .bindPopup(T.colador);
+
+    // CASERE
+    L.marker([46.4450, 12.8200], {icon: iconCasera}).addTo(map)
+      .bindPopup(T.chiarzo);
+
+    L.marker([46.4620, 12.7780], {icon: iconCasera}).addTo(map)
+      .bindPopup(T.forchia);
+
+    // BORGHI DI SOCCHIEVE
+    L.marker([46.4045, 12.8480], {icon: iconBorgo}).addTo(map)
+      .bindPopup(T.mediis);
+
+    L.marker([46.4070, 12.8530], {icon: iconBorgo}).addTo(map)
+      .bindPopup(T.socchieve);
+
+    L.marker([46.4160, 12.8410], {icon: iconBorgo}).addTo(map)
+      .bindPopup(T.viaso);
+
+    L.marker([46.4150, 12.8290], {icon: iconBorgo}).addTo(map)
+      .bindPopup(T.dilignidis);
+
+    // Bottone "fit all" per inquadrare tutti i marker
+    const allCoords = [
+      bearcCoords, [46.4683, 12.7942], [46.4280, 12.8450],
+      [46.4310, 12.8350], [46.4520, 12.8050],
+      [46.4450, 12.8200], [46.4620, 12.7780],
+      [46.4045, 12.8480], [46.4070, 12.8530],
+      [46.4160, 12.8410], [46.4150, 12.8290]
+    ];
+    const bounds = L.latLngBounds(allCoords);
+
+    // Pulsante custom "vista completa"
+    const fitAllControl = L.control({position: 'topright'});
+    fitAllControl.onAdd = function() {
+      const btn = L.DomUtil.create('button', 'fit-all-btn');
+      btn.textContent = T.fit;
+      btn.style.cssText = 'background:white;border:2px solid rgba(0,0,0,0.2);border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer;font-family:inherit;box-shadow:0 1px 4px rgba(0,0,0,0.2);';
+      btn.onclick = function() {
+        map.fitBounds(bounds, {padding: [30, 30]});
+      };
+      L.DomEvent.disableClickPropagation(btn);
+      return btn;
+    };
+    fitAllControl.addTo(map);
+
+    // Inquadra subito tutti i marker
+    map.fitBounds(bounds, {padding: [30, 30]});
+  };
+
+  // La mappa (e le tessere OpenStreetMap) si carica solo dopo il click
+  document.getElementById('load-map-btn').addEventListener('click', function() {
+    document.getElementById('trekking-map').innerHTML = '';
+    window.initTrekkingMap();
+  });
+</script>
+
+</body>
+</html>
