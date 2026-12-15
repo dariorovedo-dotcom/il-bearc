@@ -1,15 +1,18 @@
 name: Genera pagine EN e DE
 
-# Rigenera en/index.html e de/index.html ogni volta che cambiano
-# la home italiana, i dizionari o lo script. Le pagine EN/DE non vanno
+# Rigenera le pagine in en/ e de/ (home e trekking) ogni volta che cambiano
+# le pagine italiane, i dizionari o lo script. Le pagine EN/DE non vanno
 # mai modificate a mano.
 on:
   push:
     branches: [main]
     paths:
       - 'index.html'
+      - 'trekking.html'
       - 'i18n/en.json'
       - 'i18n/de.json'
+      - 'i18n/trekking.en.json'
+      - 'i18n/trekking.de.json'
       - 'scripts/genera-lingue.py'
   workflow_dispatch:        # avvio manuale dal pannello Actions
 
@@ -36,7 +39,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add en/index.html de/index.html
+          git add en/ de/
           if git diff --cached --quiet; then
             echo "Pagine EN/DE già aggiornate."
           else
