@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "il-bearc.vercel.app" }],
+      "destination": "https://www.ilbearc.com/:path*",
+      "permanent": true
+    }
+  ]
+}
