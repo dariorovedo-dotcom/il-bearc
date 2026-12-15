@@ -12,8 +12,8 @@
  "nav.li2": "<a href=\"#galleria\">Fotos</a>",
  "nav.li3": "<a href=\"#servizi\">Ausstattung</a>",
  "nav.li4": "<a href=\"#attivita\">Aktivitäten</a>",
- "nav.li5": "<a href=\"trekking.html\">Wandern</a>",
- "nav.li6": "<a href=\"cucina.html\">Küche</a>",
+ "nav.li5": "<a href=\"/trekking.html\">Wandern</a>",
+ "nav.li6": "<a href=\"/cucina.html\">Küche</a>",
  "nav.li7": "<a href=\"#storia\">Geschichte</a>",
  "nav.li8": "<a href=\"#recensioni\">Bewertungen</a>",
  "nav.li9": "<a href=\"#disponibilita\">Verfügbarkeit</a>",
@@ -23,7 +23,7 @@
  "about.h21": "Ein Haus im Herzen<br>der Karnischen Alpen",
  "about.p2": "Sie finden uns in Feltrone, einem reizvollen kleinen Dorf in Karnien, mitten im Grünen auf <strong>696 Metern Höhe</strong>, in der Gemeinde Socchieve, in der Region Friaul-Julisch Venetien, nahe der österreichischen Grenze.",
  "about.p3": "Das Haus liegt von morgens bis abends sonnig und verfügt über einen großen eingezäunten Garten, in dem Kinder spielen können — ideal für alle, die Ruhe fernab von Lärm und Abgasen suchen.",
- "about.p4": "Spaziergänge durch alte Buchen- und Tannenwälder, eingerahmt von den eindrucksvollen Gipfeln der Karnischen Alpen, <a href=\"trekking.html\" style=\"color: var(--forest); font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px;\">Wandern</a>, Mountainbike, Ski. Il Bearč ist der perfekte Ausgangspunkt, um die Berge authentisch zu erleben.",
+ "about.p4": "Spaziergänge durch alte Buchen- und Tannenwälder, eingerahmt von den eindrucksvollen Gipfeln der Karnischen Alpen, <a href=\"/trekking.html\" style=\"color: var(--forest); font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px;\">Wandern</a>, Mountainbike, Ski. Il Bearč ist der perfekte Ausgangspunkt, um die Berge authentisch zu erleben.",
  "about.div1": "<span class=\"stat-num\">2</span><span class=\"stat-lbl\">Schlafzimmer</span>",
  "about.div2": "<span class=\"stat-num\">4</span><span class=\"stat-lbl\">Schlafplätze</span>",
  "about.div3": "<span class=\"stat-num\">1</span><span class=\"stat-lbl\">Badezimmer</span>",
@@ -214,7 +214,7 @@
  "footer.p2": "Feltrone · Socchieve (UD)",
  "footer.privacy": "Datenschutz",
  "posizione.mapbtn": "Karte laden",
- "posizione.mapnote": "Beim Laden der Karte erhält OpenStreetMap Ihre IP-Adresse. <a href=\"privacy.html\" style=\"color:var(--moss)\">Datenschutz</a>",
+ "posizione.mapnote": "Beim Laden der Karte erhält OpenStreetMap Ihre IP-Adresse. <a href=\"/privacy.html\" style=\"color:var(--moss)\">Datenschutz</a>",
  "cal.legend1": "<div class=\"legend-dot available\"></div> Verfügbar",
  "cal.legend2": "<div class=\"legend-dot booked\"></div> Nicht verfügbar",
  "cal.legend3": "<div class=\"legend-dot selected\"></div> Auswahl",
@@ -248,5 +248,6 @@
  "aria.lightbox": "Fotogalerie",
  "aria.prev": "Vorheriges Foto",
  "aria.next": "Nächstes Foto",
- "aria.close": "Schließen"
+ "aria.close": "Schließen",
+ "tour.fallback": "Ihr Browser unterstützt keine Videos."
 }

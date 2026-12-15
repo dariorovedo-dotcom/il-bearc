@@ -11,7 +11,13 @@
 
   var STORAGE_KEY = 'bearc-lang';
   var LANGS = ['it','en','de'];
-  var DICT_PATH = 'i18n/';        // dizionari accanto a questo file
+  var DICT_PATH = '/i18n/';       // percorso assoluto: funziona anche da /en/ e /de/
+
+  // Home page: esiste una pagina vera per ogni lingua (/, /en/, /de/), leggibile da Google.
+  // Le pagine /en/ e /de/ sono generate da scripts/genera-lingue.py e hanno <html data-bearc-static="en|de">;
+  // la versione italiana ha data-bearc-static="it". Lì i pulsanti lingua cambiano pagina invece di tradurre sul posto.
+  var STATIC = document.documentElement.getAttribute('data-bearc-static');
+  var STATIC_URL = { it: '/', en: '/en/', de: '/de/' };
   // Dizionari per pagina: index -> en.json / de.json (nomi storici),
   // altre pagine -> <pagina>.en.json / <pagina>.de.json
   var PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/,'') || 'index';
@@ -108,6 +114,11 @@
 
   function setLang(lang){
     if (LANGS.indexOf(lang) === -1) return;
+    if (STATIC) {                           // home: vai alla pagina della lingua scelta
+      try { localStorage.setItem(STORAGE_KEY, lang); } catch(e){}
+      if (lang !== STATIC) location.href = STATIC_URL[lang] + location.hash;
+      return;
+    }
     snapshotItalian();                      // salva l'originale prima del primo cambio
     if (lang === 'it') { restoreItalian(); return; }
     if (dicts[lang]) { applyDict(dicts[lang], lang); return; }
@@ -151,6 +162,26 @@
   document.addEventListener('DOMContentLoaded', function(){
     var saved = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch(e){}
+    if (STATIC) {
+      // Chi aveva scelto un'altra lingua e apre la home italiana va alla sua pagina
+      if (STATIC === 'it' && saved && saved !== 'it' && STATIC_URL[saved]) {
+        location.replace(STATIC_URL[saved] + location.hash);
+        return;
+      }
+      try { localStorage.setItem(STORAGE_KEY, STATIC); } catch(e){}
+      document.documentElement.setAttribute('lang', STATIC);
+      markActive(STATIC);
+      if (STATIC === 'it') return;
+      // Il testo è già tradotto nella pagina: dal dizionario servono solo i testi creati dagli script (calendario, avvisi)
+      fetch(DICT_PATH + STATIC + '.json')
+        .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(d){
+          applyCalendar(d);
+          try { document.dispatchEvent(new Event('bearc-lang')); } catch(e){}
+        })
+        .catch(function(err){ console.warn('i18n: dizionario "'+STATIC+'" non disponibile', err); });
+      return;
+    }
     if (saved && saved !== 'it') setLang(saved); else markActive('it');
   });
 })();
