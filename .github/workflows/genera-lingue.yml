@@ -1,0 +1,48 @@
+name: Genera pagine EN e DE
+
+# Rigenera en/index.html e de/index.html ogni volta che cambiano
+# la home italiana, i dizionari o lo script. Le pagine EN/DE non vanno
+# mai modificate a mano.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'i18n/en.json'
+      - 'i18n/de.json'
+      - 'scripts/genera-lingue.py'
+  workflow_dispatch:        # avvio manuale dal pannello Actions
+
+permissions:
+  contents: write           # necessario per salvare le pagine generate
+
+concurrency:
+  group: genera-lingue
+  cancel-in-progress: false
+
+jobs:
+  genera:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Genera le pagine
+        run: python3 scripts/genera-lingue.py
+
+      - name: Commit e push se ci sono modifiche
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add en/index.html de/index.html
+          if git diff --cached --quiet; then
+            echo "Pagine EN/DE già aggiornate."
+          else
+            git commit -m "🌍 Rigenera pagine EN e DE [auto]"
+            for i in 1 2 3; do
+              git pull --rebase && git push && break
+              sleep 5
+            done
+          fi
