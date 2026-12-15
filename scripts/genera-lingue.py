@@ -2,8 +2,9 @@
 """
 Il Bearč — genera le versioni EN e DE della home page, leggibili da Google.
 
-Legge index.html (italiano) e i dizionari i18n/en.json e i18n/de.json, e scrive
-en/index.html e de/index.html con i testi già tradotti dentro la pagina.
+Pagine gestite (vedi PAGINE): la home (index.html, dizionari i18n/en.json e de.json)
+e la pagina Trekking (trekking.html, dizionari i18n/trekking.en.json e trekking.de.json).
+Per ognuna scrive la versione /en/ e /de/ con i testi già tradotti dentro la pagina.
 
 Non va lanciato a mano: lo esegue GitHub Actions (.github/workflows/genera-lingue.yml)
 ogni volta che cambiano index.html o i dizionari. Le pagine EN/DE quindi non si
@@ -22,6 +23,12 @@ SITE = 'https://www.ilbearc.com'
 LANGS = {
     'en': {'locale': 'en_GB'},
     'de': {'locale': 'de_DE'},
+}
+
+# pagina italiana -> prefisso dei suoi dizionari in i18n/
+PAGINE = {
+    'index.html': '',
+    'trekking.html': 'trekking.',
 }
 
 SKIP = ('/', '#', 'http:', 'https:', 'mailto:', 'tel:', 'data:', 'javascript:')
@@ -87,15 +94,15 @@ def sostituisci_attributi(html, d):
     return html
 
 
-def sostituisci_head(html, d, lang, cfg):
-    url = f'{SITE}/{lang}/'
+def sostituisci_head(html, d, lang, cfg, pagina):
+    url = f'{SITE}/{lang}/' + ('' if pagina == 'index.html' else pagina)
     title = re.sub(r'<[^>]+>', '', d.get('head.title1', ''))
     desc = d.get('head.metadesc', '')
 
-    def meta(pattern, value):
+    def meta(pattern, value, obbligatorio=False):
         nonlocal html
         new, n = re.subn(pattern, lambda m: m.group(1) + attr_escape(value) + m.group(2), html, count=1)
-        if n != 1:
+        if n != 1 and obbligatorio:
             raise SystemExit(f'Intestazione non trovata: {pattern}')
         html = new
 
@@ -109,35 +116,55 @@ def sostituisci_head(html, d, lang, cfg):
         meta(r'(<meta name="twitter:title" content=")[^"]*(">)', title)
     meta(r'(<meta property="og:url" content=")[^"]*(">)', url)
     meta(r'(<meta property="og:locale" content=")[^"]*(">)', cfg['locale'])
-    meta(r'(<link rel="canonical" href=")[^"]*(">)', url)
+    meta(r'(<link rel="canonical" href=")[^"]*(">)', url, obbligatorio=True)
     avviso = ('<!-- ⚠️ PAGINA GENERATA AUTOMATICAMENTE da scripts/genera-lingue.py: '
-              'non modificarla, modifica index.html o i18n/' + lang + '.json -->\n')
+              'non modificarla, modifica ' + pagina + ' o i18n/' + PAGINE[pagina] + lang + '.json -->\n')
     html = re.sub(r'(<!DOCTYPE html>\r?\n?)', r'\1' + avviso.replace('\\', '\\\\'), html, count=1, flags=re.I)
     return html
 
 
-def main():
-    src_path = ROOT / 'index.html'
-    raw = src_path.read_bytes().decode('utf-8')
-    crlf = '\r\n' in raw
-    src = raw.replace('\r\n', '\n')
-    if 'data-bearc-static="it"' not in src:
-        # index.html non è ancora la versione con le lingue: niente da generare (nessun errore)
-        print('index.html non ha ancora data-bearc-static="it": salto la generazione.')
-        return 0
+def link_lingua(html, lang):
+    """I link alle pagine che hanno una versione tradotta puntano a quella della stessa lingua.
+    I link del selettore lingua (quelli con hreflang) restano come sono."""
+    def fix_tag(m):
+        tag = m.group(0)
+        if 'hreflang=' in tag:
+            return tag
+        tag = re.sub(r'href="/(#[^"]*)?"', lambda x: f'href="/{lang}/{x.group(1) or ""}"', tag)
+        for pagina in PAGINE:
+            if pagina != 'index.html':
+                tag = re.sub(r'href="/' + re.escape(pagina) + r'(#[^"]*)?"',
+                             lambda x: f'href="/{lang}/{pagina}{x.group(1) or ""}"', tag)
+        return tag
+    return re.sub(r'<a\b[^>]*>', fix_tag, html)
 
-    for lang, cfg in LANGS.items():
-        d = json.loads((ROOT / 'i18n' / f'{lang}.json').read_text(encoding='utf-8'))
-        errori = []
-        html, n, mancanti = sostituisci_testi(src, d, errori)
-        if errori:
-            raise SystemExit(f'[{lang}] ' + '; '.join(errori))
-        html = sostituisci_attributi(html, d)
-        html = sostituisci_head(html, d, lang, cfg)
-        out = ROOT / lang / 'index.html'
-        out.parent.mkdir(exist_ok=True)
-        out.write_bytes((html.replace('\n', '\r\n') if crlf else html).encode('utf-8'))
-        print(f'[{lang}] {out.relative_to(ROOT)}: {n} blocchi tradotti, {mancanti} senza traduzione (restano in italiano)')
+
+def main():
+    for pagina, prefisso in PAGINE.items():
+        raw = (ROOT / pagina).read_bytes().decode('utf-8')
+        crlf = '\r\n' in raw
+        src = raw.replace('\r\n', '\n')
+        if 'data-bearc-static="it"' not in src:
+            # pagina non ancora predisposta per le lingue: niente da generare (nessun errore)
+            print(f'{pagina}: manca data-bearc-static="it", salto.')
+            continue
+        for lang, cfg in LANGS.items():
+            dpath = ROOT / 'i18n' / f'{prefisso}{lang}.json'
+            if not dpath.exists():
+                print(f'{pagina}: dizionario {dpath.name} mancante, salto {lang}.')
+                continue
+            d = json.loads(dpath.read_text(encoding='utf-8'))
+            errori = []
+            html, n, mancanti = sostituisci_testi(src, d, errori)
+            if errori:
+                raise SystemExit(f'[{lang}] {pagina}: ' + '; '.join(errori))
+            html = sostituisci_attributi(html, d)
+            html = sostituisci_head(html, d, lang, cfg, pagina)
+            html = link_lingua(html, lang)
+            out = ROOT / lang / pagina
+            out.parent.mkdir(exist_ok=True)
+            out.write_bytes((html.replace('\n', '\r\n') if crlf else html).encode('utf-8'))
+            print(f'[{lang}] {out.relative_to(ROOT)}: {n} blocchi tradotti, {mancanti} senza traduzione (restano in italiano)')
     return 0
 
 
