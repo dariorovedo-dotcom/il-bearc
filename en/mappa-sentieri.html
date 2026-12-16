@@ -358,7 +358,7 @@
 
   // ---------------------------------------------------------------- mappa
   var map = null, net = null, sel = null, selCasing = null, meMarker = null, meCircle = null, watchId = null, following = false;
-  var CUR = null;
+  var CUR = null, pendingPlace = null;
   function loadMap(){
     if(map) return map;
     $('consent').style.display = 'none';
@@ -387,6 +387,8 @@
     });
     map.on('click', function(){ results.classList.remove('open'); });
     map.on('dragstart', function(){ following = false; });
+    // se era già aperta la scheda di un luogo, la mappa si apre lì
+    if(pendingPlace){ var f = pendingPlace; setTimeout(f, 0); }
     return map;
   }
   function updateNet(){
@@ -422,7 +424,7 @@
 
   function select(id, zoom){
     var s = BYID[id]; if(!s) return;
-    CUR = s;
+    CUR = s; pendingPlace = null;
     var g = GUIDA[s.id] && (GUIDA[s.id][LANG] || GUIDA[s.id].it);
     var file = (s.ref ? 'CAI-'+s.ref : 'sentiero-'+s.id).replace(/[^A-Za-z0-9._-]+/g,'-') + '.gpx';
     var date = DATA && DATA.aggiornato ? new Date(DATA.aggiornato+'T12:00:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, {day:'numeric', month:'long', year:'numeric'}) : '';
@@ -493,12 +495,13 @@
       $('zoomto').textContent = T.zoom;
     }
     $('zoomto').onclick = show;
+    pendingPlace = show;
     $('tools').style.bottom = (window.innerWidth < 900 ? sheet.offsetHeight + 14 : 26) + 'px';
     if(map) show();
     try{ history.replaceState(null, '', location.pathname); }catch(e){}
   }
   function closeSheet(){
-    sheet.classList.remove('open'); CUR = null;
+    sheet.classList.remove('open'); CUR = null; pendingPlace = null;
     $('tools').style.bottom = '';
     if(map && sel){ map.removeLayer(sel); map.removeLayer(selCasing); sel = selCasing = null; }
     if(map && pinMarker){ map.removeLayer(pinMarker); pinMarker = null; }
