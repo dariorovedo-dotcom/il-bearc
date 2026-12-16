@@ -1,6 +1,6 @@
 name: Genera pagine EN e DE
 
-# Rigenera le pagine in en/ e de/ (home, trekking e cucina) ogni volta che cambiano
+# Rigenera le pagine in en/ e de/ (home, trekking, cucina e mappa sentieri) ogni volta che cambiano
 # le pagine italiane, i dizionari o lo script. Le pagine EN/DE non vanno
 # mai modificate a mano.
 on:
@@ -10,12 +10,15 @@ on:
       - 'index.html'
       - 'trekking.html'
       - 'cucina.html'
+      - 'mappa-sentieri.html'
       - 'i18n/en.json'
       - 'i18n/de.json'
       - 'i18n/trekking.en.json'
       - 'i18n/trekking.de.json'
       - 'i18n/cucina.en.json'
       - 'i18n/cucina.de.json'
+      - 'i18n/mappa-sentieri.en.json'
+      - 'i18n/mappa-sentieri.de.json'
       - 'scripts/genera-lingue.py'
   workflow_dispatch:        # avvio manuale dal pannello Actions
 
