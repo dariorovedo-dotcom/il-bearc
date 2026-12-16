@@ -1,0 +1,7 @@
+{
+ "head.title1": "Hiking trail map of Carnia and Tarvisio — Il Bearč",
+ "head.metadesc": "Hiking map of the trails of Carnia and the Tarvisio area: search a CAI trail by number or place, see it on the topographic map, check where you are and download the GPX.",
+ "mappa.home": "Back to the Hiking page",
+ "mappa.cerca": "Search for a trail",
+ "mappa.consenso": "\n        <h1>The trails of Carnia and Tarvisio</h1>\n        <p>Almost a thousand trails on the topographic map: search by CAI number or place, see where you are and download the GPX track.</p>\n        <p><button type=\"button\" class=\"btn\" id=\"loadmap\">🗺️ Open the map</button></p>\n        <p class=\"small\">When you open the map, the OpenTopoMap service receives your IP address. Your GPS position stays on your phone and is not sent to anyone. <a href=\"/privacy.html\">Privacy</a></p>\n      "
+}

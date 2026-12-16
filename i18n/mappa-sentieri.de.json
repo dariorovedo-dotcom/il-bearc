@@ -1,0 +1,7 @@
+{
+ "head.title1": "Wanderkarte von Karnien und Tarvis — Il Bearč",
+ "head.metadesc": "Wanderkarte der Wege in Karnien und im Tarvisiano: CAI-Weg nach Nummer oder Ort suchen, auf der topografischen Karte ansehen, den eigenen Standort sehen und die GPX-Datei herunterladen.",
+ "mappa.home": "Zurück zur Wanderseite",
+ "mappa.cerca": "Einen Wanderweg suchen",
+ "mappa.consenso": "\n        <h1>Die Wanderwege Karniens und des Tarvisiano</h1>\n        <p>Fast tausend Wege auf der topografischen Karte: nach CAI-Nummer oder Ort suchen, den eigenen Standort sehen und den GPX-Track herunterladen.</p>\n        <p><button type=\"button\" class=\"btn\" id=\"loadmap\">🗺️ Karte öffnen</button></p>\n        <p class=\"small\">Beim Öffnen der Karte erhält der Dienst OpenTopoMap Ihre IP-Adresse. Ihr GPS-Standort bleibt auf dem Handy und wird an niemanden gesendet. <a href=\"/privacy.html\">Datenschutz</a></p>\n      "
+}
