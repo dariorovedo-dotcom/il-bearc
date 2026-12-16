@@ -3,7 +3,8 @@
 Il Bearč — genera le versioni EN e DE della home page, leggibili da Google.
 
 Pagine gestite (vedi PAGINE): la home (index.html, dizionari i18n/en.json e de.json)
-e la pagina Trekking (trekking.html, dizionari i18n/trekking.en.json e trekking.de.json).
+la pagina Trekking (trekking.html, dizionari i18n/trekking.en.json e trekking.de.json)
+e la pagina Cucina (cucina.html, dizionari i18n/cucina.en.json e cucina.de.json).
 Per ognuna scrive la versione /en/ e /de/ con i testi già tradotti dentro la pagina.
 
 Non va lanciato a mano: lo esegue GitHub Actions (.github/workflows/genera-lingue.yml)
@@ -29,6 +30,7 @@ LANGS = {
 PAGINE = {
     'index.html': '',
     'trekking.html': 'trekking.',
+    'cucina.html': 'cucina.',
 }
 
 SKIP = ('/', '#', 'http:', 'https:', 'mailto:', 'tel:', 'data:', 'javascript:')
