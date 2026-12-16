@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-bearc-static="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +8,19 @@
 <meta name="author" content="Il Bearč">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://www.ilbearc.com/cucina.html">
+<link rel="alternate" hreflang="it" href="https://www.ilbearc.com/cucina.html">
+<link rel="alternate" hreflang="en" href="https://www.ilbearc.com/en/cucina.html">
+<link rel="alternate" hreflang="de" href="https://www.ilbearc.com/de/cucina.html">
+<link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/cucina.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="La cucina della Carnia — Il Bearč">
 <meta property="og:description" content="I cjarsons, il frico, i formaggi di malga e i prodotti tipici delle Alpi Carniche.">
 <meta property="og:locale" content="it_IT">
 <meta property="og:url" content="https://www.ilbearc.com/cucina.html">
 <meta property="og:site_name" content="Il Bearč">
+<meta property="og:image" content="https://www.ilbearc.com/images/Vista-dall-esterno.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La cucina della Carnia — Il Bearč">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,42 +54,42 @@
     font-style: normal;
     font-weight: 300;
     font-display: swap;
-    src: url('fonts/jost-300.woff2') format('woff2');
+    src: url('/fonts/jost-300.woff2') format('woff2');
   }
   @font-face {
     font-family: 'Jost';
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url('fonts/jost-400.woff2') format('woff2');
+    src: url('/fonts/jost-400.woff2') format('woff2');
   }
   @font-face {
     font-family: 'Jost';
     font-style: normal;
     font-weight: 500;
     font-display: swap;
-    src: url('fonts/jost-500.woff2') format('woff2');
+    src: url('/fonts/jost-500.woff2') format('woff2');
   }
   @font-face {
     font-family: 'Playfair Display';
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url('fonts/playfair-display-400.woff2') format('woff2');
+    src: url('/fonts/playfair-display-400.woff2') format('woff2');
   }
   @font-face {
     font-family: 'Playfair Display';
     font-style: italic;
     font-weight: 400;
     font-display: swap;
-    src: url('fonts/playfair-display-400-italic.woff2') format('woff2');
+    src: url('/fonts/playfair-display-400-italic.woff2') format('woff2');
   }
   @font-face {
     font-family: 'Playfair Display';
     font-style: normal;
     font-weight: 600;
     font-display: swap;
-    src: url('fonts/playfair-display-600.woff2') format('woff2');
+    src: url('/fonts/playfair-display-600.woff2') format('woff2');
   }
 
 
@@ -112,7 +119,7 @@
     min-height: 100vh;
     background:
       linear-gradient(to bottom, rgba(15,30,20,0.55) 0%, rgba(30,58,47,0.3) 60%, rgba(245,240,232,0) 100%),
-      url('images/Vista-dall-esterno.jpg') center/cover no-repeat;
+      url('/images/Vista-dall-esterno.jpg') center/cover no-repeat;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1353,6 +1360,7 @@
 .lang-btn{background:none;border:none;cursor:pointer;font:inherit;font-size:.72rem;letter-spacing:.08em;color:var(--stone);padding:.25rem .35rem;border-radius:4px;transition:color .2s,background .2s;text-transform:uppercase}
 .lang-btn:hover{color:var(--forest)}
 .lang-btn.active{color:var(--forest);font-weight:600;background:rgba(0,0,0,.05)}
+a.lang-btn{text-decoration:none;display:inline-block}
 @media (max-width:768px){
   .lang-switch{margin:0;padding:.6rem 0 0;border-left:none;border-top:1px solid rgba(0,0,0,.1);justify-content:center;width:100%}
   .lang-btn{font-size:.85rem;padding:.4rem .7rem}
@@ -1373,19 +1381,19 @@
 
 <!-- NAV -->
 <nav>
-  <a href="index.html#home" class="nav-logo-wrap" aria-label="Il Bearč - Home"><span class="nav-logo">Il Bearč</span></a>
+  <a href="/#home" class="nav-logo-wrap" aria-label="Il Bearč - Home"><span class="nav-logo">Il Bearč</span></a>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" onclick="toggleNav()">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="nav-links">
-    <li data-i18n="nav.li1"><a href="index.html#about">La Casa</a></li>
-    <li data-i18n="nav.li2"><a href="index.html#attivita">Attività</a></li>
-    <li data-i18n="nav.li3"><a href="trekking.html">Trekking</a></li>
-    <li data-i18n="nav.li4"><a href="cucina.html" aria-current="page">Cucina</a></li>
-    <li data-i18n="nav.li5"><a href="index.html#storia">Storia</a></li>
-    <li data-i18n="nav.li6"><a href="index.html#disponibilita">Disponibilità</a></li>
-    <li data-i18n="nav.li7"><a href="index.html#prenotazione">Prenota</a></li>
-<li class="lang-switch" aria-label="Lingua / Language / Sprache"><button type="button" class="lang-btn active" data-lang="it" onclick="window.bearcSetLang&amp;&amp;bearcSetLang('it')" aria-pressed="true">IT</button><button type="button" class="lang-btn" data-lang="en" onclick="window.bearcSetLang&amp;&amp;bearcSetLang('en')" aria-pressed="false">EN</button><button type="button" class="lang-btn" data-lang="de" onclick="window.bearcSetLang&amp;&amp;bearcSetLang('de')" aria-pressed="false">DE</button></li>
+    <li data-i18n="nav.li1"><a href="/#about">La Casa</a></li>
+    <li data-i18n="nav.li2"><a href="/#attivita">Attività</a></li>
+    <li data-i18n="nav.li3"><a href="/trekking.html">Trekking</a></li>
+    <li data-i18n="nav.li4"><a href="/cucina.html" aria-current="page">Cucina</a></li>
+    <li data-i18n="nav.li5"><a href="/#storia">Storia</a></li>
+    <li data-i18n="nav.li6"><a href="/#disponibilita">Disponibilità</a></li>
+    <li data-i18n="nav.li7"><a href="/#prenotazione">Prenota</a></li>
+<li class="lang-switch" aria-label="Lingua / Language / Sprache"><a href="/cucina.html" class="lang-btn active" data-lang="it" hreflang="it" lang="it">IT</a><a href="/en/cucina.html" class="lang-btn" data-lang="en" hreflang="en" lang="en">EN</a><a href="/de/cucina.html" class="lang-btn" data-lang="de" hreflang="de" lang="de">DE</a></li>
   </ul>
 </nav>
 
@@ -1526,7 +1534,7 @@
     <h2 data-i18n="assaggiare.h21" class="section-title" style="margin-bottom:1.5rem;">A tavola in Carnia</h2>
     <p data-i18n="assaggiare.p2" style="color:rgba(245,240,232,0.82); font-size:1.02rem; line-height:1.85; font-weight:300; margin-bottom:1.1rem;">Durante il vostro soggiorno a Il Bearč, i cjarsons, il frico e i salumi di Sauris si trovano nelle trattorie e negli agriturismi delle valli intorno a Socchieve. Il momento migliore per scoprirli tutti è la <strong style="color:var(--cream);">Festa dei Cjarsons a Sutrio</strong>, la prima domenica di giugno: dieci varianti del piatto, una per ogni borgo carnico.</p>
     <p data-i18n="assaggiare.p3" style="color:rgba(245,240,232,0.82); font-size:1.02rem; line-height:1.85; font-weight:300;">Chiedeteci pure consiglio: saremo felici di indicarvi dove mangiare i piatti tipici qui vicino.</p>
-    <a data-i18n="assaggiare.a1" href="index.html#prenotazione" class="btn-outline" style="margin-top:2rem; display:inline-block;">Prenota il tuo soggiorno</a>
+    <a data-i18n="assaggiare.a1" href="/#prenotazione" class="btn-outline" style="margin-top:2rem; display:inline-block;">Prenota il tuo soggiorno</a>
   </div>
 </section>
 
@@ -1535,10 +1543,10 @@
 <div class="footer-logo"><span>Il Bearč</span></div>
 <p data-i18n="footer.p1" style="font-style:italic; margin-bottom:0.3rem;">Casa Vacanze</p>
 <p data-i18n="footer.p2" style="margin-bottom:0.3rem;">Feltrone · Socchieve (UD)</p>
-<p class="cin-code">CODICE CIN: IT030110C2TSFD92GI</p>
+<p class="cin-code"><span data-i18n="footer.cin">CODICE CIN</span>: IT030110C2TSFD92GI</p>
 <p style="margin-top:1rem;">Via Col Gentile 20a — Feltrone, Socchieve (UD) 33020<br>
 <a href="tel:+393299451083">+39 329 945 1083</a> · <a id="email-link-footer" href="javascript:void(0)">[email&#160;protected]</a></p>
-<p style="margin-top:.8rem;font-size:.8rem"><a href="privacy.html">Privacy</a></p>
+<p style="margin-top:.8rem;font-size:.8rem"><a href="/privacy.html">Privacy</a></p>
 </footer>
 
 <script>
@@ -1555,6 +1563,6 @@ function toggleNav(){
 </script>
 
 <!-- ==================== BEARC-I18N: script ==================== -->
-<script src="i18n/i18n.js" defer></script>
+<script src="/i18n/i18n.js" defer></script>
 </body>
 </html>

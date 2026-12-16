@@ -77,9 +77,33 @@
   <!-- Pagina Cucina carnica -->
   <url>
     <loc>https://www.ilbearc.com/cucina.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.ilbearc.com/cucina.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ilbearc.com/en/cucina.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ilbearc.com/de/cucina.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/cucina.html"/>
+  </url>
+  <url>
+    <loc>https://www.ilbearc.com/en/cucina.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.ilbearc.com/cucina.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ilbearc.com/en/cucina.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ilbearc.com/de/cucina.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/cucina.html"/>
+  </url>
+  <url>
+    <loc>https://www.ilbearc.com/de/cucina.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.ilbearc.com/cucina.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ilbearc.com/en/cucina.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ilbearc.com/de/cucina.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/cucina.html"/>
   </url>
 
 </urlset>
