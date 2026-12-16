@@ -899,24 +899,26 @@ function initChristmasMusic(){
 function alignUsefulNumbers(){
   var what=document.getElementById("whatCard");
   var useful=document.getElementById("usefulCard");
-  var fit=document.getElementById("fit");
   if(!what || !useful) return;
 
   // Riparto sempre dalla posizione naturale per evitare accumuli.
   useful.style.top="0px";
-  var scale=1;
-  if(fit && window.getComputedStyle){
-    var tr=window.getComputedStyle(fit).transform;
-    if(tr && tr!=="none"){
-      var match=tr.match(/^matrix\(([^,]+)/);
-      if(match){ scale=parseFloat(match[1]) || 1; }
-    }
-  }
-
   var leftBottom=what.getBoundingClientRect().bottom;
-  var rightBottom=useful.getBoundingClientRect().bottom;
-  var difference=rightBottom-leftBottom;
-  if(difference>1){ useful.style.top=(-difference/scale)+"px"; }
+  var b0=useful.getBoundingClientRect().bottom;
+  var difference=b0-leftBottom;
+  if(difference<=1) return;
+
+  // Misuro la scala reale con uno spostamento di prova di 100px:
+  // funziona anche sui browser delle TV che non riportano il transform.
+  useful.style.top="-100px";
+  var scale=(b0-useful.getBoundingClientRect().bottom)/100;
+  if(!(scale>0.2 && scale<2)) scale=1;
+  var top=-difference/scale;
+  useful.style.top=top+"px";
+
+  // Controllo finale: corregge eventuali arrotondamenti.
+  var rest=useful.getBoundingClientRect().bottom-leftBottom;
+  if(rest>1 || rest<-1){ useful.style.top=(top-rest/scale)+"px"; }
 }
 
 /* ============================================================
