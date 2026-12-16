@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<!-- ⚠️ PAGINA GENERATA AUTOMATICAMENTE da scripts/genera-lingue.py: non modificarla, modifica mappa-sentieri.html o i18n/mappa-sentieri.de.json -->
+<html lang="de" data-bearc-static="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-i18n="head.title1">Wanderkarte von Karnien und Tarvis — Il Bearč</title>
+<meta name="description" content="Wanderkarte der Wege in Karnien und im Tarvisiano: CAI-Weg nach Nummer oder Ort suchen, auf der topografischen Karte ansehen, den eigenen Standort sehen und die GPX-Datei herunterladen.">
+<meta name="author" content="Il Bearč">
+<meta name="theme-color" content="#1e3a2f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wanderkarte von Karnien und Tarvis — Il Bearč">
+<meta property="og:description" content="Wanderkarte der Wege in Karnien und im Tarvisiano: CAI-Weg nach Nummer oder Ort suchen, auf der topografischen Karte ansehen, den eigenen Standort sehen und die GPX-Datei herunterladen.">
+<meta property="og:image" content="https://www.ilbearc.com/images/Vista-dall-esterno.jpg">
+<meta property="og:url" content="https://www.ilbearc.com/de/mappa-sentieri.html">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Il Bearč">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wanderkarte von Karnien und Tarvis — Il Bearč">
+<link rel="canonical" href="https://www.ilbearc.com/de/mappa-sentieri.html">
+<link rel="alternate" hreflang="it" href="https://www.ilbearc.com/mappa-sentieri.html">
+<link rel="alternate" hreflang="en" href="https://www.ilbearc.com/en/mappa-sentieri.html">
+<link rel="alternate" hreflang="de" href="https://www.ilbearc.com/de/mappa-sentieri.html">
+<link rel="alternate" hreflang="x-default" href="https://www.ilbearc.com/mappa-sentieri.html">
+<link rel="icon" type="image/jpeg" href="/images/Logo.jpg">
+<link rel="apple-touch-icon" href="/images/Logo.jpg">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<style>
+  @font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/jost-400.woff2') format('woff2');}
+  @font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/jost-500.woff2') format('woff2');}
+  @font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/playfair-display-600.woff2') format('woff2');}
+  :root{
+    --forest:#1e3a2f; --moss:#3d6b4f; --cream:#f5f0e8; --warm:#e8dfc8; --stone:#8a7e6e;
+    --accent:#c8a96e; --red:#c0392b; --ink:#22201c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Jost',system-ui,sans-serif;color:var(--ink);background:var(--warm);overflow:hidden;
+       -webkit-text-size-adjust:100%;}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column;height:100dvh}
+
+  /* --- barra in alto --- */
+  #bar{position:relative;z-index:1001;background:var(--forest);color:var(--cream);
+       padding:calc(.5rem + env(safe-area-inset-top)) .6rem .55rem;display:flex;align-items:center;gap:.5rem}
+  #home{color:var(--cream);text-decoration:none;font-family:'Playfair Display',serif;font-size:1.05rem;
+        white-space:nowrap;display:flex;align-items:center;gap:.35rem;flex-shrink:0}
+  #home img{width:28px;height:28px;border-radius:50%;border:1px solid rgba(245,240,232,.5)}
+  #home .back{font-family:'Jost',sans-serif;opacity:.8}
+  #searchbox{flex:1;min-width:0;position:relative}
+  #q{width:100%;font:inherit;font-size:16px;padding:.55rem 2.1rem .55rem .8rem;border-radius:22px;border:none;
+     background:var(--cream);color:var(--ink);outline:none}
+  #q:focus{box-shadow:0 0 0 3px rgba(200,169,110,.6)}
+  #qclear{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);border:none;background:none;
+          font-size:1.15rem;color:var(--stone);width:1.8rem;height:1.8rem;cursor:pointer;display:none}
+  .lang-switch{display:flex;gap:.1rem;flex-shrink:0}
+  .lang-switch a{color:var(--cream);text-decoration:none;font-size:.72rem;font-weight:500;padding:.25rem .3rem;
+                 border-radius:3px;opacity:.7}
+  .lang-switch a.active{opacity:1;background:rgba(245,240,232,.18)}
+
+  /* --- risultati --- */
+  #results{position:absolute;left:0;right:0;top:100%;z-index:1002;background:#fff;max-height:60dvh;overflow:auto;
+           box-shadow:0 10px 24px rgba(0,0,0,.25);display:none;-webkit-overflow-scrolling:touch}
+  #results.open{display:block}
+  .res{display:flex;align-items:center;gap:.65rem;padding:.65rem .9rem;border-bottom:1px solid #eee;cursor:pointer;
+       width:100%;text-align:left;background:none;border-left:none;border-right:none;border-top:none;font:inherit;color:inherit}
+  .res:hover,.res:focus{background:#f7f3ea;outline:none}
+  .res .t{font-weight:500;line-height:1.25}
+  .res .m{font-size:.8rem;color:var(--stone);margin-top:.1rem}
+  .res-note{padding:.8rem .9rem;color:var(--stone);font-size:.9rem}
+
+  /* segnavia CAI bianco-rosso */
+  .cai{flex-shrink:0;min-width:2.6rem;text-align:center;font-weight:600;font-size:.85rem;color:#222;
+       background:linear-gradient(var(--red) 0 30%,#fff 30% 70%,var(--red) 70%);border:1px solid #bbb;border-radius:3px;
+       padding:.3rem .25rem;line-height:1}
+  .cai.nr{background:#f0ece3;color:var(--stone);font-weight:400}
+
+  /* --- mappa --- */
+  #map{flex:1;position:relative;background:#e9e4d6}
+  #consent{position:absolute;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:1.5rem;
+           background:linear-gradient(160deg,#e8dfc8,#d9e3d5)}
+  #consent .box{max-width:420px;text-align:center}
+  #consent h1{font-family:'Playfair Display',serif;color:var(--forest);font-size:1.45rem;line-height:1.25;margin-bottom:.6rem}
+  #consent p{color:#4a463e;font-size:.95rem;line-height:1.5;margin-bottom:.9rem}
+  #consent .small{font-size:.8rem;color:var(--stone)}
+  #consent a{color:var(--moss)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:none;cursor:pointer;font:inherit;
+       font-weight:500;border-radius:24px;padding:.7rem 1.4rem;text-decoration:none;background:var(--accent);color:var(--forest)}
+  .btn.sec{background:#efe9dc;color:var(--forest)}
+  .btn:active{transform:scale(.98)}
+
+  /* pulsanti mappa */
+  #tools{position:absolute;right:.7rem;bottom:calc(1.6rem + env(safe-area-inset-bottom));z-index:950;display:flex;flex-direction:column;gap:.55rem;
+         transition:bottom .2s}
+  .fab{width:48px;height:48px;border-radius:50%;border:none;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);
+       font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--forest)}
+  .fab.on{background:#2b7de9;color:#fff}
+  .fab.wait{animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  #toast{position:absolute;left:50%;top:.8rem;transform:translateX(-50%);z-index:960;background:rgba(30,58,47,.95);color:var(--cream);
+         padding:.55rem .9rem;border-radius:18px;font-size:.88rem;max-width:90%;text-align:center;display:none}
+
+  /* --- scheda sentiero --- */
+  #sheet{position:absolute;left:0;right:0;bottom:0;z-index:1000;background:#fff;border-radius:16px 16px 0 0;
+         box-shadow:0 -6px 22px rgba(0,0,0,.22);padding:.9rem 1rem calc(1rem + env(safe-area-inset-bottom));
+         transform:translateY(110%);transition:transform .22s ease;max-height:55dvh;overflow:auto}
+  #sheet.open{transform:none}
+  #sheet,#consent,#toast{font-family:'Jost',system-ui,sans-serif;font-size:16px;line-height:1.4}
+  #map a.btn,#map a.btn:hover{color:var(--forest)}
+  .near{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:#faf7f0;border:1px solid #eee5d3;border-radius:10px;padding:.5rem .6rem;margin-top:.4rem;cursor:pointer;font:inherit;color:inherit}
+  .near .m{font-size:.8rem;color:var(--stone)}
+  .ico{flex-shrink:0;width:2.6rem;text-align:center;font-size:1.35rem}
+  .pin{font-size:26px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+  h3.sub{font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-top:.9rem}
+  #sheet .head{display:flex;gap:.7rem;align-items:flex-start}
+  #sheet .cai{font-size:1rem;min-width:3.1rem;padding:.4rem .3rem}
+  #sheet h2{font-family:'Playfair Display',serif;font-size:1.12rem;line-height:1.25;color:var(--forest)}
+  #sheet .route{font-size:.9rem;color:#4a463e;margin-top:.2rem;line-height:1.35}
+  #sheet .x{margin-left:auto;border:none;background:#f0ece3;border-radius:50%;width:2rem;height:2rem;font-size:1rem;
+            cursor:pointer;flex-shrink:0;color:var(--ink)}
+  .facts{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0 .3rem}
+  .fact{background:#f5f0e8;border-radius:10px;padding:.4rem .65rem;font-size:.88rem;line-height:1.2}
+  .fact b{display:block;font-size:1.02rem;color:var(--forest)}
+  .fact small{color:var(--stone);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+  .d-T{border-left:4px solid #3f9b4f}.d-E{border-left:4px solid #2b7de9}.d-EE{border-left:4px solid var(--red)}
+  .d-EEA,.d-EAI{border-left:4px solid #222}
+  .guide{font-size:.85rem;color:#4a463e;background:#fbf7ee;border:1px solid #efe5cf;border-radius:10px;padding:.5rem .65rem;margin-top:.5rem}
+  .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+  .actions .btn{padding:.6rem 1.05rem;font-size:.92rem}
+  .src{font-size:.72rem;color:var(--stone);margin-top:.7rem;line-height:1.4}
+  .src a{color:var(--stone)}
+
+  /* leaflet */
+  .leaflet-control-attribution{font-size:10px}
+  .leaflet-control-zoom{display:none}
+  @media (min-width:900px){ .leaflet-control-zoom{display:block}
+    #sheet{left:auto;right:1rem;bottom:1rem;width:380px;border-radius:16px;max-height:70vh}
+    #tools{bottom:1.6rem;right:1rem}
+  }
+  .me{width:18px;height:18px;border-radius:50%;background:#2b7de9;border:3px solid #fff;box-shadow:0 0 0 2px rgba(43,125,233,.35),0 1px 4px rgba(0,0,0,.4)}
+  .house{font-size:22px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="bar">
+    <a id="home" href="/de/trekking.html" aria-label="Il Bearč — Trekking"><span class="back">‹</span><img src="/images/Logo.jpg" alt=""><span class="sr" data-i18n="mappa.home">Zurück zur Wanderseite</span></a>
+    <div id="searchbox" role="search">
+      <label for="q" class="sr" data-i18n="mappa.cerca">Einen Wanderweg suchen</label>
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search" spellcheck="false" placeholder="Cerca: 235, Col Gentile, Tarvisio…">
+      <button id="qclear" type="button" aria-label="×">×</button>
+      <div id="results" role="listbox"></div>
+    </div>
+    <div class="lang-switch" aria-label="Lingua / Language / Sprache">
+      <a href="/mappa-sentieri.html" class="lang-btn active" data-lang="it" hreflang="it" lang="it">IT</a>
+      <a href="/en/mappa-sentieri.html" class="lang-btn" data-lang="en" hreflang="en" lang="en">EN</a>
+      <a href="/de/mappa-sentieri.html" class="lang-btn" data-lang="de" hreflang="de" lang="de">DE</a>
+    </div>
+  </header>
+
+  <main id="map">
+    <div id="consent">
+      <div class="box" data-i18n="mappa.consenso">
+        <h1>Die Wanderwege Karniens und des Tarvisiano</h1>
+        <p>Fast tausend Wege auf der topografischen Karte: nach CAI-Nummer oder Ort suchen, den eigenen Standort sehen und den GPX-Track herunterladen.</p>
+        <p><button type="button" class="btn" id="loadmap">🗺️ Karte öffnen</button></p>
+        <p class="small">Beim Öffnen der Karte erhält der Dienst OpenTopoMap Ihre IP-Adresse. Ihr GPS-Standort bleibt auf dem Handy und wird an niemanden gesendet. <a href="/privacy.html">Datenschutz</a></p>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="tools">
+      <button type="button" class="fab" id="locate" aria-label="Dove sono">⌖</button>
+    </div>
+    <section id="sheet" aria-live="polite"></section>
+  </main>
+</div>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script>
+(function(){
+  'use strict';
+  var LANG = (document.documentElement.lang || 'it').slice(0,2);
+  var TXT = {
+    it:{near:'Sentieri qui vicino', nonear:'Nessun sentiero segnato entro 1 km.', tipi:{p:'Paese',f:'Frazione',c:'Cima',s:'Forcella / passo',r:'Rifugio',b:'Bivacco / ricovero'}, dist:'a {d} m',
+        ph:'Cerca: 235, Col Gentile, Tarvisio…', none:'Nessun risultato.', hint:'Scrivi il numero CAI o una località.',
+        more:'Mostro i primi {n} risultati: aggiungi una parola per restringere.',
+        km:'Lunghezza', diff:'Difficoltà', gpx:'⬇️ Scarica GPX', show:'🗺️ Mostra sulla mappa', zoom:'🔍 Centra',
+        close:'Chiudi', trail:'Sentiero', unnamed:'Sentiero senza nome',
+        d:{T:'Turistico',E:'Escursionistico',EE:'Escursionisti esperti',EEA:'Esperti con attrezzatura',EAI:'In ambiente innevato'},
+        nodiff:'non indicata',
+        guide:'Dalla nostra guida: {t}.',
+        src:'Dati © <a href="https://www.openstreetmap.org/relation/{id}" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL), aggiornati il {date}. Verifica sempre segnaletica e condizioni sul posto.',
+        locating:'Cerco la tua posizione…', denied:'Posizione non disponibile: consenti l\'accesso alla posizione nelle impostazioni del browser.',
+        noloc:'Posizione non disponibile su questo dispositivo.', far:'Sei fuori dalla zona della mappa.',
+        loaderr:'Impossibile caricare l\'elenco dei sentieri. Riprova più tardi.', locate:'Dove sono'},
+    en:{near:'Trails nearby', nonear:'No waymarked trail within 1 km.', tipi:{p:'Village',f:'Hamlet',c:'Peak',s:'Pass / saddle',r:'Mountain hut',b:'Bivouac / shelter'}, dist:'{d} m away',
+        ph:'Search: 235, Col Gentile, Tarvisio…', none:'No results.', hint:'Type the CAI number or a place.',
+        more:'Showing the first {n} results: add a word to narrow down.',
+        km:'Length', diff:'Difficulty', gpx:'⬇️ Download GPX', show:'🗺️ Show on map', zoom:'🔍 Zoom to trail',
+        close:'Close', trail:'Trail', unnamed:'Unnamed trail',
+        d:{T:'Easy (tourist)',E:'Hiking',EE:'Expert hikers',EEA:'Experts with equipment',EAI:'Snow-covered terrain'},
+        nodiff:'not stated',
+        guide:'From our guide: {t}.',
+        src:'Data © <a href="https://www.openstreetmap.org/relation/{id}" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL), updated {date}. Always check signs and conditions on site.',
+        locating:'Finding your location…', denied:'Location unavailable: allow location access in your browser settings.',
+        noloc:'Location is not available on this device.', far:'You are outside the map area.',
+        loaderr:'Could not load the trail list. Please try again later.', locate:'Where am I'},
+    de:{near:'Wege in der Nähe', nonear:'Kein markierter Weg im Umkreis von 1 km.', tipi:{p:'Ort',f:'Weiler',c:'Gipfel',s:'Sattel / Pass',r:'Hütte',b:'Biwak / Unterstand'}, dist:'{d} m entfernt',
+        ph:'Suche: 235, Col Gentile, Tarvisio…', none:'Keine Ergebnisse.', hint:'CAI-Nummer oder Ort eingeben.',
+        more:'Die ersten {n} Ergebnisse: ein weiteres Wort grenzt die Suche ein.',
+        km:'Länge', diff:'Schwierigkeit', gpx:'⬇️ GPX herunterladen', show:'🗺️ Auf der Karte zeigen', zoom:'🔍 Weg zentrieren',
+        close:'Schließen', trail:'Weg', unnamed:'Weg ohne Namen',
+        d:{T:'Leicht (touristisch)',E:'Wanderweg',EE:'Für erfahrene Wanderer',EEA:'Erfahrene mit Ausrüstung',EAI:'Im Schnee'},
+        nodiff:'nicht angegeben',
+        guide:'Aus unserem Führer: {t}.',
+        src:'Daten © <a href="https://www.openstreetmap.org/relation/{id}" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL), Stand {date}. Beschilderung und Verhältnisse vor Ort immer prüfen.',
+        locating:'Standort wird gesucht…', denied:'Standort nicht verfügbar: Standortzugriff in den Browser-Einstellungen erlauben.',
+        noloc:'Standort auf diesem Gerät nicht verfügbar.', far:'Sie befinden sich außerhalb des Kartenbereichs.',
+        loaderr:'Die Wegliste konnte nicht geladen werden. Bitte später erneut versuchen.', locate:'Wo bin ich'}
+  };
+  var T = TXT[LANG] || TXT.it;
+  // Dati scritti da noi per i sentieri di casa (chiave: id OpenStreetMap)
+  var GUIDA = {
+    140940:{it:'dislivello +1.350 m, circa 7 ore in tutto, verso il Col Gentile (2.075 m)',
+            en:'elevation gain +1,350 m, about 7 hours in total, towards Col Gentile (2,075 m)',
+            de:'Höhenunterschied +1.350 m, insgesamt ca. 7 Stunden, zum Col Gentile (2.075 m)'}
+  };
+  var BEARC = [46.418452, 12.835679];
+  var ICO = {p:'🏘️', f:'🏘️', c:'🏔️', s:'⛰️', r:'🏠', b:'⛺'};
+  var LUOGHI = [];
+  var FMT = new Intl.NumberFormat(LANG === 'en' ? 'en-GB' : (LANG === 'de' ? 'de-DE' : 'it-IT'), {maximumFractionDigits:1});
+
+  var $ = function(id){ return document.getElementById(id); };
+  var q = $('q'), results = $('results'), sheet = $('sheet'), toast = $('toast');
+  q.placeholder = T.ph;
+  $('locate').setAttribute('aria-label', T.locate); $('locate').title = T.locate;
+  $('qclear').setAttribute('aria-label', T.close);
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+  function decode(str){
+    var i=0, lat=0, lon=0, out=[];
+    while(i < str.length){
+      var r=0, sh=0, b;
+      do{ b=str.charCodeAt(i++)-63; r|=(b&31)<<sh; sh+=5; }while(b>=32);
+      lat += (r&1) ? ~(r>>1) : (r>>1);
+      r=0; sh=0;
+      do{ b=str.charCodeAt(i++)-63; r|=(b&31)<<sh; sh+=5; }while(b>=32);
+      lon += (r&1) ? ~(r>>1) : (r>>1);
+      out.push([lat/1e5, lon/1e5]);
+    }
+    return out;
+  }
+  var toastTimer;
+  function say(msg, ms){
+    toast.textContent = msg; toast.style.display = 'block';
+    clearTimeout(toastTimer); if(ms !== 0) toastTimer = setTimeout(function(){ toast.style.display='none'; }, ms || 3500);
+  }
+  function title(s){ return s.nome || ([s.da, s.a].filter(Boolean).join(' → ')) || T.unnamed; }
+  function badge(s){ return s.ref ? '<span class="cai">'+esc(s.ref)+'</span>' : '<span class="cai nr">—</span>'; }
+
+  // ---------------------------------------------------------------- dati
+  var DATA = null, BYID = {};
+  var dataReady = fetch('/sentieri/indice.json').then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      DATA = d;
+      d.sentieri.forEach(function(s){
+        BYID[s.id] = s;
+        s._ref = norm(s.ref);
+        s._txt = ' ' + norm([s.ref, s.nome, s.da, s.a, s.rete].join(' ')) + ' ';
+      });
+      LUOGHI = (d.luoghi || []).map(function(v){ return {n:v[0], lat:v[1], lon:v[2], t:v[3], ele:v[4], _n:' '+norm(v[0])+' '}; });
+      return d;
+    }).catch(function(){ say(T.loaderr, 8000); });
+
+  // ---------------------------------------------------------------- ricerca
+  function search(text){
+    var nq = norm(text); if(!nq || !DATA) return [];
+    var words = nq.split(' ');
+    var out = [];
+    DATA.sentieri.forEach(function(s){
+      var sc = 0;
+      if(s._ref && s._ref === nq) sc += 1000;
+      else if(s._ref && words[0] && s._ref.indexOf(words[0]) === 0 && /^\d/.test(words[0])) sc += 500 - s._ref.length;
+      for(var i=0;i<words.length;i++){
+        var w = words[i];
+        if(s._txt.indexOf(' '+w+' ') >= 0) sc += 60;
+        else if(/^\d/.test(w)){ if(s._ref.indexOf(w) === 0) sc += 35; else { sc = 0; break; } }
+        else if(s._txt.indexOf(' '+w) >= 0) sc += 35;
+        else if(w.length > 2 && s._txt.indexOf(w) >= 0) sc += 10;
+        else { sc = 0; break; }
+      }
+      if(sc > 0){
+        // a parità, prima i sentieri vicini a Il Bearč
+        var c = [(s.bbox[1]+s.bbox[3])/2, (s.bbox[0]+s.bbox[2])/2];
+        sc -= Math.min(30, Math.hypot(c[0]-BEARC[0], (c[1]-BEARC[1])*0.69) * 40);
+        out.push([sc, s]);
+      }
+    });
+    out.sort(function(a,b){ return b[0]-a[0]; });
+    return out.map(function(x){ return x[1]; });
+  }
+  var TPESO = {p:60, c:50, r:45, s:40, b:35, f:30};
+  function searchPlaces(text){
+    var nq = norm(text); if(!nq || /^\d/.test(nq)) return [];
+    var words = nq.split(' '), out = [];
+    LUOGHI.forEach(function(v){
+      var sc = 0;
+      if(v._n === ' '+nq+' ') sc = 400;
+      for(var i=0;i<words.length;i++){
+        if(v._n.indexOf(' '+words[i]) >= 0) sc += 50; else { sc = 0; break; }
+      }
+      if(sc > 0) out.push([sc + TPESO[v.t], v]);
+    });
+    out.sort(function(a,b){ return b[0]-a[0]; });
+    return out.slice(0, 8).map(function(x){ return x[1]; });
+  }
+  function placeMeta(v){ return T.tipi[v.t] + (v.ele ? ' · ' + FMT.format(v.ele) + ' m' : ''); }
+  var MAXR = 40;
+  function renderResults(){
+    var text = q.value;
+    $('qclear').style.display = text ? 'block' : 'none';
+    if(!text.trim()){ results.classList.remove('open'); results.innerHTML=''; return; }
+    var list = search(text), places = searchPlaces(text);
+    var html = '';
+    places.forEach(function(v, i){
+      html += '<button type="button" class="res" role="option" data-place="'+LUOGHI.indexOf(v)+'"><span class="ico">'+ICO[v.t]+'</span>'+
+              '<span><span class="t">'+esc(v.n)+'</span><span class="m" style="display:block">'+esc(placeMeta(v))+'</span></span></button>';
+    });
+    if(!list.length && !places.length) html = '<div class="res-note">'+esc(DATA ? T.none : T.hint)+'</div>';
+    list.slice(0, MAXR).forEach(function(s){
+      var meta = [FMT.format(s.km)+' km', s.diff ? s.diff+' · '+T.d[s.diff] : '', s.nome && (s.da||s.a) ? [s.da,s.a].filter(Boolean).join(' → ') : '']
+                 .filter(Boolean).join(' · ');
+      html += '<button type="button" class="res" role="option" data-id="'+s.id+'">'+badge(s)+
+              '<span><span class="t">'+esc(title(s))+'</span><span class="m" style="display:block">'+esc(meta)+'</span></span></button>';
+    });
+    if(list.length > MAXR) html += '<div class="res-note">'+esc(T.more.replace('{n}', MAXR))+'</div>';
+    results.innerHTML = html; results.classList.add('open'); results.scrollTop = 0;
+  }
+  var deb;
+  q.addEventListener('input', function(){ clearTimeout(deb); deb = setTimeout(function(){ dataReady.then(renderResults); }, 120); });
+  q.addEventListener('focus', function(){ if(q.value.trim()) dataReady.then(renderResults); });
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ clearTimeout(deb); dataReady.then(function(){ renderResults(); var f = results.querySelector('.res'); if(f){ f.click(); } }); }
+    if(e.key === 'Escape'){ results.classList.remove('open'); q.blur(); }
+  });
+  $('qclear').addEventListener('click', function(){ q.value=''; renderResults(); q.focus(); });
+  results.addEventListener('click', function(e){
+    var b = e.target.closest('.res'); if(!b) return;
+    results.classList.remove('open'); q.blur();
+    if(b.hasAttribute('data-place')) selectPlace(LUOGHI[+b.getAttribute('data-place')]);
+    else select(+b.getAttribute('data-id'), true);
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('#searchbox')) results.classList.remove('open');
+  });
+
+  // ---------------------------------------------------------------- mappa
+  var map = null, net = null, sel = null, selCasing = null, meMarker = null, meCircle = null, watchId = null, following = false;
+  var CUR = null;
+  function loadMap(){
+    if(map) return map;
+    $('consent').style.display = 'none';
+    map = L.map('map', {zoomControl:true, attributionControl:true, preferCanvas:true, tap:true})
+           .setView(BEARC, 12);
+    map.zoomControl.setPosition('bottomleft');
+    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      subdomains:'abc', maxZoom:17, maxNativeZoom:17,
+      attribution:'Mappa © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) · Dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    L.marker(BEARC, {icon:L.divIcon({className:'', html:'<div class="house">🏡</div>', iconSize:[24,24], iconAnchor:[12,12]}),
+                     title:'Il Bearč', keyboard:false}).addTo(map);
+    var renderer = L.canvas({tolerance:10});
+    dataReady.then(function(d){
+      if(!d) return;
+      net = L.layerGroup();
+      d.sentieri.forEach(function(s){
+        s.g.forEach(function(enc){
+          L.polyline(decode(enc), {renderer:renderer, color:'#c0392b', weight:2.2, opacity:.75, dashArray:'6 4', interactive:true})
+            .on('click', function(){ select(s.id, false); }).addTo(net);
+        });
+      });
+      updateNet(); map.on('zoomend', updateNet);
+      if(CUR) drawSelected(CUR, true);
+    });
+    map.on('click', function(){ results.classList.remove('open'); });
+    map.on('dragstart', function(){ following = false; });
+    return map;
+  }
+  function updateNet(){
+    if(!net) return;
+    if(map.getZoom() >= 11){ if(!map.hasLayer(net)) net.addTo(map); }
+    else if(map.hasLayer(net)) map.removeLayer(net);
+  }
+  $('loadmap').addEventListener('click', loadMap);
+
+  function sheetPad(){ return sheet.classList.contains('open') && window.innerWidth < 900 ? sheet.offsetHeight : 0; }
+  function fit(bounds){
+    var pb = sheetPad();
+    map.fitBounds(bounds, {paddingTopLeft:[30,30], paddingBottomRight:[30, 30 + pb], maxZoom:15});
+  }
+
+  function drawSelected(s, zoom){
+    if(!map) return;
+    if(sel){ map.removeLayer(sel); map.removeLayer(selCasing); }
+    var lines = s.g.map(decode);
+    selCasing = L.polyline(lines, {color:'#fff', weight:9, opacity:.9, interactive:false}).addTo(map);
+    sel = L.polyline(lines, {color:'#d35400', weight:5, opacity:1, interactive:false}).addTo(map);
+    if(zoom) fit(sel.getBounds());
+    // tracciato completo dal GPX, più preciso di quello dell'indice
+    fetch('/sentieri/gpx/'+s.id+'.gpx').then(function(r){ return r.ok ? r.text() : null; }).then(function(x){
+      if(!x || CUR !== s || !sel) return;
+      var doc = new DOMParser().parseFromString(x, 'application/xml');
+      var segs = [].map.call(doc.getElementsByTagName('trkseg'), function(seg){
+        return [].map.call(seg.getElementsByTagName('trkpt'), function(p){ return [+p.getAttribute('lat'), +p.getAttribute('lon')]; });
+      }).filter(function(a){ return a.length > 1; });
+      if(segs.length){ sel.setLatLngs(segs); selCasing.setLatLngs(segs); }
+    }).catch(function(){});
+  }
+
+  function select(id, zoom){
+    var s = BYID[id]; if(!s) return;
+    CUR = s;
+    var g = GUIDA[s.id] && (GUIDA[s.id][LANG] || GUIDA[s.id].it);
+    var file = (s.ref ? 'CAI-'+s.ref : 'sentiero-'+s.id).replace(/[^A-Za-z0-9._-]+/g,'-') + '.gpx';
+    var date = DATA && DATA.aggiornato ? new Date(DATA.aggiornato+'T12:00:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, {day:'numeric', month:'long', year:'numeric'}) : '';
+    sheet.innerHTML =
+      '<div class="head">'+badge(s)+'<div><h2>'+esc(s.ref && !s.nome ? T.trail+' '+s.ref : title(s))+'</h2>'+
+        ((s.da||s.a) ? '<div class="route">'+esc([s.da,s.a].filter(Boolean).join(' → '))+'</div>' : '')+'</div>'+
+        '<button type="button" class="x" aria-label="'+esc(T.close)+'">✕</button></div>'+
+      '<div class="facts"><div class="fact"><small>'+esc(T.km)+'</small><b>'+FMT.format(s.km)+' km</b></div>'+
+        '<div class="fact d-'+esc(s.diff||'')+'"><small>'+esc(T.diff)+'</small><b>'+esc(s.diff ? s.diff+' · '+T.d[s.diff] : T.nodiff)+'</b></div></div>'+
+      (g ? '<div class="guide">🏡 '+esc(T.guide.replace('{t}', g))+'</div>' : '')+
+      '<div class="actions"><a class="btn" href="/sentieri/gpx/'+s.id+'.gpx" download="'+esc(file)+'">'+esc(T.gpx)+'</a>'+
+        '<button type="button" class="btn sec" id="zoomto">'+esc(map ? T.zoom : T.show)+'</button></div>'+
+      '<p class="src">'+T.src.replace('{id}', s.id).replace('{date}', esc(date))+'</p>';
+    sheet.classList.add('open');
+    sheet.querySelector('.x').onclick = closeSheet;
+    $('zoomto').onclick = function(){ loadMap(); drawSelected(s, true); this.textContent = T.zoom; };
+    $('tools').style.bottom = (window.innerWidth < 900 ? sheet.offsetHeight + 14 : 26) + 'px';
+    if(map) drawSelected(s, zoom);
+    try{ history.replaceState(null, '', location.pathname + '?s=' + s.id); }catch(e){}
+  }
+  // ---------------------------------------------------------------- luoghi
+  var pinMarker = null;
+  function segDist(p, a, b){
+    // distanza in metri punto-segmento (proiezione locale)
+    var kx = 111320*Math.cos(p[0]*Math.PI/180), ky = 110540;
+    var ax=(a[1]-p[1])*kx, ay=(a[0]-p[0])*ky, bx=(b[1]-p[1])*kx, by=(b[0]-p[0])*ky;
+    var dx=bx-ax, dy=by-ay, L2=dx*dx+dy*dy, t = L2 ? Math.max(0, Math.min(1, -(ax*dx+ay*dy)/L2)) : 0;
+    return Math.hypot(ax+t*dx, ay+t*dy);
+  }
+  function nearby(lat, lon, maxm){
+    var out = [];
+    DATA.sentieri.forEach(function(s){
+      var b = s.bbox;
+      if(lon < b[0]-0.017 || lon > b[2]+0.017 || lat < b[1]-0.012 || lat > b[3]+0.012) return;
+      if(!s._lines) s._lines = s.g.map(decode);
+      var best = Infinity;
+      s._lines.forEach(function(l){ for(var i=1;i<l.length;i++){ var d = segDist([lat,lon], l[i-1], l[i]); if(d < best) best = d; } });
+      if(best <= maxm) out.push([best, s]);
+    });
+    out.sort(function(a,b){ return a[0]-b[0]; });
+    return out.slice(0, 10);
+  }
+  function selectPlace(v){
+    CUR = null;
+    if(map && sel){ map.removeLayer(sel); map.removeLayer(selCasing); sel = selCasing = null; }
+    var list = nearby(v.lat, v.lon, 1000);
+    var html = '<div class="head"><span class="ico">'+ICO[v.t]+'</span><div><h2>'+esc(v.n)+'</h2><div class="route">'+esc(placeMeta(v))+'</div></div>'+
+               '<button type="button" class="x" aria-label="'+esc(T.close)+'">✕</button></div>'+
+               '<div class="actions"><button type="button" class="btn sec" id="zoomto">'+esc(map ? T.zoom : T.show)+'</button></div>'+
+               '<h3 class="sub">'+esc(T.near)+'</h3>';
+    if(!list.length) html += '<p class="route" style="margin-top:.3rem">'+esc(T.nonear)+'</p>';
+    list.forEach(function(x){
+      var s = x[1];
+      html += '<button type="button" class="near" data-id="'+s.id+'">'+badge(s)+'<span><span class="t">'+esc(title(s))+'</span>'+
+              '<span class="m" style="display:block">'+esc([FMT.format(s.km)+' km', s.diff, T.dist.replace('{d}', Math.round(x[0]/10)*10 || 0)].filter(Boolean).join(' · '))+'</span></span></button>';
+    });
+    sheet.innerHTML = html;
+    sheet.classList.add('open');
+    sheet.querySelector('.x').onclick = closeSheet;
+    [].forEach.call(sheet.querySelectorAll('.near'), function(b){ b.onclick = function(){ select(+b.getAttribute('data-id'), true); }; });
+    function show(){
+      loadMap();
+      if(pinMarker) map.removeLayer(pinMarker);
+      pinMarker = L.marker([v.lat, v.lon], {icon:L.divIcon({className:'', html:'<div class="pin">📍</div>', iconSize:[26,26], iconAnchor:[13,24]}), keyboard:false, interactive:false}).addTo(map);
+      var pb = sheetPad(), z = v.t === 'p' ? 14 : 15;
+      // il punto va al centro della parte di mappa non coperta dalla scheda
+      map.setView(map.unproject(map.project([v.lat, v.lon], z).add([0, pb/2]), z), z);
+      $('zoomto').textContent = T.zoom;
+    }
+    $('zoomto').onclick = show;
+    $('tools').style.bottom = (window.innerWidth < 900 ? sheet.offsetHeight + 14 : 26) + 'px';
+    if(map) show();
+    try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  }
+  function closeSheet(){
+    sheet.classList.remove('open'); CUR = null;
+    $('tools').style.bottom = '';
+    if(map && sel){ map.removeLayer(sel); map.removeLayer(selCasing); sel = selCasing = null; }
+    if(map && pinMarker){ map.removeLayer(pinMarker); pinMarker = null; }
+    try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  }
+
+  // ---------------------------------------------------------------- dove sono
+  $('locate').addEventListener('click', function(){
+    if(!('geolocation' in navigator)){ say(T.noloc); return; }
+    loadMap();
+    var btn = this;
+    if(watchId !== null && meMarker){ following = true; map.setView(meMarker.getLatLng(), Math.max(map.getZoom(), 15)); return; }
+    btn.classList.add('wait'); say(T.locating, 0); following = true;
+    var first = true;
+    watchId = navigator.geolocation.watchPosition(function(p){
+      btn.classList.remove('wait'); btn.classList.add('on'); toast.style.display = 'none';
+      var ll = [p.coords.latitude, p.coords.longitude];
+      if(!meMarker){
+        meCircle = L.circle(ll, {radius:p.coords.accuracy, color:'#2b7de9', weight:1, fillOpacity:.12, interactive:false}).addTo(map);
+        meMarker = L.marker(ll, {icon:L.divIcon({className:'', html:'<div class="me"></div>', iconSize:[18,18], iconAnchor:[9,9]}), keyboard:false, interactive:false}).addTo(map);
+      } else { meMarker.setLatLng(ll); meCircle.setLatLng(ll).setRadius(p.coords.accuracy); }
+      var z = DATA && DATA.zona;
+      if(first && z && (ll[1] < z[0]-0.3 || ll[1] > z[2]+0.3 || ll[0] < z[1]-0.3 || ll[0] > z[3]+0.3)) say(T.far, 5000);
+      if(following) map.setView(ll, first ? Math.max(map.getZoom(), 15) : map.getZoom());
+      first = false;
+    }, function(err){
+      btn.classList.remove('wait','on'); navigator.geolocation.clearWatch(watchId); watchId = null;
+      say(err.code === 1 ? T.denied : T.noloc, 6000);
+    }, {enableHighAccuracy:true, maximumAge:10000, timeout:20000});
+  });
+
+  // ---------------------------------------------------------------- link diretti (?s=id o ?ref=235)
+  var P = new URLSearchParams(location.search);
+  if(P.get('s') || P.get('ref')){
+    dataReady.then(function(){
+      var id = +P.get('s');
+      if(!BYID[id] && P.get('ref')){ var r = search(P.get('ref')).filter(function(s){ return s._ref === norm(P.get('ref')); }); id = r.length ? r[0].id : 0; }
+      if(BYID[id]){ select(id, true); }
+    });
+  }
+})();
+</script>
+<script src="/i18n/i18n.js" defer></script>
+</body>
+</html>
