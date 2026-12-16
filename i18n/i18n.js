@@ -117,7 +117,7 @@
     if (LANGS.indexOf(lang) === -1) return;
     if (STATIC) {                           // home: vai alla pagina della lingua scelta
       try { localStorage.setItem(STORAGE_KEY, lang); } catch(e){}
-      if (lang !== STATIC) location.href = staticUrl(lang) + location.hash;
+      if (lang !== STATIC) location.href = staticUrl(lang) + location.search + location.hash;
       return;
     }
     snapshotItalian();                      // salva l'originale prima del primo cambio
@@ -134,6 +134,22 @@
 
   // API pubblica minima (usata dal selettore)
   window.bearcSetLang = setLang;
+
+  // Link di lingua (<a class="lang-btn" data-lang="..">) delle pagine statiche:
+  // salvo la scelta PRIMA di cambiare pagina, altrimenti la preferenza vecchia
+  // riporterebbe subito indietro (es. da /en/ a IT e di nuovo a /en/).
+  // Se l'indirizzo ha parametri (es. ?ref=235) li conservo.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a.lang-btn[data-lang]');
+    if (!a) return;
+    var lang = a.getAttribute('data-lang');
+    if (LANGS.indexOf(lang) === -1) return;
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch(err){}
+    if (STATIC && location.search && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      e.preventDefault();
+      location.href = staticUrl(lang) + location.search + location.hash;
+    }
+  });
 
   // I blocchi tradotti vengono ricreati via innerHTML: i listener che il
   // sito aggancia ai singoli link al caricamento (scroll fluido, chiusura
@@ -166,7 +182,7 @@
     if (STATIC) {
       // Chi aveva scelto un'altra lingua e apre la home italiana va alla sua pagina
       if (STATIC === 'it' && saved && saved !== 'it' && LANGS.indexOf(saved) !== -1) {
-        location.replace(staticUrl(saved) + location.hash);
+        location.replace(staticUrl(saved) + location.search + location.hash);
         return;
       }
       try { localStorage.setItem(STORAGE_KEY, STATIC); } catch(e){}
