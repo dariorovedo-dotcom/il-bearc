@@ -45,6 +45,24 @@ LUOGHI = {
 }
 
 
+def tipo_luogo(tags):
+    for codice, (chiave, valori) in LUOGHI.items():
+        if tags.get(chiave) in valori:
+            return codice
+    # casere aperte e ricoveri mappati come "shelter" di tipo capanna
+    if tags.get('amenity') == 'shelter' and tags.get('shelter_type') == 'basic_hut':
+        return 'b'
+    return None
+
+
+def voce_luogo(nome, lat, lon, codice, ele):
+    voce = [re.sub(r'\s+', ' ', nome).strip(), round(lat, 5), round(lon, 5), codice]
+    m = re.match(r'^\s*(\d{2,4})(?:[.,]\d+)?\s*(m)?\s*$', ele or '')
+    if m:
+        voce.append(int(m.group(1)))
+    return voce
+
+
 # ---------------------------------------------------------------- lettura OSM
 class Relazioni(osmium.SimpleHandler):
     def __init__(self):
@@ -60,15 +78,9 @@ class Relazioni(osmium.SimpleHandler):
         lon, lat = n.location.lon, n.location.lat
         if not (BBOX[0] <= lon <= BBOX[2] and BBOX[1] <= lat <= BBOX[3]):
             return
-        for codice, (chiave, valori) in LUOGHI.items():
-            if n.tags.get(chiave) in valori:
-                ele = n.tags.get('ele', '')
-                m = re.match(r'^\s*(\d{2,4})(?:[.,]\d+)?\s*(m)?\s*$', ele)
-                voce = [re.sub(r'\s+', ' ', nome).strip(), round(lat, 5), round(lon, 5), codice]
-                if m:
-                    voce.append(int(m.group(1)))
-                self.luoghi.append(voce)
-                break
+        codice = tipo_luogo(n.tags)
+        if codice:
+            self.luoghi.append(voce_luogo(nome, lat, lon, codice, n.tags.get('ele')))
 
     def relation(self, r):
         t = r.tags
@@ -88,9 +100,19 @@ class Vie(osmium.SimpleHandler):
         super().__init__()
         self.servono = servono
         self.geo = {}
+        self.luoghi = []      # rifugi e ricoveri disegnati come edificio (area)
 
     def way(self, w):
         if w.id not in self.servono:
+            nome = w.tags.get('name')
+            codice = tipo_luogo(w.tags) if nome else None
+            if codice in ('r', 'b'):
+                pts = [(n.location.lon, n.location.lat) for n in w.nodes if n.location.valid()]
+                if pts:
+                    lon = sum(p[0] for p in pts) / len(pts)
+                    lat = sum(p[1] for p in pts) / len(pts)
+                    if BBOX[0] <= lon <= BBOX[2] and BBOX[1] <= lat <= BBOX[3]:
+                        self.luoghi.append(voce_luogo(nome, lat, lon, codice, w.tags.get('ele')))
             return
         pts = []
         for n in w.nodes:
@@ -270,7 +292,7 @@ def main(pbf, uscita):
 
     # luoghi: tolgo i doppioni (stesso nome e tipo a meno di ~300 m)
     luoghi, visti = [], {}
-    for v in sorted(rh.luoghi, key=lambda v: (v[3], v[0])):
+    for v in sorted(rh.luoghi + vh.luoghi, key=lambda v: (v[3], v[0])):
         k = (v[0].lower(), v[3])
         if any(abs(v[1] - a) < 0.003 and abs(v[2] - b) < 0.004 for a, b in visti.get(k, [])):
             continue
