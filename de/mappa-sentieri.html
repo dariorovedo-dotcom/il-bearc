@@ -181,7 +181,7 @@
   'use strict';
   var LANG = (document.documentElement.lang || 'it').slice(0,2);
   var TXT = {
-    it:{near:'Sentieri qui vicino', nonear:'Nessun sentiero segnato entro 1 km.', tipi:{p:'Paese',f:'Frazione',c:'Cima',s:'Forcella / passo',r:'Rifugio',b:'Bivacco / ricovero'}, dist:'a {d} m',
+    it:{attr:['Mappa','Dati'], near:'Sentieri qui vicino', nonear:'Nessun sentiero segnato entro 1 km.', tipi:{p:'Paese',f:'Frazione',c:'Cima',s:'Forcella / passo',r:'Rifugio',b:'Bivacco / ricovero'}, dist:'a {d} m',
         ph:'Cerca: 235, Col Gentile, Tarvisio…', none:'Nessun risultato.', hint:'Scrivi il numero CAI o una località.',
         more:'Mostro i primi {n} risultati: aggiungi una parola per restringere.',
         km:'Lunghezza', diff:'Difficoltà', gpx:'⬇️ Scarica GPX', show:'🗺️ Mostra sulla mappa', zoom:'🔍 Centra',
@@ -193,7 +193,7 @@
         locating:'Cerco la tua posizione…', denied:'Posizione non disponibile: consenti l\'accesso alla posizione nelle impostazioni del browser.',
         noloc:'Posizione non disponibile su questo dispositivo.', far:'Sei fuori dalla zona della mappa.',
         loaderr:'Impossibile caricare l\'elenco dei sentieri. Riprova più tardi.', locate:'Dove sono'},
-    en:{near:'Trails nearby', nonear:'No waymarked trail within 1 km.', tipi:{p:'Village',f:'Hamlet',c:'Peak',s:'Pass / saddle',r:'Mountain hut',b:'Bivouac / shelter'}, dist:'{d} m away',
+    en:{attr:['Map','Data'], near:'Trails nearby', nonear:'No waymarked trail within 1 km.', tipi:{p:'Village',f:'Hamlet',c:'Peak',s:'Pass / saddle',r:'Mountain hut',b:'Bivouac / shelter'}, dist:'{d} m away',
         ph:'Search: 235, Col Gentile, Tarvisio…', none:'No results.', hint:'Type the CAI number or a place.',
         more:'Showing the first {n} results: add a word to narrow down.',
         km:'Length', diff:'Difficulty', gpx:'⬇️ Download GPX', show:'🗺️ Show on map', zoom:'🔍 Zoom to trail',
@@ -205,7 +205,7 @@
         locating:'Finding your location…', denied:'Location unavailable: allow location access in your browser settings.',
         noloc:'Location is not available on this device.', far:'You are outside the map area.',
         loaderr:'Could not load the trail list. Please try again later.', locate:'Where am I'},
-    de:{near:'Wege in der Nähe', nonear:'Kein markierter Weg im Umkreis von 1 km.', tipi:{p:'Ort',f:'Weiler',c:'Gipfel',s:'Sattel / Pass',r:'Hütte',b:'Biwak / Unterstand'}, dist:'{d} m entfernt',
+    de:{attr:['Karte','Daten'], near:'Wege in der Nähe', nonear:'Kein markierter Weg im Umkreis von 1 km.', tipi:{p:'Ort',f:'Weiler',c:'Gipfel',s:'Sattel / Pass',r:'Hütte',b:'Biwak / Unterstand'}, dist:'{d} m entfernt',
         ph:'Suche: 235, Col Gentile, Tarvisio…', none:'Keine Ergebnisse.', hint:'CAI-Nummer oder Ort eingeben.',
         more:'Die ersten {n} Ergebnisse: ein weiteres Wort grenzt die Suche ein.',
         km:'Länge', diff:'Schwierigkeit', gpx:'⬇️ GPX herunterladen', show:'🗺️ Auf der Karte zeigen', zoom:'🔍 Weg zentrieren',
@@ -362,12 +362,13 @@
   function loadMap(){
     if(map) return map;
     $('consent').style.display = 'none';
+    var zb = $('zoomto'); if(zb) zb.textContent = T.zoom;
     map = L.map('map', {zoomControl:true, attributionControl:true, preferCanvas:true, tap:true})
            .setView(BEARC, 12);
     map.zoomControl.setPosition('bottomleft');
     L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
       subdomains:'abc', maxZoom:17, maxNativeZoom:17,
-      attribution:'Mappa © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) · Dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      attribution:T.attr[0]+' © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) · '+T.attr[1]+' © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
     }).addTo(map);
     L.marker(BEARC, {icon:L.divIcon({className:'', html:'<div class="house">🏡</div>', iconSize:[24,24], iconAnchor:[12,12]}),
                      title:'Il Bearč', keyboard:false}).addTo(map);
