@@ -4,7 +4,8 @@ Il Bearč — genera le versioni EN e DE della home page, leggibili da Google.
 
 Pagine gestite (vedi PAGINE): la home (index.html, dizionari i18n/en.json e de.json)
 la pagina Trekking (trekking.html, dizionari i18n/trekking.en.json e trekking.de.json)
-e la pagina Cucina (cucina.html, dizionari i18n/cucina.en.json e cucina.de.json).
+la pagina Cucina (cucina.html, dizionari i18n/cucina.en.json e cucina.de.json)
+e la Mappa sentieri (mappa-sentieri.html, dizionari i18n/mappa-sentieri.en.json e .de.json).
 Per ognuna scrive la versione /en/ e /de/ con i testi già tradotti dentro la pagina.
 
 Non va lanciato a mano: lo esegue GitHub Actions (.github/workflows/genera-lingue.yml)
@@ -31,6 +32,7 @@ PAGINE = {
     'index.html': '',
     'trekking.html': 'trekking.',
     'cucina.html': 'cucina.',
+    'mappa-sentieri.html': 'mappa-sentieri.',
 }
 
 SKIP = ('/', '#', 'http:', 'https:', 'mailto:', 'tel:', 'data:', 'javascript:')
@@ -135,7 +137,7 @@ def link_lingua(html, lang):
         tag = re.sub(r'href="/(#[^"]*)?"', lambda x: f'href="/{lang}/{x.group(1) or ""}"', tag)
         for pagina in PAGINE:
             if pagina != 'index.html':
-                tag = re.sub(r'href="/' + re.escape(pagina) + r'(#[^"]*)?"',
+                tag = re.sub(r'href="/' + re.escape(pagina) + r'([?#][^"]*)?"',
                              lambda x: f'href="/{lang}/{pagina}{x.group(1) or ""}"', tag)
         return tag
     return re.sub(r'<a\b[^>]*>', fix_tag, html)

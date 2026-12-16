@@ -6,7 +6,8 @@ Legge un estratto OpenStreetMap (.osm.pbf) già ritagliato su Carnia e
 Tarvisiano e scrive, dentro la cartella sentieri/ del sito:
 
   sentieri/indice.json      elenco di tutti i sentieri per la ricerca, con un
-                            tracciato semplificato per disegnarli sulla mappa
+                            tracciato semplificato per disegnarli sulla mappa,
+                            più i luoghi (paesi, cime, forcelle, rifugi) da cercare
   sentieri/gpx/<id>.gpx     il tracciato completo di ogni sentiero, da scaricare
 
 Non va lanciato a mano: lo esegue GitHub Actions
@@ -33,6 +34,15 @@ TIPI = {'hiking', 'foot', 'walking'}
 SEMPLIFICA_M = 25        # tolleranza del tracciato semplificato (indice)
 SEMPLIFICA_GPX_M = 3     # tolleranza del tracciato GPX (toglie solo i punti superflui)
 DIFFICOLTA = {'T', 'E', 'EE', 'EEA', 'EAI'}
+# luoghi da cercare per nome: codice corto -> (chiave, valori OSM)
+LUOGHI = {
+    'p': ('place', {'town', 'village'}),          # paesi
+    'f': ('place', {'hamlet'}),                   # frazioni
+    'c': ('natural', {'peak'}),                   # cime
+    's': ('natural', {'saddle'}),                 # forcelle e passi
+    'r': ('tourism', {'alpine_hut'}),             # rifugi
+    'b': ('tourism', {'wilderness_hut'}),         # bivacchi, ricoveri, casere aperte
+}
 
 
 # ---------------------------------------------------------------- lettura OSM
@@ -41,6 +51,24 @@ class Relazioni(osmium.SimpleHandler):
         super().__init__()
         self.rel = {}
         self.vie = set()
+        self.luoghi = []
+
+    def node(self, n):
+        nome = n.tags.get('name')
+        if not nome or not n.location.valid():
+            return
+        lon, lat = n.location.lon, n.location.lat
+        if not (BBOX[0] <= lon <= BBOX[2] and BBOX[1] <= lat <= BBOX[3]):
+            return
+        for codice, (chiave, valori) in LUOGHI.items():
+            if n.tags.get(chiave) in valori:
+                ele = n.tags.get('ele', '')
+                m = re.match(r'^\s*(\d{2,4})(?:[.,]\d+)?\s*(m)?\s*$', ele)
+                voce = [re.sub(r'\s+', ' ', nome).strip(), round(lat, 5), round(lon, 5), codice]
+                if m:
+                    voce.append(int(m.group(1)))
+                self.luoghi.append(voce)
+                break
 
     def relation(self, r):
         t = r.tags
@@ -240,16 +268,27 @@ def main(pbf, uscita):
         return (0, int(m.group(1)), m.group(2)) if m else (1, 0, (v.get('ref') or v.get('nome', '')).lower())
     sentieri.sort(key=ordine)
 
+    # luoghi: tolgo i doppioni (stesso nome e tipo a meno di ~300 m)
+    luoghi, visti = [], {}
+    for v in sorted(rh.luoghi, key=lambda v: (v[3], v[0])):
+        k = (v[0].lower(), v[3])
+        if any(abs(v[1] - a) < 0.003 and abs(v[2] - b) < 0.004 for a, b in visti.get(k, [])):
+            continue
+        visti.setdefault(k, []).append((v[1], v[2]))
+        luoghi.append(v)
+
     indice = {
         'aggiornato': date.today().isoformat(),
         'fonte': '© OpenStreetMap contributors (ODbL)',
         'zona': BBOX,
         'sentieri': sentieri,
+        'luoghi': luoghi,
     }
     (uscita / 'indice.json').write_text(
         json.dumps(indice, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'Sentieri scritti: {len(sentieri)} (con difficoltà: {sum(1 for s in sentieri if "diff" in s)}, '
           f'con numero: {sum(1 for s in sentieri if "ref" in s)})')
+    print(f'Luoghi: {len(luoghi)}')
     print(f'indice.json: {(uscita / "indice.json").stat().st_size // 1024} KB')
     if len(sentieri) < 20:
         # protezione: se i dati scaricati sono vuoti o rotti non sovrascrivo il sito
