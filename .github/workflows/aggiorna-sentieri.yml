@@ -47,7 +47,8 @@ jobs:
           osmium extract -b 12.40,46.25,13.75,46.70 --strategy=smart -S types=multipolygon,route \
             /tmp/nord-est.osm.pbf -o /tmp/zona.osm.pbf --overwrite
           osmium tags-filter /tmp/zona.osm.pbf r/route=hiking,foot,walking \
-            n/place=town,village,hamlet n/natural=peak,saddle n/tourism=alpine_hut,wilderness_hut \
+            n/place=town,village,hamlet n/natural=peak,saddle \
+            nw/tourism=alpine_hut,wilderness_hut nw/amenity=shelter \
             -o /tmp/sentieri.osm.pbf --overwrite
           ls -lh /tmp/zona.osm.pbf /tmp/sentieri.osm.pbf
 
