@@ -31,14 +31,36 @@ jobs:
           sudo apt-get install -y -qq osmium-tool
           pip install --quiet osmium numpy rasterio
 
+      - name: Data di oggi (per la cache)
+        id: oggi
+        run: echo "data=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      # se l'automazione viene rilanciata nello stesso giorno, riusa i file già
+      # scaricati invece di riscaricarli (Geofabrik limita i download ripetuti)
+      - name: Recupera i dati già scaricati oggi
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            /tmp/nord-est.osm.pbf
+            /tmp/dem
+          key: dati-osm-dem-${{ steps.oggi.outputs.data }}
+
       - name: Scarica i dati OpenStreetMap del Nord-Est
         run: |
-          for url in \
-            https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf \
-            https://download.geofabrik.de/europe/italy/nord-est/nord-est-latest.osm.pbf ; do
-            if curl -fL --retry 3 --retry-delay 20 -o /tmp/nord-est.osm.pbf "$url"; then
-              echo "Scaricato da $url"; break
-            fi
+          if [ -s /tmp/nord-est.osm.pbf ]; then echo "Uso i dati già scaricati oggi."; exit 0; fi
+          for tentativo in 1 2 3; do
+            for url in \
+              https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf \
+              https://download.geofabrik.de/europe/italy/nord-est/nord-est-latest.osm.pbf \
+              https://download.openstreetmap.fr/extracts/europe/italy/friuli_venezia_giulia-latest.osm.pbf ; do
+              echo "Tentativo $tentativo: $url"
+              if curl -fL --retry 3 --retry-all-errors --retry-delay 30 --connect-timeout 30 -o /tmp/nord-est.osm.pbf "$url"; then
+                echo "Scaricato da $url"; break 2
+              fi
+              rm -f /tmp/nord-est.osm.pbf
+            done
+            sleep 120
           done
           test -s /tmp/nord-est.osm.pbf
           ls -lh /tmp/nord-est.osm.pbf
@@ -49,10 +71,20 @@ jobs:
           mkdir -p /tmp/dem
           for t in N46_00_E012_00 N46_00_E013_00; do
             n="Copernicus_DSM_COG_10_${t}_DEM"
+            if [ -s "/tmp/dem/$n.tif" ]; then echo "$n già presente"; continue; fi
             aws s3 cp --no-sign-request --only-show-errors "s3://copernicus-dem-30m/$n/$n.tif" /tmp/dem/ \
               || curl -fL --retry 3 -o "/tmp/dem/$n.tif" "https://copernicus-dem-30m.s3.amazonaws.com/$n/$n.tif"
           done
           ls -lh /tmp/dem
+
+      - name: Conserva i dati scaricati (per un eventuale nuovo tentativo oggi)
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            /tmp/nord-est.osm.pbf
+            /tmp/dem
+          key: dati-osm-dem-${{ steps.oggi.outputs.data }}
 
       - name: Ritaglia Carnia e Tarvisiano
         run: |
