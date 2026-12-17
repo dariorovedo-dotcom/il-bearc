@@ -3,6 +3,7 @@ name: Aggiorna sentieri
 # Una volta al mese scarica i dati OpenStreetMap del Nord-Est (Geofabrik),
 # ritaglia Carnia e Tarvisiano, estrae i sentieri e aggiorna la cartella
 # sentieri/ del sito (indice per la ricerca + un GPX per ogni sentiero).
+# Con il modello del terreno Copernicus calcola salita, discesa e tempi.
 # Si può avviare anche a mano dal pannello Actions ("Run workflow").
 on:
   schedule:
@@ -28,7 +29,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq osmium-tool
-          pip install --quiet osmium
+          pip install --quiet osmium numpy rasterio
 
       - name: Scarica i dati OpenStreetMap del Nord-Est
         run: |
@@ -42,6 +43,17 @@ jobs:
           test -s /tmp/nord-est.osm.pbf
           ls -lh /tmp/nord-est.osm.pbf
 
+      - name: Scarica il modello del terreno (Copernicus GLO-30)
+        # due riquadri da 1° x 1° coprono tutta la zona (lat 46-47, lon 12-14)
+        run: |
+          mkdir -p /tmp/dem
+          for t in N46_00_E012_00 N46_00_E013_00; do
+            n="Copernicus_DSM_COG_10_${t}_DEM"
+            aws s3 cp --no-sign-request --only-show-errors "s3://copernicus-dem-30m/$n/$n.tif" /tmp/dem/ \
+              || curl -fL --retry 3 -o "/tmp/dem/$n.tif" "https://copernicus-dem-30m.s3.amazonaws.com/$n/$n.tif"
+          done
+          ls -lh /tmp/dem
+
       - name: Ritaglia Carnia e Tarvisiano
         run: |
           osmium extract -b 12.40,46.25,13.75,46.70 --strategy=smart -S types=multipolygon,route \
@@ -53,7 +65,7 @@ jobs:
           ls -lh /tmp/zona.osm.pbf /tmp/sentieri.osm.pbf
 
       - name: Genera indice e GPX
-        run: python3 scripts/sentieri.py /tmp/sentieri.osm.pbf sentieri
+        run: python3 scripts/sentieri.py /tmp/sentieri.osm.pbf sentieri /tmp/dem
 
       - name: Commit e push se ci sono modifiche
         run: |
