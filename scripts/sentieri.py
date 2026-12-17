@@ -27,6 +27,7 @@ import json
 import math
 import re
 import sys
+import traceback
 from datetime import date
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -236,7 +237,7 @@ class Terreno:
                     a[a == r.nodata] = np.nan
                 self.tile.append((r.bounds, r.transform, a))
         if not self.tile:
-            raise SystemExit(f'Nessun file *_DEM.tif in {cartella}')
+            raise RuntimeError(f'Nessun file *_DEM.tif in {cartella}')
         print(f'Modello del terreno: {len(self.tile)} file')
 
     def quota(self, lon, lat):
@@ -356,7 +357,17 @@ def gpx(nome, desc, linee, rel_id):
 
 def main(pbf, uscita, dem=None):
     uscita = Path(uscita)
-    terreno = Terreno(dem) if dem and rasterio else None
+    terreno = None
+    if dem:
+        if not rasterio:
+            print('ATTENZIONE: numpy/rasterio non installati, salto le quote.')
+        else:
+            try:
+                terreno = Terreno(dem)
+            except Exception:
+                traceback.print_exc()
+                print('ATTENZIONE: modello del terreno non leggibile, salto le quote.')
+    errori_quote = 0
     cartella_gpx = uscita / 'gpx'
     cartella_gpx.mkdir(parents=True, exist_ok=True)
 
@@ -398,7 +409,14 @@ def main(pbf, uscita, dem=None):
         }
         voce = {k: v for k, v in voce.items() if v not in ('', None, [])}
         if terreno:
-            calcola_quote(voce, linee, terreno)
+            try:
+                calcola_quote(voce, linee, terreno)
+            except Exception:
+                errori_quote += 1
+                if errori_quote <= 3:
+                    traceback.print_exc()
+                for k in ('su', 'giu', 'qmin', 'qmax', 't', 'tr'):
+                    voce.pop(k, None)
         sentieri.append(voce)
 
         titolo = ' — '.join(x for x in (f'CAI {ref}' if ref and ref[0].isdigit() else ref, nome) if x)
@@ -441,6 +459,8 @@ def main(pbf, uscita, dem=None):
         json.dumps(indice, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'Sentieri scritti: {len(sentieri)} (con difficoltà: {sum(1 for s in sentieri if "diff" in s)}, '
           f'con numero: {sum(1 for s in sentieri if "ref" in s)})')
+    if errori_quote:
+        print(f'ATTENZIONE: quote non calcolate per {errori_quote} sentieri.')
     print(f'Luoghi: {len(luoghi)}; con quote: {sum(1 for s in sentieri if "su" in s)}')
     print(f'indice.json: {(uscita / "indice.json").stat().st_size // 1024} KB')
     if len(sentieri) < 20:
